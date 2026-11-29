@@ -22,7 +22,7 @@ LuiPageHeader >> addNavigationMenuBuiltFrom: aNavigationMenuDefinition [
 LuiPageHeader >> beStandardPageHeader [
 	self organizationLogoComponent.
 	self pageTitleComponent.
-	self loginButtonBar.
+	self signInButtonBar.
 ]
 
 { #category : 'defaults' }
@@ -34,18 +34,6 @@ LuiPageHeader >> defaultCssClasses [
 LuiPageHeader >> initialize [
 	super initialize.
 	self componentName: 'pageHeader'
-]
-
-{ #category : 'defaults' }
-LuiPageHeader >> loginButtonBar [
-	^ self
-		componentNamed: self loginButtonBarComponentName
-		ifNil: [ self addComponent: (LuiButtonBar named: self loginButtonBarComponentName) ]
-]
-
-{ #category : 'defaults' }
-LuiPageHeader >> loginButtonBarComponentName [
-	^ 'loginButtonBar'
 ]
 
 { #category : 'components - querying' }
@@ -92,4 +80,16 @@ LuiPageHeader >> renderComponentOn: html [
 	html header
 		addCommonAttributes: self;
 		with: [ self renderDetailsOn: html ]
+]
+
+{ #category : 'defaults' }
+LuiPageHeader >> signInButtonBar [
+	^ self
+		componentNamed: self signInButtonBarComponentName
+		ifNil: [ self addComponent: (LuiButtonBar named: self signInButtonBarComponentName) ]
+]
+
+{ #category : 'defaults' }
+LuiPageHeader >> signInButtonBarComponentName [
+	^ 'signInButtonBar'
 ]

@@ -7,16 +7,16 @@ Class {
 }
 
 { #category : 'examples' }
-LcsLoginProcessExamples >> loginSuperuser [
+LcsLoginProcessExamples >> signInSuperuser [
 	<gtExample>
 	| process |
 	self ensureCurrentSystemIsPrototypeSystem.
-	(self currentSystem currentUser = self currentSystem guestuser)
+	(self currentSystem currentUser isGuestUser)
 		ifFalse: [ self currentSystem currentUser: self currentSystem guestuser ].
-	process := LcsLoginProcess new.
-	self assert: process email isEmpty.
-	process email: 'superuser'.
+	process := LcsSignInProcess new.
+	self assert: process userId isEmpty.
+	process userId: 'superuser'.
 	process password: 'R0binHood$'.
-	process loginUser.
-	self assert: self currentSystem currentUser equals: self currentSystem superuser
+	process signInUser.
+	self assert: self currentSystem currentUser isSuperUser
 ]

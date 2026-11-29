@@ -20,40 +20,10 @@ LuiPrototypeStandardPageLayoutTemplate >> homeMenuItemComponentDefinition [
 		cssClass: LuiCssClassesMap / #'nav-item';
 		beButtonType;
 		buttonLabel: 'Home';
-		buttonOnClickExecute: [ item rootComponent switchMainComponentTo: self homePresenterDefinition]
+		buttonOnClickExecute: [ item rootComponent switchToHomePresenter ]
 			update: [ item rootComponent currentSwitchableComponent ]
 			update: [ item rootComponent navigationBar ];
 		title: 'Home Menu Item';
-		yourself
-]
-
-{ #category : 'components - definition' }
-LuiPrototypeStandardPageLayoutTemplate >> homePresenterDefinition [
-	^ LuiMessagePresenter new
-		componentName: 'homePresenter';
-		message: 'Home';
-		yourself
-]
-
-{ #category : 'as yet unclassified' }
-LuiPrototypeStandardPageLayoutTemplate >> loginMenuItemComponentDefinition [
-	| item |
-	^ (item := LuiMenuItem named: 'loginMenuItem')
-		cssClass: LuiCssClassesMap / #'nav-item';
-		beButtonType;
-		buttonLabel: 'Sign In';
-		buttonOnClickExecute: [ item rootComponent switchMainComponentTo: self loginPresenterDefinition]
-			update: [ item rootComponent currentSwitchableComponent ]
-			update: [ item rootComponent navigationBar ];
-		title: 'Home Menu Item';
-		yourself
-]
-
-{ #category : 'components - definition' }
-LuiPrototypeStandardPageLayoutTemplate >> loginPresenterDefinition [
-	^ (LuiDiv named: 'loginWrapper')
-		cssClass: LuiCssClassesMap / #loginWrapper;
-		addComponent: (LuiLoginPresenter named: 'loginPresenter' model: LcsLoginProcess new);
 		yourself
 ]
 
@@ -61,9 +31,30 @@ LuiPrototypeStandardPageLayoutTemplate >> loginPresenterDefinition [
 LuiPrototypeStandardPageLayoutTemplate >> navigationMenuDefinition [
 	^ super navigationMenuDefinition
 		addComponent: self homeMenuItemComponentDefinition;
-		addComponent: self loginMenuItemComponentDefinition;
+		addComponent: self signInMenuItemComponentDefinition;
 		"addComponent: self contactSubenuComponentDefinition;
 		addComponent: self aboutContactItemDefinition;
 		addComponent: self socialMediaBarComponentDefinition;"
+		yourself
+]
+
+{ #category : 'as yet unclassified' }
+LuiPrototypeStandardPageLayoutTemplate >> signInMenuItemComponentDefinition [
+	| item |
+	^ (item := LuiMenuItem named: 'signInMenuItem')
+		beButtonType;
+		buttonLabel: 'Sign In';
+		buttonOnClickExecute: [ item rootComponent switchMainComponentTo: self signInPresenterDefinition]
+			update: [ item rootComponent currentSwitchableComponent ]
+			update: [ item rootComponent navigationBar ];
+		title: 'Sign In Menu Item';
+		yourself
+]
+
+{ #category : 'components - definition' }
+LuiPrototypeStandardPageLayoutTemplate >> signInPresenterDefinition [
+	^ (LuiDiv named: 'signInWrapper')
+		cssClass: LuiCssClassesMap / #signInWrapper;
+		addComponent: (LuiSignInPresenter named: 'signInPresenter' model: LcsSignInProcess new);
 		yourself
 ]

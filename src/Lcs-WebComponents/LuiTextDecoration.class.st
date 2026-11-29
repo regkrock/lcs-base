@@ -13,10 +13,18 @@ LuiTextDecoration class >> decorationName [
 
 { #category : 'decoration' }
 LuiTextDecoration >> text [
-	^ self cachedValue
+	^ self isCacheDisabled
+		ifTrue: [ self _decorationValue ]
+		ifFalse: [ self cachedValue ]
 ]
 
 { #category : 'decoration' }
-LuiTextDecoration >> text: aString [
-	self valueBlock: [ aString ]
+LuiTextDecoration >> text: aStringOrBlock [
+	(aStringOrBlock isString) 
+		ifTrue: [ 
+			self beCacheEnabled.
+			self valueBlock: [ aStringOrBlock ] ]
+		ifFalse: [ 
+			self beCacheDisabled.
+			self valueBlock: aStringOrBlock ]
 ]

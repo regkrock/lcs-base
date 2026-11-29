@@ -11,9 +11,24 @@ LuiTextDecorationExamples >> newDecoration [
 	<gtExample>
 	| decoration |
 	decoration := LuiTextDecoration new.
+	self deny: decoration isCacheDisabled.
 	self assert: decoration parent isNil.
 	self assert: decoration decorationName equals: 'text'.
 	self assert: decoration cachedValue isNil.
+	^ decoration
+]
+
+{ #category : 'examples' }
+LuiTextDecorationExamples >> noncachedBlockDecoration [
+	<gtExample>
+	| decoration |
+	decoration := self newDecoration.
+	decoration beCacheDisabled.
+	decoration text: [ (3 + 4) asString ].
+	self assert: decoration _cachedValue isNil.
+	self assert: decoration valueBlock printString equals: '[ (3 + 4) asString ]'.
+	self assert: decoration text equals: '7'.
+	self assert: decoration _cachedValue isNil.
 	^ decoration
 ]
 
@@ -23,6 +38,7 @@ LuiTextDecorationExamples >> textDecorationWithAbcText [
 	| decoration |
 	decoration := self newDecoration.
 	decoration text: 'Abc'.
+	self assert: decoration valueBlock printString equals: '[ aStringOrBlock ]'.
 	self assert: decoration cachedValue equals: 'Abc'.
 	self assert: decoration decorationValue equals: 'Abc'.
 	self assert: decoration text equals: 'Abc'.

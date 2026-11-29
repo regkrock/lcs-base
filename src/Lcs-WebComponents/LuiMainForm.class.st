@@ -37,6 +37,23 @@ LuiMainForm >> defaultCssClasses [
 	^ OrderedCollection with: LuiCssClassesMap / #applicationArea
 ]
 
+{ #category : 'components' }
+LuiMainForm >> homePresenterComponent [
+	| presenter |
+	presenter := (self switchableComponentNamed: 'homePresenter')
+			ifNil: [ self homePresenterComponentDefinition ].
+	presenter components any
+		text: 'Homer Presenter - User: ' , self currentUser userId.
+	^ presenter
+]
+
+{ #category : 'components' }
+LuiMainForm >> homePresenterComponentDefinition [
+	^ (LuiMessagePresenter named: 'homePresenter')
+		message: '';
+		yourself
+]
+
 { #category : 'initialize' }
 LuiMainForm >> initialize [
 	super initialize.
@@ -52,6 +69,11 @@ LuiMainForm >> switchToComponent: aComponent [
 				self currentSwitchableComponent: aComponent.
 				self switchableComponents add: aComponent ] ].
 	self currentSwitchableComponent: aComponent	
+]
+
+{ #category : 'components' }
+LuiMainForm >> switchToHomePresenter [
+	self switchToComponent: self homePresenterComponent
 ]
 
 { #category : 'components' }

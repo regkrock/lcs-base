@@ -116,16 +116,16 @@ LuiMenuItem >> buttonOnClick: aString [
 { #category : 'button - attributes' }
 LuiMenuItem >> buttonOnClickExecute: anActionBlock update: aComponentBlock [
 	self buttonComponent onClickScriptBlockAttribute
-		execute: anActionBlock
-		update: aComponentBlock
+		onClick: anActionBlock
+		updateComponent: aComponentBlock
 ]
 
 { #category : 'button - attributes' }
 LuiMenuItem >> buttonOnClickExecute: anActionBlock update: aComponentBlock update: aComponenetBlock2 [ 
 	self buttonComponent onClickScriptBlockAttribute
-		execute: anActionBlock
-		update: aComponentBlock 
-		update: aComponenetBlock2
+		onClick: anActionBlock
+		updateComponent: aComponentBlock 
+		updateComponent: aComponenetBlock2
 ]
 
 { #category : 'button - attributes' }

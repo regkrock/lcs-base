@@ -11,6 +11,7 @@ LuiPasswordInputExamples >> newComponent [
 	<gtExample>
 	| component |
 	component := LuiPasswordInput named: 'xxxx'.
+	LuiDiv new addComponent: component.
 	self assert: component hasNoComponents.
 	self assert: component componentName equals: 'xxxx'.
 	self assert: component cssClassesString equals: 'inputField'.
@@ -20,13 +21,13 @@ LuiPasswordInputExamples >> newComponent [
 	self assert: component displayValue equals: ''.
 	self assert: (component componentDecorations hasOnlyDependentComponent: component).
 	self assert: component autocomplete isNil.
-	self assertRendered: component equals: '<input data-name="xxxx" data-StClass="LuiPasswordInput" class="inputField" name="1" value="" type="password"/>'.
+	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
 	component beCurrentPasswordAutocomplete.
 	self assert: component autocomplete equals: 'current-xxxx'.
-	self assertRendered: component equals: '<input data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="current-xxxx" class="inputField" name="1" value="" type="password"/>'.
+	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="current-xxxx" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
 	component beNewPasswordAutocomplete.
 	self assert: component autocomplete equals: 'new-xxxx'.
-	self assertRendered: component equals: '<input data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="new-xxxx" class="inputField" name="1" value="" type="password"/>'.
+	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="new-xxxx" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
 	component beNoAutocomplete.
 	self assert: component autocomplete equals: nil.
 	^ component
@@ -36,12 +37,12 @@ LuiPasswordInputExamples >> newComponent [
 LuiPasswordInputExamples >> newComponentOnSlot [
 	<gtExample>
 	<after: #clearUnitOfWork>
-	| component loginProcess inputComponentClass|
+	| component signInProcess inputComponentClass|
 	self ensureCurrentSystemIsPrototypeSystem.
-	loginProcess := LcsLoginProcess new.
-	inputComponentClass := LcsLoginProcess passwordSlotDefinition inputComponentClass.
+	signInProcess := LcsSignInProcess new.
+	inputComponentClass := LcsSignInProcess passwordSlotDefinition inputComponentClass.
 	self assert: inputComponentClass equals: LuiPasswordInput.
-	component := inputComponentClass onSlot: (loginProcess slotDefinitionNamed: 'password').
+	component := inputComponentClass onSlot: (signInProcess slotDefinitionNamed: 'password').
 	self assert: component hasNoComponents.
 	self assert: component componentName equals: 'password'.
 	self assert: component cssClassesString equals: 'inputField'.
@@ -54,8 +55,8 @@ LuiPasswordInputExamples >> newComponentOnSlot [
 	self assert: component valueAccessor writeSelector equals: 'password:'.
 	
 	self assert: component model isNil.
-	component model: loginProcess.
-	self assert: component valueAccessor model equals: loginProcess.
+	component model: signInProcess.
+	self assert: component valueAccessor model equals: signInProcess.
 	self assert: component displayValue equals: ''.
 
 	^ component

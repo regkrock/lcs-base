@@ -18,14 +18,9 @@ LuiPageLayoutTemplate >> buildLayoutFor: aRoot [
 ]
 
 { #category : 'components - definition' }
-LuiPageLayoutTemplate >> homePresenter [
-	^ LuiHomePresenter new
-]
-
-{ #category : 'components - definition' }
 LuiPageLayoutTemplate >> mainFormComponentDefinition [
 	^ LuiMainForm new
-		switchToComponent: self homePresenter;
+		switchToHomePresenter;
 		yourself
 ]
 

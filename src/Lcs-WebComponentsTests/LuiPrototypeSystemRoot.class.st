@@ -38,11 +38,13 @@ LuiPrototypeSystemRoot >> initialize [
 	LcsApplicationEnvironment ensureCurrentSystemIsPrototypeSystem.
 	super initialize.
 	LuiPrototypeStandardPageLayoutTemplate new buildLayoutFor: self.
+	self navigationMenu signInMenuItem
+		buttonLabel: [ self currentUser isGuestUser ifTrue: [ 'Sign in' ] ifFalse: [ 'Sign out' ] ] .
 	self currentSystem currentUser: self currentSystem guestuser.
-	self assert: self currentUser equals: self currentSystem guestuser.
+	self assert: self currentUser equals: self currentSystem guestuser
 ]
 
-{ #category : 'components - querying' }
+{ #category : 'components - updating' }
 LuiPrototypeSystemRoot >> mainForm [
 	^ self componentNamed: 'mainForm'
 ]
@@ -60,6 +62,11 @@ LuiPrototypeSystemRoot >> pageHeader [
 { #category : 'components - definition' }
 LuiPrototypeSystemRoot >> switchMainComponentTo: aComponent [
 	self mainForm switchToComponent: aComponent
+]
+
+{ #category : 'components - updating' }
+LuiPrototypeSystemRoot >> switchToHomePresenter [
+	^ self mainForm switchToHomePresenter
 ]
 
 { #category : 'updating' }

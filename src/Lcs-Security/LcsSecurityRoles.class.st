@@ -10,5 +10,5 @@ Class {
 LcsSecurityRoles >> defaultInstance [
 	^ self 
 		find: [ :each | each role = 'guest' ] 
-		ifNone: [ LcsError signal: 'No default item defined for ', self printString]
+		ifNone: [ LcsItemNotFoundError signal: 'No default item defined for ', self printString]
 ]

@@ -5,3 +5,8 @@ Class {
 	#package : 'Lcs-Security',
 	#tag : 'Core'
 }
+
+{ #category : 'testing' }
+LcsSuperUser >> isSuperUser [
+	^ true
+]

@@ -46,20 +46,16 @@ LuiOnClickScriptBlockAttribute >> clearDependentComponents [
 	self updateBlocks: OrderedCollection new
 ]
 
-{ #category : 'updating' }
-LuiOnClickScriptBlockAttribute >> execute: anActionBlock update: aComponentBlock [
-	self execute: anActionBlock updating: (Array with: aComponentBlock)
+{ #category : 'initialize' }
+LuiOnClickScriptBlockAttribute >> initialize [
+	super initialize.
+	self updateBlocks: OrderedCollection new.
+	self tagAttributeSetterSelector: #onClick:
 ]
 
 { #category : 'updating' }
-LuiOnClickScriptBlockAttribute >> execute: anActionBlock update: aComponentBlock update: aComponentBlock2 [
-	self
-		execute: anActionBlock
-		updating: (Array with: aComponentBlock with: aComponentBlock2)
-]
-
-{ #category : 'updating' }
-LuiOnClickScriptBlockAttribute >> execute: anActionBlock updating: aComponents [
+LuiOnClickScriptBlockAttribute >> onClick: anActionBlock onCompleteUpdateComponents: aComponents [
+	"This changes what is displayed without any verification"
 	self clearDependentComponents.
 	self actionBlock: anActionBlock.
 	self updateBlocks addAll: aComponents.
@@ -71,11 +67,30 @@ LuiOnClickScriptBlockAttribute >> execute: anActionBlock updating: aComponents [
 
 ]
 
-{ #category : 'initialize' }
-LuiOnClickScriptBlockAttribute >> initialize [
-	super initialize.
-	self updateBlocks: OrderedCollection new.
-	self tagAttributeSetterSelector: #onClick:
+{ #category : 'updating' }
+LuiOnClickScriptBlockAttribute >> onClick: anActionBlock updateComponent: aComponentBlock [
+	self onClick: anActionBlock updateComponents: (Array with: aComponentBlock)
+]
+
+{ #category : 'updating' }
+LuiOnClickScriptBlockAttribute >> onClick: anActionBlock updateComponent: aComponentBlock updateComponent: aComponentBlock2 [
+	self
+		onClick: anActionBlock
+		updateComponents: (Array with: aComponentBlock with: aComponentBlock2)
+]
+
+{ #category : 'updating' }
+LuiOnClickScriptBlockAttribute >> onClick: anActionBlock updateComponents: aComponents [
+	"This changes what is displayed without any verification"
+	self clearDependentComponents.
+	self actionBlock: anActionBlock.
+	self updateBlocks addAll: aComponents.
+	self valueBlock: [ :s |
+		self actionBlock value.
+		self updateBlocks do: [ :eachBlock |
+			s << ((s jQuery: eachBlock value parentComponent componentIdSelector)
+						html: [ :r | r render: eachBlock value ]) ] ]
+
 ]
 
 { #category : 'accessing' }

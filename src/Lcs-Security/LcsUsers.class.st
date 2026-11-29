@@ -26,10 +26,10 @@ LcsUsers >> superuser [
 
 { #category : 'queries' }
 LcsUsers >> userWithId: aUserId [
-	^ self find: [ :each | each userId = aUserId ] ifNone: [ LcsError signal: ('No User found for <1s>' expandMacrosWith: aUserId asString) ]
+	^ self find: [ :each | each userId = aUserId ] ifNone: [ LcsItemNotFoundError signal: ('No User found for <1s>' expandMacrosWith: aUserId asString) ]
 ]
 
 { #category : 'queries' }
 LcsUsers >> userWithUuid: aUserUuid [
-	^ self find: [ :each | each uuid = aUserUuid ] ifNone: [ LcsError signal: ('No User found for user uuid <1s>' expandMacrosWith: aUserUuid asString)   ]
+	^ self find: [ :each | each uuid = aUserUuid ] ifNone: [ LcsItemNotFoundError signal: ('No User found for user uuid <1s>' expandMacrosWith: aUserUuid asString)   ]
 ]

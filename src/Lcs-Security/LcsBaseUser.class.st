@@ -55,6 +55,16 @@ LcsBaseUser >> hasPermissionToWriteSlot: aSlotDefinition in: aDomainObject [
 	^ true
 ]
 
+{ #category : 'testing' }
+LcsBaseUser >> isGuestUser [
+	^ false
+]
+
+{ #category : 'testing' }
+LcsBaseUser >> isSuperUser [
+	^ false
+]
+
 { #category : 'accessing' }
 LcsBaseUser >> password [
 	^ self slotVarNamed: 'password'

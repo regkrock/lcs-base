@@ -9,11 +9,11 @@ Class {
 { #category : 'initialize' }
 LuiMessagePresenter >> initialize [
 	super initialize.
-	self componentName: 'homePresenter'.
-	self addComponent: (LuiDiv new
-		text: '....';
-		styleString: 'display: flex; justify-content: center; align-items: center; font-weight: bold; padding: 100px; ';
-		yourself)
+	self addComponent: (
+		(LuiDiv named: 'message')
+			text: '';
+			styleString: 'display: flex; justify-content: center; align-items: center; font-weight: bold; padding: 100px; ';
+			yourself)
 ]
 
 { #category : 'as yet unclassified' }

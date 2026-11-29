@@ -107,8 +107,8 @@ body {
 
   /* Navbar Container */
     .navbar {
-      background-color: var(--primary-header);
-      color: var(--text-secondary);
+      background-color: var(--accent-primary);
+      color: var(--text-inverse);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -196,6 +196,9 @@ body {
   color: var(--text-primary);
   border: solid var(--border-subtle) 0.005rem;
  	}
+.inputFieldError {
+    border-color: red;
+}
 input::placeholder {
   	opacity: 0.5;
 		}
@@ -204,7 +207,7 @@ input::placeholder {
 	}
 .verticalInputField {
 	}
-.loginWrapper {
+.signInWrapper {
 	display: flex;
 	align-items: center;
 	min-height: 100vh;
@@ -222,7 +225,7 @@ input::placeholder {
     pointer-events: none;
     transition: opacity 0.25s ease;
 }
-.login-card {
+.signIn-card {
     background: #ffffff;
     width: 100%;
     max-width: 380px;
@@ -231,7 +234,7 @@ input::placeholder {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     position: relative;
 }
-.loginForm {
+.signInForm {
 	width: 500px;
 	padding: 2rem;
 	border: 1px solid #ccc;
@@ -239,7 +242,7 @@ input::placeholder {
 	display: grid;
 	gap: 1rem;
 	}
-.loginButton {
+.signInButton {
 	background-color: green;
 	padding-left: 10px;
 	height: 60px;

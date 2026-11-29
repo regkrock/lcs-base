@@ -16,3 +16,8 @@ LuiNavigationMenu >> initialize [
 	super initialize.
 	self componentName: 'navMenu'
 ]
+
+{ #category : 'components' }
+LuiNavigationMenu >> signInMenuItem [
+	^ self componentNamed: 'signInMenuItem'
+]

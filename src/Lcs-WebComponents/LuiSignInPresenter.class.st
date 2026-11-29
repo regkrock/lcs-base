@@ -1,5 +1,5 @@
 Class {
-	#name : 'LuiLoginPresenter',
+	#name : 'LuiSignInPresenter',
 	#superclass : 'LuiPresenter',
 	#category : 'Lcs-WebComponents-Core',
 	#package : 'Lcs-WebComponents',
@@ -7,11 +7,11 @@ Class {
 }
 
 { #category : 'building' }
-LuiLoginPresenter >> buildComponents [
-	self addComponent: (LuiDiv named: LuiCssClassesMap / #loginWrapper).
-	self cssClass: LuiCssClassesMap / #loginForm.
+LuiSignInPresenter >> buildComponents [
+	self addComponent: (LuiDiv named: LuiCssClassesMap / #signInWrapper).
+	self cssClass: LuiCssClassesMap / #signInForm.
 	self 
-		addComponent: ((LuiDiv named: 'signingMessage')
+		addComponent: ((LuiDiv named: 'signinMessage')
 			cssClass: LuiCssClassesMap / #signinText;
 			text: 'Sign in to SEAS';
 			yourself);
@@ -23,26 +23,36 @@ LuiLoginPresenter >> buildComponents [
 				beVerticalDisplay;
 				beCurrentPasswordAutocomplete;
 				yourself);
-		addComponent: ((LuiButton named: 'login')
-				cssClass: LuiCssClassesMap / #loginButton;
-				text: 'Login';
+		addComponent: (LuiErrorMessage named: 'signinError');
+		addComponent: ((LuiSignInButton named: 'signIn')
+				beDisabled;
+				cssClass: LuiCssClassesMap / #signInButton;
+				text: 'Sign In';
 				serializeForm;
-				execute: [ self model loginUser ] updating: #();
+				onClick: [
+						[ self model signInUser ] 
+							on: LcsSigninError 
+							do: [ :s |
+								(self componentNamed: 'signinError') text: s messageText.
+							]. 
+							] 
+					updateComponents: { 
+						[ self rootComponent mainForm currentSwitchableComponent ].
+						[ self rootComponent navigationBar ] };
 				yourself);
 		addComponent: self newToSeasGroup.
 	^ self
 ]
 
 { #category : 'building' }
-LuiLoginPresenter >> createAnAccountMessagePresenter [
-	^ LuiMessagePresenter new
-		componentName: 'createAnAccount';
+LuiSignInPresenter >> createAnAccountMessagePresenter [
+	^ (LuiMessagePresenter named: 'createAnAccount')
 		message: 'Create An Account From';
 		yourself
 ]
 
 { #category : 'building' }
-LuiLoginPresenter >> newToSeasGroup [
+LuiSignInPresenter >> newToSeasGroup [
 	| item |
 	(item := LuiDiv named: 'newToSeasMessageGroup')
 			cssClass: LuiCssClassesMap / #'newToSeasMessageGroup';

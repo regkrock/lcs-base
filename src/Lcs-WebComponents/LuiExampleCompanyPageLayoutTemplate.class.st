@@ -22,8 +22,7 @@ LuiExampleCompanyPageLayoutTemplate >> aboutContactItemDefinition [
 
 { #category : 'presenter definitions' }
 LuiExampleCompanyPageLayoutTemplate >> aboutPresenterDefinition [
-	^ LuiMessagePresenter new
-		componentName: 'aboutPresenter';
+	^ (LuiMessagePresenter named: 'aboutPresenter')
 		message: 'About';
 		yourself
 ]
@@ -34,12 +33,11 @@ LuiExampleCompanyPageLayoutTemplate >> aboutUsMenuItemDefinition [
 	^ (item :=  LuiMenuItem named: 'aboutUs')
 		anchorLabel: 'About Us';
 		cssClass: LuiCssClassesMap / #'submenu-item';
-		callback: [  "Transcript cr; show: 'aboutUs clicked'."
-			item rootComponent mainForm
-				switchToComponent: (LuiMessagePresenter new
-						componentName: 'aboutUsPresenter';
-						message: 'Company ... About Us';
-						yourself) ];
+		callback: [
+			item rootComponent mainForm switchToComponent: (
+				(LuiMessagePresenter named: 'aboutUsPresenter')
+					message: 'Company ... About Us';
+					yourself) ];
 		yourself
 ]
 
@@ -49,12 +47,12 @@ LuiExampleCompanyPageLayoutTemplate >> careersMenuItemDefinition [
 	^ (item :=  LuiMenuItem named: 'careers')
 		anchorLabel: 'Careers';
 		cssClass: LuiCssClassesMap / #'submenu-item';
-		callback: [  "Transcript cr; show: 'careers clicked'."
-			item rootComponent mainForm
-				switchToComponent: (LuiMessagePresenter new
-						componentName: 'careersPresenter';
-						message: 'Company ... Careers';
-						yourself) ];
+		callback: [
+			item rootComponent mainForm switchToComponent: (
+				(LuiMessagePresenter named: 'careersPresenter')
+					componentName: 'careersPresenter';
+					message: 'Company ... Careers';
+					yourself) ];
 		yourself
 ]
 
@@ -76,18 +74,10 @@ LuiExampleCompanyPageLayoutTemplate >> homeMenuItemComponentDefinition [
 		cssClass: LuiCssClassesMap / #'nav-item';
 		beButtonType;
 		buttonLabel: 'Home';
-		buttonOnClickExecute: [ item rootComponent switchMainComponentTo: self homePresenterDefinition]
+		buttonOnClickExecute: [ item rootComponent switchToHomePresenter ]
 			update: [ item rootComponent currentSwitchableComponent ]
 			update: [ item rootComponent navigationBar ];
 		title: 'Home Menu Item';
-		yourself
-]
-
-{ #category : 'presenter definitions' }
-LuiExampleCompanyPageLayoutTemplate >> homePresenterDefinition [
-	^ LuiMessagePresenter new
-		componentName: 'homePresenter';
-		message: 'Home';
 		yourself
 ]
 
@@ -107,12 +97,11 @@ LuiExampleCompanyPageLayoutTemplate >> ourTeamMenuItemDefinition [
 	^ (item :=  LuiMenuItem named: 'ourTeam')
 		anchorLabel: 'Our Team';
 		cssClass: LuiCssClassesMap / #'submenu-item';
-		callback: [  "Transcript cr; show: 'our team clicked'."
-			item rootComponent mainForm
-				switchToComponent: (LuiMessagePresenter new
-						componentName: 'ourteamPresenter';
-						message: 'Company ... Our Team';
-						yourself) ];
+		callback: [
+			item rootComponent mainForm switchToComponent: (
+				(LuiMessagePresenter named: 'ourteamPresenter')
+					message: 'Company ... Our Team';
+					yourself) ];
 		yourself
 ]
 

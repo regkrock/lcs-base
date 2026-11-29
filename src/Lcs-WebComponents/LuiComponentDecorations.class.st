@@ -32,6 +32,16 @@ LuiComponentDecorations >> collection: anObject [
 	collection := anObject
 ]
 
+{ #category : 'gt view' }
+LuiComponentDecorations >> componentId [
+	^ ''
+]
+
+{ #category : 'gt view' }
+LuiComponentDecorations >> componentName [
+	^ ''
+]
+
 { #category : 'subscription' }
 LuiComponentDecorations >> decorationAnnounceKey: aDecorationKey oldValue: anOldValue newValue: aNewValue [
 	"Announce a property change if there are subscriptions."
@@ -175,7 +185,7 @@ LuiComponentDecorations >> hasDecorations [
 	^ self collection notEmpty
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'testing' }
 LuiComponentDecorations >> hasDependentComponent: aComponent [
 	self hasDependentComponents ifFalse: [ ^ false ].
 	^ self dependentComponents includes: aComponent
@@ -201,7 +211,7 @@ LuiComponentDecorations >> hasNoTextDecoration [
 	^ self hasTextDecoration not
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'testing' }
 LuiComponentDecorations >> hasOnlyDependentComponent: aComponent [
 	^ (self hasDependentComponent: aComponent) and: [
 		self dependentComponents size = 1 ]
@@ -242,6 +252,11 @@ LuiComponentDecorations >> parentComponent [
 { #category : 'accessing' }
 LuiComponentDecorations >> parentComponent: anObject [
 	parentComponent := anObject
+]
+
+{ #category : 'gt view' }
+LuiComponentDecorations >> parentViewComponents [
+	^ OrderedCollection with: self parentComponent
 ]
 
 { #category : 'copying' }

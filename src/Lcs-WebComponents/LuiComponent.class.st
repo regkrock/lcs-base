@@ -419,7 +419,7 @@ LuiComponent >> gtViewDecorationsOn: aView [
 
 { #category : 'gt - views' }
 LuiComponent >> gtViewOtherInfo [
-	^ ''
+	^ self text
 ]
 
 { #category : 'gt - views' }

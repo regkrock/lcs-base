@@ -18,7 +18,7 @@ LuiLabelWithInputComponentExamples >> expectedMainSkillsAsRadioGroupHtml [
 
 { #category : 'examples' }
 LuiLabelWithInputComponentExamples >> expectedPasswordGroupHtml [
-	^ '<div data-name="passwordLabelAndInput" data-StClass="LuiLabelWithInputComponent" class="labelAndInputRow"><label id="72440380" data-name="passwordLabel" data-StClass="LuiLabel" for="306604" class="inputFieldLabel">Password</label><input id="306604" data-name="password" data-StClass="LuiPasswordInput" placeholder="Password" class="inputField" value="" type="password"/></div>'
+	^ '<div data-name="passwordLabelAndInput" data-StClass="LuiLabelWithInputComponent" class="labelAndInputRow"><label id="72440380" data-name="passwordLabel" data-StClass="LuiLabel" for="306604" class="inputFieldLabel">Password</label><input id="306604" data-name="password" data-StClass="LuiPasswordInput" placeholder="Password" class="inputField" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#306604&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="" type="password"/></div>'
 ]
 
 { #category : 'examples' }
@@ -171,8 +171,8 @@ LuiLabelWithInputComponentExamples >> passwordLabelWithInputComponent [
 	<after: #clearUnitOfWork>
 	| component model inputComponent labelComponent|
 	self ensureCurrentSystemIsPrototypeSystem.
-	model := LcsLoginProcess new.
-	component := LuiLabelWithInputComponent onSlot: LcsLoginProcess passwordSlotDefinition model: model.
+	model := LcsSignInProcess new.
+	component := LuiLabelWithInputComponent onSlot: LcsSignInProcess passwordSlotDefinition model: model.
 	self assert: component componentName equals: 'passwordLabelAndInput'.
 
 	inputComponent := component inputComponent.

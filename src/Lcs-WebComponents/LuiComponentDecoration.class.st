@@ -5,7 +5,8 @@ Class {
 		'parent',
 		'valueBlock',
 		'cachedValue',
-		'tagDecorationSetSelector'
+		'tagDecorationSetSelector',
+		'cacheDisabled'
 	],
 	#category : 'Lcs-WebComponents-Decorations',
 	#package : 'Lcs-WebComponents',
@@ -24,9 +25,34 @@ LuiComponentDecoration class >> on: aProperties [
 		yourself
 ]
 
+{ #category : 'accessing' }
+LuiComponentDecoration >> _cachedValue [
+	^ cachedValue
+]
+
 { #category : 'private' }
 LuiComponentDecoration >> _decorationValue [
 	^ self valueBlock cull: self component
+]
+
+{ #category : 'initialize' }
+LuiComponentDecoration >> beCacheDisabled [
+	self cacheDisabled: true
+]
+
+{ #category : 'initialize' }
+LuiComponentDecoration >> beCacheEnabled [
+	self cacheDisabled: false
+]
+
+{ #category : 'accessing' }
+LuiComponentDecoration >> cacheDisabled [
+	^ cacheDisabled
+]
+
+{ #category : 'accessing' }
+LuiComponentDecoration >> cacheDisabled: anObject [
+	cacheDisabled := anObject
 ]
 
 { #category : 'accessing' }
@@ -49,6 +75,16 @@ LuiComponentDecoration >> component [
 	^ self parent ifNotNil: [ :decorations | decorations parentComponent ]
 ]
 
+{ #category : 'gt view' }
+LuiComponentDecoration >> componentId [
+	^ ''
+]
+
+{ #category : 'gt view' }
+LuiComponentDecoration >> componentName [
+	^ ''
+]
+
 { #category : 'asking' }
 LuiComponentDecoration >> decorationName [
 	^ self class decorationName
@@ -59,7 +95,7 @@ LuiComponentDecoration >> decorationValue [
 	^ self cachedValue
 ]
 
-{ #category : 'gt views' }
+{ #category : 'gt view' }
 LuiComponentDecoration >> gtComponentFor: aView [
 	<gtView>
 	
@@ -70,7 +106,22 @@ LuiComponentDecoration >> gtComponentFor: aView [
 		view: #gtComponentsFor:
 ]
 
-{ #category : 'gt views' }
+{ #category : 'gt view' }
+LuiComponentDecoration >> gtParentComponentsFor: aView [
+	<gtView>
+	
+	^ aView columnedTree
+		title: 'Parents';
+		priority: 15;
+		expandUpTo: 4;
+		items: [ self parent isNil ifTrue: [ {} ] ifFalse: [ { self } ] ];
+		children: #parentViewComponents;
+		column: 'Component Class' text: [ :aComponent | aComponent class name ];
+		column: 'Name' text: [ :aComponent | aComponent componentName displayString ];
+		column: 'ID' text: [ :aComponent | aComponent componentId displayString ]
+]
+
+{ #category : 'gt view' }
 LuiComponentDecoration >> gtViewDecorationsOn: aView [
 	<gtView>
 	^ aView forward
@@ -83,12 +134,18 @@ LuiComponentDecoration >> gtViewDecorationsOn: aView [
 { #category : 'initialize' }
 LuiComponentDecoration >> initialize [
 	super initialize.
-	self valueBlock: [ ]
+	self valueBlock: [ ].
+	self beCacheEnabled.
 ]
 
-{ #category : 'initialze' }
+{ #category : 'initialize' }
 LuiComponentDecoration >> initializeOn: aDecorations [ 
 	self parent: aDecorations
+]
+
+{ #category : 'testing' }
+LuiComponentDecoration >> isCacheDisabled [
+	^ self cacheDisabled == true
 ]
 
 { #category : 'accessing' }
@@ -99,6 +156,21 @@ LuiComponentDecoration >> parent [
 { #category : 'accessing' }
 LuiComponentDecoration >> parent: anObject [
 	parent := anObject
+]
+
+{ #category : 'accessing' }
+LuiComponentDecoration >> parentComponent [
+	^ self parent
+]
+
+{ #category : 'accessing' }
+LuiComponentDecoration >> parentComponent: anObject [
+	self parent: anObject
+]
+
+{ #category : 'gt view' }
+LuiComponentDecoration >> parentViewComponents [
+	^ OrderedCollection with: self parentComponent
 ]
 
 { #category : 'accessing' }

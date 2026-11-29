@@ -25,5 +25,6 @@ LuiPasswordInput >> gtViewBaseTagName [
 LuiPasswordInput >> renderComponentOn: html [
 	html passwordInput
 		addCommonAttributes: self;
+		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self displayValue
 ]

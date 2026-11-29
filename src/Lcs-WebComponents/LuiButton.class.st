@@ -26,6 +26,11 @@ LuiButton >> beButtonType [
 	self buttonTypeAttribute beButtonType
 ]
 
+{ #category : 'properties - command' }
+LuiButton >> beDisabled [
+	self attributes beDisabled
+]
+
 { #category : 'initialize' }
 LuiButton >> beSubmitType [
 	self buttonTypeAttribute beSubmitType
@@ -59,11 +64,6 @@ LuiButton >> componentAttributesClass [
 { #category : 'defaults' }
 LuiButton >> defaultCssClasses [
 	^ OrderedCollection with: LuiCssClassesMap / #pushButton
-]
-
-{ #category : 'attributes' }
-LuiButton >> execute: aBlock updating: aComponentsBlocks [
-	^ self onClickScriptBlockAttribute execute: aBlock updating: aComponentsBlocks
 ]
 
 { #category : 'testing' }
@@ -145,6 +145,16 @@ LuiButton >> onClick [
 { #category : 'attributes' }
 LuiButton >> onClick: aString [
 	self attributes onClick: aString
+]
+
+{ #category : 'attributes' }
+LuiButton >> onClick: aBlock onCompleteUpdateComponents: aComponentsBlocks [
+	^ self onClickScriptBlockAttribute onClick: aBlock onCompleteUpdateComponents: aComponentsBlocks
+]
+
+{ #category : 'attributes' }
+LuiButton >> onClick: aBlock updateComponents: aComponentsBlocks [
+	^ self onClickScriptBlockAttribute onClick: aBlock updateComponents: aComponentsBlocks
 ]
 
 { #category : 'rendering' }

@@ -11,3 +11,8 @@ LcsGuestUser class >> passwordSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsGuestPasswordSlot new
 ]
+
+{ #category : 'testing' }
+LcsGuestUser >> isGuestUser [
+	^ true
+]
