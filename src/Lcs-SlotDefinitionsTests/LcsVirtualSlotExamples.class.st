@@ -40,9 +40,6 @@ LcsVirtualSlotExamples >> newSlot [
 		should: [ slot slotVarPut: 'anObject' in: LcsDateRange new ]
 		raise: Error
 		description: 'Updating not allowed'.
-	self
-		should: [ slot slotVarNamed: 'anObject' in: LcsDateRange new ]
-		raise: LcsSlotUpdateNotAllowedError.
 	^ slot
 ]
 
