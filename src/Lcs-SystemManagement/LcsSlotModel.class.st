@@ -332,6 +332,13 @@ LcsSlotModel >> gtViewSlotModelFor: aView [
 			tooltip: 'Browse ' , self class name
 			action: [ :aButton :aTab | 
 				aButton phlow spawnObject: self class ];
+		actionButtonDo: [ :aButtonAction | 
+			aButtonAction
+				icon: BrGlamorousVectorIcons add;
+				tooltip: 'Recreate slot model';
+				action: [ :aButton | 
+					self domainClass initializeSlotModel.
+					aButton phlow fireViewUpdateWish  ] ];
 		actionUpdateButton;
 		yourself
 

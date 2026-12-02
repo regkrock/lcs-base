@@ -31,7 +31,7 @@ LuiBrand >> brandName: aString [
 LuiBrand >> initializeNamed: aName logoComponent: aLogoComponent text: aBrandName [ 
 	self initializeNamed: aName. 
 	self
-		cssClass: LuiCssClassesMap / #'brand';
+		cssClass: LuiCssClassesMap / #brand;
 		addComponent: aLogoComponent;
 		addComponent: (
 			(LuiLabel named: 'brandName')

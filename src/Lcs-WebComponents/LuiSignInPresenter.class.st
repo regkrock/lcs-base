@@ -8,7 +8,6 @@ Class {
 
 { #category : 'building' }
 LuiSignInPresenter >> buildComponents [
-	self addComponent: (LuiDiv named: LuiCssClassesMap / #signInWrapper).
 	self cssClass: LuiCssClassesMap / #signInForm.
 	self 
 		addComponent: ((LuiDiv named: 'signinMessage')
@@ -24,13 +23,11 @@ LuiSignInPresenter >> buildComponents [
 				beCurrentPasswordAutocomplete;
 				yourself);
 		addComponent: (LuiErrorMessage named: 'signinError');
-		addComponent: ((LuiSignInButton named: 'signIn')
-				beDisabled;
-				cssClass: LuiCssClassesMap / #signInButton;
-				text: 'Sign In';
+		addComponent: ((LuiSignInButton new)
+				"beDisabled;"
 				serializeForm;
 				onClick: [
-						[ self model signInUser ] 
+						[ self signInUser] 
 							on: LcsSigninError 
 							do: [ :s |
 								(self componentNamed: 'signinError') text: s messageText.
@@ -46,16 +43,14 @@ LuiSignInPresenter >> buildComponents [
 
 { #category : 'building' }
 LuiSignInPresenter >> createAnAccountMessagePresenter [
-	^ (LuiMessagePresenter named: 'createAnAccount')
-		message: 'Create An Account From';
-		yourself
+	^ LuiUserRegistrationPresenter named: 'userRegistrationPresenter' model: LcsUserRegistrationProcess new
 ]
 
 { #category : 'building' }
 LuiSignInPresenter >> newToSeasGroup [
 	| item |
 	(item := LuiDiv named: 'newToSeasMessageGroup')
-			cssClass: LuiCssClassesMap / #'newToSeasMessageGroup';
+			cssClass: LuiCssClassesMap / #newToSeasMessageGroup;
 			addComponent: (
 				(LuiDiv named: 'newToSeasMessage')
 					text: 'New to SEAS Monmout? ';
@@ -69,4 +64,9 @@ LuiSignInPresenter >> newToSeasGroup [
 						update: [ item rootComponent navigationBar ];
 					yourself).
 	^ item
+]
+
+{ #category : 'building' }
+LuiSignInPresenter >> signInUser [
+	self model signInUser ifTrue: [ self rootComponent switchToHomePresenter ]
 ]

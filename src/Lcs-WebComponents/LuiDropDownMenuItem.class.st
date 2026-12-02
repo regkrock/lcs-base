@@ -48,11 +48,11 @@ LuiDropDownMenuItem >> initializeNamed: aComponentName label: aString [
 	self initializeNamed: aComponentName.
 	self
 		addComponent: ((LuiResponsiveNavigationMenuCheckbox named: self checkboxComponentName)
-				cssClass: LuiCssClassesMap / #'submenu-toggle';
+				cssClass: LuiCssClassesMap / #submenuToggle;
 				yourself);
 		addComponent: ((LuiLabel named: self labelComponentName)
 				text: aString;
-				cssClass: LuiCssClassesMap / #'arrow-label';
+				cssClass: LuiCssClassesMap / #'arrowLabel';
 				yourself);
 		addComponent: (LuiSubmenu named: self submenuComponentName)
 ]

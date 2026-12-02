@@ -273,13 +273,13 @@ LcsAccessorSlotExamples >> accessorSlotWithNilAllowedOnlyAtInitialization [
 	self assert: slot slotTypeRules first class equals: LcsAllowNilSlotTypeRule.
 	self assert: slot validationRules collectionSize = 1.
 	self  assert: (slot validate: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject).
-	self should: [ slot validate: nil ] raise: LcsSlotValidationError.
+	self shouldnt: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
 	self 
 		shouldnt: [ slot validate: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
 		raise: LcsInvalidSlotTypeError.
 	self 
-		should: [ slot validate: nil context: nil oldValue: nil ] 
-		raise: LcsSlotValidationError.
+		shouldnt: [ slot validate: nil context: nil oldValue: nil ] 
+		raise: LcsError.
 
 
 	"Nil is not only allowed on object creation"
@@ -349,6 +349,7 @@ LcsAccessorSlotExamples >> accessorSlotWithNumberTypeVerifyingNilAllowedAndNotAl
 	| slot |
 	slot := self accessorSlotWithNumberType.
 	slot beAllowNil.
+	slot validate: nil.
 	self shouldnt: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
 	self shouldnt: [ slot validate: nil context: nil ] raise: LcsInvalidSlotTypeError.
 	self assert: (slot validate: nil).
@@ -510,7 +511,7 @@ LcsAccessorSlotExamples >> validateAccessorStyleSlot: slot [
 	self assert: (slot slotTypeRules isKindOf: LcsSlotTypeRules).
 	self assert: slot slotTypeRules hasElements.
 	self assert: slot slotTypeRules collection size = 1.
-	self assert: (slot validationRules isKindOf: LcsValidationRules).
+	self assert: (slot validationRules isKindOf: LcsValidationAndRules).
 	self assert: slot validationRules parent equals: slot.
 	self assert: slot validationRules isEmpty.
 

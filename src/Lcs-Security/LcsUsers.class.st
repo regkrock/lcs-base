@@ -15,12 +15,20 @@ LcsUsers >> guestuser [
 			yourself ] 
 ]
 
+{ #category : 'testing' }
+LcsUsers >> hasUserWithId: aString [
+	^ [ self userWithId: aString.
+		true ]
+		on: LcsItemNotFoundError
+		do: [ : s | s return: false ]
+]
+
 { #category : 'query' }
 LcsUsers >> superuser [
 	^ self find: [ :each | each class = LcsSuperUser ] ifNone: [ 
 		LcsSuperUser new
 			userId: 'superuser';
-			password: 'R0binHood$';
+			password: 'R0binhood$';
 			yourself ] 
 ]
 

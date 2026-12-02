@@ -9,15 +9,7 @@ Class {
 { #category : 'defaults' }
 LcsAllowNullRule >> defaultConditionBlock [
 	^ [ :value :parentDomainObject :oldValue | 
-		(self slotDefinition isNullObject: value) 
-			ifTrue: [
-				self slotDefinition isNullAllowed 
-					ifTrue: [ true]
-					ifFalse: [ self 
-								signalValidationError: value 
-								context: parentDomainObject 
-								oldValue: oldValue  ] ]
-			ifFalse: [ false ] ]
+		self isValid: value domainObject: parentDomainObject oldValue: oldValue ]
 ]
 
 { #category : 'defaults' }
@@ -28,4 +20,12 @@ LcsAllowNullRule >> defaultDescription [
 { #category : 'defaults' }
 LcsAllowNullRule >> defaultErrorMessage [
 	^ 'Attempt to set slot to null when null not allowed'
+]
+
+{ #category : 'defaults' }
+LcsAllowNullRule >> isValid: value domainObject: domainObject oldValue: oldValue [
+	value isNil ifTrue: [ ^ false ].
+	(self slotDefinition isNullObject: value)
+		ifTrue: [ ^ self slotDefinition isNullAllowed ].
+	^ true
 ]

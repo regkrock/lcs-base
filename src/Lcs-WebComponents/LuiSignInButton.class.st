@@ -11,7 +11,9 @@ LuiSignInButton >> initialize [
 	super initialize.
 	self 
 		componentName: 'signInButton';
-		cssClass: LuiCssClassesMap / #signInButton
+		cssClass: LuiCssClassesMap / #signInButton;
+		label: 'Sign In'
+
 		
 ]
 

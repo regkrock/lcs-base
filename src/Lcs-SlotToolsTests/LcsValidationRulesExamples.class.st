@@ -7,12 +7,12 @@ Class {
 }
 
 { #category : 'examples' }
-LcsValidationRulesExamples >> initialNilAndTwoDateRules [
+LcsValidationRulesExamples >> initialNilAndTwoDateAndRules [
 	<gtExample>
 	| rules dateRules |
-	rules := self newRules.
+	rules := self newAndRules.
 	rules addRule: LcsAllowInitialNilRule new.
-	dateRules := rules addRule: (LcsValidationRules newAndRules description: 'Validate Date'; yourself).
+	dateRules := rules addRule: (LcsValidationAndRules newAndRules description: 'Validate Date'; yourself).
 	dateRules addRule: LcsValidationRuleExamples new dateOnOrAfterTodayRule.
 	dateRules addRule: LcsValidationRuleExamples new dateOnOrBeforeTodayRule.
 	self assert: rules collection size = 2.
@@ -21,12 +21,47 @@ LcsValidationRulesExamples >> initialNilAndTwoDateRules [
 	self should: [ rules validate: (Date today addDays: 1) ] raise: LcsSlotValidationError. 
 	self should: [ rules validate: (Date today subtractDays: 1) ] raise: LcsSlotValidationError. 
 	self assert: rules asCreationString equals: 
-'LcsValidationRules new
+'LcsValidationAndRules new
 	addRule: (
 		LcsAllowInitialNilRule new);
 	addRule: (
-		LcsValidationRules new
-			beAndEvaluationType;
+		LcsValidationAndRules new
+			description: ''Validate Date'';
+			addRule: (
+				LcsValidationRule new
+					description: ''Date must be today or beyond'';
+					conditionBlock: [ :newDate | newDate >= Date today ];
+					yourself);
+			addRule: (
+				LcsValidationRule new
+					description: ''Date must be on or before today'';
+					conditionBlock: [ :newDate | newDate <= Date today ];
+					yourself);
+			yourself);
+	yourself'.
+	^ rules
+]
+
+{ #category : 'examples' }
+LcsValidationRulesExamples >> initialNilAndTwoDateRules [
+	<gtExample>
+	| rules dateRules |
+	rules := self newRules.
+	rules addRule: LcsAllowInitialNilRule new.
+	dateRules := rules addRule: (LcsValidationAndRules newAndRules description: 'Validate Date'; yourself).
+	dateRules addRule: LcsValidationRuleExamples new dateOnOrAfterTodayRule.
+	dateRules addRule: LcsValidationRuleExamples new dateOnOrBeforeTodayRule.
+	self assert: rules collection size = 2.
+	self assert: dateRules collection size = 2.
+	self assert: (rules validate: Date today).
+	self should: [ rules validate: (Date today addDays: 1) ] raise: LcsSlotValidationError. 
+	self should: [ rules validate: (Date today subtractDays: 1) ] raise: LcsSlotValidationError. 
+	self assert: rules asCreationString equals: 
+'LcsValidationAndRules new
+	addRule: (
+		LcsAllowInitialNilRule new);
+	addRule: (
+		LcsValidationAndRules new
 			description: ''Validate Date'';
 			addRule: (
 				LcsValidationRule new
@@ -47,7 +82,7 @@ LcsValidationRulesExamples >> initialNilAndTwoDateRules [
 LcsValidationRulesExamples >> newAndRules [
 	<gtExample>
 	| rules |
-	rules := LcsValidationRules newAndRules.
+	rules := LcsValidationAndRules newAndRules.
 	self assert: rules collection isEmpty.
 	self assert: rules parent isNil.
 	self assert: (rules collection isKindOf: OrderedCollection).
@@ -56,9 +91,24 @@ LcsValidationRulesExamples >> newAndRules [
 	self assert: (rules validate: 'xxx').
 	self assert: rules description isEmpty.
 	self assert: rules asCreationString equals: 
-'LcsValidationRules new
-	beAndEvaluationType;
-	yourself'.
+'LcsValidationAndRules new'.
+	^ rules
+]
+
+{ #category : 'examples' }
+LcsValidationRulesExamples >> newOrRules [
+	<gtExample>
+	| rules |
+	rules := LcsValidationOrRules newAndRules.
+	self assert: rules collection isEmpty.
+	self assert: rules parent isNil.
+	self assert: (rules collection isKindOf: OrderedCollection).
+	self assert: (rules validate: Date today).
+	self assert: ( rules validate: (Date today addDays: 1)). 
+	self assert: (rules validate: 'xxx').
+	self assert: rules description isEmpty.
+	self assert: rules asCreationString equals: 
+'LcsValidationOrRules new'.
 	^ rules
 ]
 
@@ -66,14 +116,14 @@ LcsValidationRulesExamples >> newAndRules [
 LcsValidationRulesExamples >> newRules [
 	<gtExample>
 	| rules |
-	rules := LcsValidationRules new.
+	rules := LcsValidationAndRules new.
 	self assert: rules collection isEmpty.
 	self assert: rules parent isNil.
 	self assert: (rules collection isKindOf: OrderedCollection).
 	self assert: (rules validate: Date today).
 	self assert: ( rules validate: (Date today addDays: 1)). 
 	self assert: (rules validate: 'xxx').
-	self assert: rules asCreationString equals: 'LcsValidationRules new'.
+	self assert: rules asCreationString equals: 'LcsValidationAndRules new'.
 	^ rules
 ]
 
@@ -89,7 +139,7 @@ LcsValidationRulesExamples >> rulesWithDateOnOrAfterTodayRule [
 		should: [ rules validate: (Date today subtractDays: 1) ]
 		raise: LcsSlotValidationError.
 	self assert: rules asCreationString equals: 
-'LcsValidationRules new
+'LcsValidationAndRules new
 	addRule: (
 		LcsValidationRule new
 			description: ''Date must be today or beyond'';
@@ -133,8 +183,7 @@ LcsValidationRulesExamples >> twoDateRules [
 	self should: [ rules validate: (Date today addDays: 1) ] raise: LcsSlotValidationError. 
 	self should: [ rules validate: (Date today subtractDays: 1) ] raise: LcsSlotValidationError. 
 	self assert: rules asCreationString equals: 
-'LcsValidationRules new
-	beAndEvaluationType;
+'LcsValidationAndRules new
 	addRule: (
 		LcsValidationRule new
 			description: ''Date must be today or beyond'';

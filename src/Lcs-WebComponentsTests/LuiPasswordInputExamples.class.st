@@ -23,11 +23,11 @@ LuiPasswordInputExamples >> newComponent [
 	self assert: component autocomplete isNil.
 	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
 	component beCurrentPasswordAutocomplete.
-	self assert: component autocomplete equals: 'current-xxxx'.
-	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="current-xxxx" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
+	self assert: component autocomplete equals: 'current-password'.
+	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="current-password" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
 	component beNewPasswordAutocomplete.
-	self assert: component autocomplete equals: 'new-xxxx'.
-	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="new-xxxx" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
+	self assert: component autocomplete equals: 'new-password'.
+	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="new-password" class="inputField" name="1" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="" type="password"/>'.
 	component beNoAutocomplete.
 	self assert: component autocomplete equals: nil.
 	^ component

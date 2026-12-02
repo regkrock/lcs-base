@@ -1,5 +1,5 @@
 Class {
-	#name : 'LcsPasswordSlotExample',
+	#name : 'LcsPasswordSlotExamples',
 	#superclass : 'LcsExamples',
 	#category : 'Lcs-SystemManagementTests-Examples',
 	#package : 'Lcs-SystemManagementTests',
@@ -7,7 +7,7 @@ Class {
 }
 
 { #category : 'examples' }
-LcsPasswordSlotExample >> auditorOnSlotWithNilPassword [
+LcsPasswordSlotExamples >> auditorOnSlotWithNilPassword [
 	<gtExample>
 	| slot auditor |
 	slot := self newSlot.
@@ -19,7 +19,7 @@ LcsPasswordSlotExample >> auditorOnSlotWithNilPassword [
 ]
 
 { #category : 'examples' }
-LcsPasswordSlotExample >> auditorOnSlotWithNullPassword [
+LcsPasswordSlotExamples >> auditorOnSlotWithNullPassword [
 	<gtExample>
 	| slot auditor |
 	slot := self newSlot.
@@ -31,7 +31,7 @@ LcsPasswordSlotExample >> auditorOnSlotWithNullPassword [
 ]
 
 { #category : 'examples' }
-LcsPasswordSlotExample >> auditorOnSlotWithValidPasssword [
+LcsPasswordSlotExamples >> auditorOnSlotWithValidPasssword [
 	<gtExample>
 	| slot auditor |
 	slot := self newSlot.
@@ -45,12 +45,12 @@ LcsPasswordSlotExample >> auditorOnSlotWithValidPasssword [
 ]
 
 { #category : 'examples' }
-LcsPasswordSlotExample >> newAuditor [
+LcsPasswordSlotExamples >> newAuditor [
 	^ LcsConditionsValidator newOn: self
 ]
 
 { #category : 'examples' }
-LcsPasswordSlotExample >> newSlot [
+LcsPasswordSlotExamples >> newSlot [
 	<gtExample>
 	| aSlot blockString |
 	blockString := [ :value :domainObject :oldValue | LcsPasswordHasher hashPassword: value ] printString.
@@ -65,11 +65,27 @@ LcsPasswordSlotExample >> newSlot [
 		equals: blockString.
 	self assert: aSlot inputComponentClass equals: LuiPasswordInput.
 	aSlot inputComponentClass.
+	self should: [ aSlot validate: 'abc' ] raise: LcsSlotValidationError.
+	self shouldnt: [ aSlot validate: 'A1sdfajs$dd1' ] raise: LcsSlotValidationError.
 	^ aSlot
 ]
 
 { #category : 'examples' }
-LcsPasswordSlotExample >> validateSlotTypeRulesForSlot [
+LcsPasswordSlotExamples >> passwordSlotWithNoValidation [
+	<gtExample>
+	| slot |
+	slot := LcsPasswordSlot new
+		makeDirectUpdateOfVariable;
+		removeValidationRuleWithDescription: 'Password is required';
+		yourself.
+	self assert: slot validationRules collection size equals: 1.
+	slot validate: 'abc'.
+	self shouldnt: [ slot validate: 'abc' ] raise: LcsSlotValidationError.
+	slot 
+]
+
+{ #category : 'examples' }
+LcsPasswordSlotExamples >> validateSlotTypeRulesForSlot [
 	<gtExample>
 	| slot rule |
 	slot := self newSlot.
@@ -117,7 +133,7 @@ LcsPasswordSlotExample >> validateSlotTypeRulesForSlot [
 ]
 
 { #category : 'examples' }
-LcsPasswordSlotExample >> validateValidationRulesForSlot [
+LcsPasswordSlotExamples >> validateValidationRulesForSlot [
 	<gtExample>
 	| slot rule |
 	slot := self newSlot.
@@ -129,8 +145,7 @@ LcsPasswordSlotExample >> validateValidationRulesForSlot [
 		assert: (rule validate: '' context: 'xxxx' oldValue: nil "LcsApplicationEnvironment undefinedObject") 
 		description: 'This is the right type'.
 	self 
-		should: [ rule validate: '' context: 'xxxx' oldValue: '' ] 
-		raise: LcsSlotValidationError
+		deny: (rule validate: '' context: 'xxxx' oldValue: '') 
 		description: 'Empty string is only allowed to replace nil'.
 	self 
 		deny: (rule validate: 'Abcd12efg#' context: 'xxxx' oldValue: '') 

@@ -34,7 +34,7 @@ LuiMenu >> buildFrom: aNavigationMenuDefinition [
 
 { #category : 'defaults' }
 LuiMenu >> defaultCssClasses [
-	^ OrderedCollection with: LuiCssClassesMap / #'menu'
+	^ OrderedCollection with: LuiCssClassesMap / #menu
 ]
 
 { #category : 'gt views' }
@@ -51,7 +51,7 @@ LuiMenu >> initialize [
 { #category : 'initialize' }
 LuiMenu >> initializeSubmenuNamed: aComponentName [
 	self componentName: aComponentName.
-	self cssClass: LuiCssClassesMap / #'submenu'
+	self cssClass: LuiCssClassesMap / #submenu
 ]
 
 { #category : 'rendering' }

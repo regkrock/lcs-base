@@ -10,7 +10,7 @@ Class {
 LuiExampleCompanyPageLayoutTemplate >> aboutContactItemDefinition [
 	| item |
 	^ (item := LuiMenuItem named: 'contactMenuItem')
-		cssClass: LuiCssClassesMap / #'nav-item';
+		cssClass: LuiCssClassesMap / #'navItem';
         beButtonType;
 		buttonLabel: 'About';
 		buttonOnClickExecute: [ item rootComponent switchMainComponentTo: self aboutPresenterDefinition]
@@ -32,7 +32,7 @@ LuiExampleCompanyPageLayoutTemplate >> aboutUsMenuItemDefinition [
 	| item |
 	^ (item :=  LuiMenuItem named: 'aboutUs')
 		anchorLabel: 'About Us';
-		cssClass: LuiCssClassesMap / #'submenu-item';
+		cssClass: LuiCssClassesMap / #submenuItem;
 		callback: [
 			item rootComponent mainForm switchToComponent: (
 				(LuiMessagePresenter named: 'aboutUsPresenter')
@@ -46,7 +46,7 @@ LuiExampleCompanyPageLayoutTemplate >> careersMenuItemDefinition [
 	| item |
 	^ (item :=  LuiMenuItem named: 'careers')
 		anchorLabel: 'Careers';
-		cssClass: LuiCssClassesMap / #'submenu-item';
+		cssClass: LuiCssClassesMap / #'submenuItem';
 		callback: [
 			item rootComponent mainForm switchToComponent: (
 				(LuiMessagePresenter named: 'careersPresenter')
@@ -71,7 +71,7 @@ LuiExampleCompanyPageLayoutTemplate >> contactSubenuComponentDefinition [
 LuiExampleCompanyPageLayoutTemplate >> homeMenuItemComponentDefinition [
 	| item |
 	^ (item := LuiMenuItem named: 'homeMenuItem')
-		cssClass: LuiCssClassesMap / #'nav-item';
+		cssClass: LuiCssClassesMap / #navItem;
 		beButtonType;
 		buttonLabel: 'Home';
 		buttonOnClickExecute: [ item rootComponent switchToHomePresenter ]
@@ -96,7 +96,7 @@ LuiExampleCompanyPageLayoutTemplate >> ourTeamMenuItemDefinition [
 	| item |
 	^ (item :=  LuiMenuItem named: 'ourTeam')
 		anchorLabel: 'Our Team';
-		cssClass: LuiCssClassesMap / #'submenu-item';
+		cssClass: LuiCssClassesMap / #submenuItem;
 		callback: [
 			item rootComponent mainForm switchToComponent: (
 				(LuiMessagePresenter named: 'ourteamPresenter')

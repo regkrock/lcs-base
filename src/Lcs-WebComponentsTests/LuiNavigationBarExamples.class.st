@@ -11,7 +11,7 @@ LuiNavigationBarExamples >> exampleNavigationBar [
 	<gtExample>
 	| navigationBar |
 	navigationBar := self newNavigationBar.
-	navigationBar cssClass: LuiCssClassesMap / #'navbar'.
+	navigationBar cssClass: LuiCssClassesMap / #navbar.
 	navigationBar addComponent: ((LuiLabel named: 'menuToggleLabel')
 							for: 'menu-toggle';
 							cssClass: 'hamburger';

@@ -111,7 +111,7 @@ LcsAccessorSlotBuilderExamples >> builderWithTestValidationRule [
 	| rule builder |
 	rule := LcsValidationRule new
 				description: 'Test';
-				conditionBlock: [ :value | ];
+				conditionBlock: [ :value | true ];
 				yourself.
 	builder := self newBuilder.
 	builder addValidationRule: rule.
@@ -148,7 +148,7 @@ LcsAccessorSlotBuilderExamples >> newBuilder [
 	self assert: builder jobSteps hasNoJobSteps.
 	self assert: builder refactorings isEmpty.
 	self assert: builder state equals: 'Initial'.
-	self assert: builder validationRules class == LcsValidationRules.
+	self assert: builder validationRules class == LcsValidationAndRules.
 	self assert: builder validationRules hasNoElements.	^ builder
 ]
 

@@ -8,16 +8,7 @@ Class {
 
 { #category : 'defaults' }
 LcsAllowNilRule >> defaultConditionBlock [
-	^ [ :value :parentDomainObject :oldValue | 
-		(value isNil) 
-			ifTrue: [
-				self slotDefinition isNilAllowed 
-					ifTrue: [ true]
-					ifFalse: [ self 
-								signalValidationError: value 
-								context: parentDomainObject 
-								oldValue: oldValue  ] ]
-			ifFalse: [ false ] ]
+	^ [ :value :parentDomainObject :oldValue | self isValid: value domainObject: parentDomainObject oldValue: oldValue ]
 ]
 
 { #category : 'defaults' }
@@ -28,4 +19,10 @@ LcsAllowNilRule >> defaultDescription [
 { #category : 'defaults' }
 LcsAllowNilRule >> defaultErrorMessage [
 	^ 'Attempt to set slot to nil when nil not allowed'
+]
+
+{ #category : 'testing' }
+LcsAllowNilRule >> isValid: value domainObject: domainObject oldValue: oldValue [
+	value isNil ifTrue: [ ^ self slotDefinition isNilAllowed ]. 
+	^true
 ]

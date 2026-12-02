@@ -11,7 +11,7 @@ Class {
 
 { #category : 'defaults' }
 LuiResponsiveNavigationMenuCheckbox >> defaultCssClasses [
-	^ OrderedCollection with: LuiCssClassesMap / #'menu-toggle'
+	^ OrderedCollection with: LuiCssClassesMap / #'menuToggle'
 ]
 
 { #category : 'initialize' }

@@ -16,6 +16,7 @@ LuiCssClassesAttribute class >> attributeName [
 
 { #category : 'css classes' }
 LuiCssClassesAttribute >> addCssClass: aString [
+	self assert: aString isString.
 	(self cssClasses includes: aString) ifFalse: [
 		self cssClasses add: aString.
 		self clearCache. ]

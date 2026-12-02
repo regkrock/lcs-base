@@ -59,6 +59,14 @@ LuiPrototypeSystemRoot >> pageHeader [
 	^ self componentNamed: 'pageHeader'
 ]
 
+{ #category : 'events' }
+LuiPrototypeSystemRoot >> signOutCurrentUser [
+	self currentSystem securityModule signOutCurrentUser.
+	self switchToHomePresenter .
+	self rootComponent mainForm removeSwitchableComponentNamed: 'signInPresenter'.
+
+]
+
 { #category : 'components - definition' }
 LuiPrototypeSystemRoot >> switchMainComponentTo: aComponent [
 	self mainForm switchToComponent: aComponent

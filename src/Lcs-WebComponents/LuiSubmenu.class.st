@@ -8,5 +8,5 @@ Class {
 
 { #category : 'defaults' }
 LuiSubmenu >> defaultCssClasses [
-	^ OrderedCollection with: LuiCssClassesMap / #'submenu'
+	^ OrderedCollection with: LuiCssClassesMap / #submenu
 ]

@@ -10,7 +10,7 @@ Class {
 LuiDiv class >> mobileMenuButton [
 	^ self new
 		componentName: 'mobileMenuButton';
-		cssClass: LuiCssClassesMap / #'mobile-menu-btn';
+		cssClass: LuiCssClassesMap / #mobileMenuButton;
 		addComponent: LuiImage newMobileMenuIcon;
 		yourself
 ]

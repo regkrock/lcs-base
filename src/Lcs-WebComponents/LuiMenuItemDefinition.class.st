@@ -21,8 +21,8 @@ LuiMenuItemDefinition >> asMenuComponent [
 	menu := LuiMenuItem named: self componentName.
 	menu cssClass: (
 		self parent isNavigationMenuDefinition 
-			ifTrue: [ LuiCssClassesMap / #'nav-item']
-			ifFalse: [ LuiCssClassesMap / #'submenu-item' ]).
+			ifTrue: [ LuiCssClassesMap / #navItem]
+			ifFalse: [ LuiCssClassesMap / #submenuItem ]).
 	self isAnchor ifTrue: [
 		menu anchorLabel: self label.
 		menu anchorHref: self url].

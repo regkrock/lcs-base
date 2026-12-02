@@ -14,16 +14,7 @@ LcsAllowInitialNullRule >> defaultAuditMessage [
 { #category : 'defaults' }
 LcsAllowInitialNullRule >> defaultConditionBlock [
 	^ [ :value :parentDomainObject :oldValue | 
-		(self slotDefinition isNullObject: value) 
-			ifTrue: [ 
-				(self slotDefinition isInitialNullNotAllowed or: [ oldValue isNotNil ]) 
-					ifTrue: [
-						self 
-							signalValidationError: value 
-							context: parentDomainObject 
-							oldValue: oldValue  ]
-					ifFalse: [ true ] ]
-			ifFalse: [ false ] ].
+	self isValid: value domainObject: parentDomainObject oldValue: oldValue ]
 ]
 
 { #category : 'defaults' }
@@ -34,4 +25,11 @@ LcsAllowInitialNullRule >> defaultDescription [
 { #category : 'defaults' }
 LcsAllowInitialNullRule >> defaultErrorMessage [
 	^ 'Attempt to initialize slot with null when in a state other than initialization'
+]
+
+{ #category : 'testing' }
+LcsAllowInitialNullRule >> isValid: value domainObject: aDomainObject oldValue: oldValue [
+	value isNil ifTrue: [ ^ false ].
+	(self slotDefinition isNullObject: value) ifFalse: [ ^ true ].
+	^ self slotDefinition isInitialNullAllowed and: [ oldValue isNil ]
 ]

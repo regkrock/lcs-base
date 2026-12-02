@@ -15,6 +15,7 @@ LcsSignInProcess class >> passwordSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsPasswordSlot new
 		makeDirectUpdateOfVariable;
+		removeValidationRuleWithDescription: 'Password is required';
 		yourself
 ]
 

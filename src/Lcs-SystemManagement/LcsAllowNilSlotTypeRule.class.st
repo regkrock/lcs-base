@@ -35,3 +35,11 @@ LcsAllowNilSlotTypeRule >> isNilAllowed [
 LcsAllowNilSlotTypeRule >> isNilRule [
 	^ true
 ]
+
+{ #category : 'defaults' }
+LcsAllowNilSlotTypeRule >> validateValue: value domainObject: parentDomainObject oldValue: oldValue [ 
+	value isNil ifFalse: [ ^ true ].
+	self isNilAllowed ifTrue: [ ^ true ].
+	self signalInvalidSlotTypeError: value for: parentDomainObject.
+	^ false
+]

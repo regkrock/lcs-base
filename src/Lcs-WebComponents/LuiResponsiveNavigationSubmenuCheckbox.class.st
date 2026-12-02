@@ -8,7 +8,7 @@ Class {
 
 { #category : 'defaults' }
 LuiResponsiveNavigationSubmenuCheckbox >> defaultCssClasses [
-	^ OrderedCollection with: LuiCssClassesMap / #'menu-toggle-checkbox'
+	^ OrderedCollection with: LuiCssClassesMap / #menuToggleCheckbox
 ]
 
 { #category : 'as yet unclassified' }

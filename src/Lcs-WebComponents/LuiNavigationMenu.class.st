@@ -8,7 +8,7 @@ Class {
 
 { #category : 'defaults' }
 LuiNavigationMenu >> defaultCssClasses [
-	^ OrderedCollection with: LuiCssClassesMap / #'nav-links'
+	^ OrderedCollection with: LuiCssClassesMap / #navLinks
 ]
 
 { #category : 'inititalize' }

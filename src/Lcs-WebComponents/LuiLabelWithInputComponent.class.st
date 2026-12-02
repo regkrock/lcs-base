@@ -108,6 +108,12 @@ LuiLabelWithInputComponent >> beCurrentPasswordAutocomplete [
 	self inputComponent beCurrentPasswordAutocomplete
 ]
 
+{ #category : 'attributes - commands' }
+LuiLabelWithInputComponent >> beNewPasswordAutocomplete [
+	self inputComponent beNewPasswordAutocomplete
+
+]
+
 { #category : 'css classes' }
 LuiLabelWithInputComponent >> beVerticalDisplay [
 	self addCssClass: LuiCssClassesMap / #verticalInputGroup.

@@ -94,11 +94,18 @@ LcsBaseFileLibrary >> mainCss [
     --text-inverse: var(--ocean-900);
     --accent-primary: var(--ocean-500);
     --accent-hover: var(--ocean-400);
+    --accent-active: var(#FF0000);
+    --accent-link: var(#19ce0fbf);
+    --accent-visited: var(#750bdfc0);
     --accent-highlight: var(--ocean-300);
     --border-subtle: var(--ocean-700);
     --focus-ring: var(--ocean-400);
   }
 }
+a:link{color: var(--accent-link)}
+a:active{color: var(--accent-active)}
+a:visited{color: var(--accent-vistied)}
+a:hover{color: var(--accent-hover)}
 body {
 	font-family: sans-serif;
 	background-color: var(--bg-page);
@@ -181,11 +188,14 @@ body {
       padding: 10px 20px;
     }   
 .applicationArea{
-	/* background: #cccccc; */
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
 	}
 .verticalInputGroup {
 	display: grid;
-	grid-columns-template: 1fr;
+	grid-template-columns: 1fr;
 	}
 .verticalInputLabel {
 	font-size: 0.8rem;

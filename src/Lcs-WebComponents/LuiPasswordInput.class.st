@@ -8,12 +8,12 @@ Class {
 
 { #category : 'commands' }
 LuiPasswordInput >> beCurrentPasswordAutocomplete [
-	self autocomplete: 'current-' , self componentName
+	self autocomplete: 'current-password'
 ]
 
 { #category : 'commands' }
 LuiPasswordInput >> beNewPasswordAutocomplete [
-	self autocomplete: 'new-' , self componentName
+	self autocomplete: 'new-password'
 ]
 
 { #category : 'gt views' }

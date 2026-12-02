@@ -21,8 +21,8 @@ LcsSubmenuDefinition >> asMenuComponent [
 	| menu |
 	menu := LuiDropDownMenuItem named: self componentName label: self label.
 	self parent isNavigationMenuDefinition 
-		ifTrue: [ menu cssClass: LuiCssClassesMap / #'nav-item']
-		ifFalse: [ menu cssClass: LuiCssClassesMap / #'submenu-item'].
+		ifTrue: [ menu cssClass: LuiCssClassesMap / #navItem]
+		ifFalse: [ menu cssClass: LuiCssClassesMap / #submenuItem].
 	self menuComponentDefintions do: [ :each |
 		menu submenuComponent addComponent: each asMenuComponent ].
 	^ menu

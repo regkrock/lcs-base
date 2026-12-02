@@ -17,6 +17,12 @@ LuiCssClassesMap class >> / aSymbol [
 	^ self singleton cssClassFor: aSymbol
 ]
 
+{ #category : 'singleton' }
+LuiCssClassesMap class >> reset [
+	self singleton: nil.
+	self singleton
+]
+
 { #category : 'accessing' }
 LuiCssClassesMap class >> singleton [
 	^ Singleton ifNil: [ Singleton := self basicNew initialize ]
@@ -27,9 +33,48 @@ LuiCssClassesMap class >> singleton: anObject [
 	Singleton := anObject
 ]
 
+{ #category : 'css classes' }
+LuiCssClassesMap >> applicationArea [
+	^ 'applicationArea'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> applicationRoot [
+	^ 'applicationRoot'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> arrowLabel [
+	^ 'arrow-label'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> brand [
+	^ 'brand'
+]
+
+{ #category : 'as yet unclassified' }
+LuiCssClassesMap >> createCssClassMethodFor: aSymbol [
+	| sourceCode |
+	sourceCode := '<1s>
+	^ ''<1s>''' expandMacrosWith: aSymbol.
+	(RBAddMethodChange
+		compile: sourceCode
+		in: self class
+		classified: 'css classes') executeNotifying: [  ]
+]
+
 { #category : 'as yet unclassified' }
 LuiCssClassesMap >> cssClassFor: aSymbol [
-	^ self cssClassesMap at: aSymbol ifAbsentPut: aSymbol asString
+	| cssClassName |
+	cssClassName := self cssClassesMap at: aSymbol ifAbsent: [ nil ].
+	cssClassName ifNotNil: [ ^ cssClassName ].
+
+	(self respondsTo: aSymbol) ifFalse: [ self createCssClassMethodFor: aSymbol ].
+	
+	(self respondsTo: aSymbol) ifTrue: [ ^ self cssClassesMap at: aSymbol put: (self perform: aSymbol) ].
+	
+	^ aSymbol
 ]
 
 { #category : 'accessing' }
@@ -42,8 +87,193 @@ LuiCssClassesMap >> cssClassesMap: anObject [
 	cssClassesMap := anObject
 ]
 
+{ #category : 'css classes' }
+LuiCssClassesMap >> errorMessage [
+	^ 'errorMessage'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> example [
+	^ 'example'
+]
+
 { #category : 'initialize' }
 LuiCssClassesMap >> initialize [
 	super initialize.
 	self cssClassesMap: Dictionary new
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> inputField [
+	^ 'inputField'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> inputFieldError [
+	^ 'inputFieldError'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> inputFieldLabel [
+	^ 'inputFieldLabel'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> labelAndInputRow [
+	^ 'labelAndInputRow'
+]
+
+{ #category : 'css class names' }
+LuiCssClassesMap >> logo [
+	^ 'logo'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> logoImage [
+	^ 'logoImage'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> menu [
+	^ 'menu'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> menuItemTextClass [
+	^ 'menuItemTextClass'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> menuToggle [
+	^ 'menu-toggle'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> menuToggleCheckbox [
+	^ 'menu-toggle-checkbox'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> mobileMenuButton [
+	^ 'mobile-menu-btn'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> navItem [
+	^ 'nav-item'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> navLinks [
+	^ 'nav-links'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> navbar [
+	^ 'navbar'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> newToSeasMessageGroup [
+	^ 'newToSeasMessageGroup'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> pageHeader [
+	^ 'pageHeader'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> pageTitle [
+	^ 'pageTitle'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> pushButton [
+	^ 'pushButton'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> radioButtonAndLabel [
+	^ 'radioButtonAndLabel'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> radioButtons [
+	^ 'radioButtons'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> signInButton [
+	^ 'signInButton'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> signInForm [
+	^ 'signInForm'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> signInWrapper [
+	^ 'signInWrapper'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> signinText [
+	^ 'signinText'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> socailMediaLinks [
+	^ 'socailMediaLinks'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> socialMedia [
+	^ 'socialMedia'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> socialMediaLinks [
+	^ 'sm-links'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> submenu [
+	^ 'submenu'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> submenuItem [
+	^ 'submenu-item'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> submenuRight [
+	^ 'submenu-right'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> submenuToggle [
+	^ 'submenu-toggle'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> topHeader [
+	^ 'topHeader'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> verticalInputField [
+	^ 'verticalInputField'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> verticalInputGroup [
+	^ 'verticalInputGroup'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> verticalInputLabel [
+	^ 'verticalInputLabel'
 ]

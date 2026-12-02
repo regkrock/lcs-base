@@ -8,7 +8,7 @@ Class {
 
 { #category : 'defaults' }
 LuiBaseMenuItem >> defaultCssClasses [
-	^ OrderedCollection with: LuiCssClassesMap / #'nav-item'
+	^ OrderedCollection with: LuiCssClassesMap / #navItem
 ]
 
 { #category : 'gt views' }

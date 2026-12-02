@@ -52,6 +52,27 @@ LcsSlotValidationError >> auditErrorMessage [
 		with: self value
 ]
 
+{ #category : 'gt views' }
+LcsSlotValidationError >> gtSlotPropertiesView: aView [
+	<gtView>
+	<gtExceptionView>
+	^aView forward
+		title: 'Slot Properties';
+		priority: 2;
+		object: [ self slotDefinition ];
+		view: #gtSlotPropertiesViewFor:
+]
+
+{ #category : 'gt views' }
+LcsSlotValidationError >> gtValidationRulesView: aView [
+	<gtView>
+	<gtExceptionView>
+	^aView list
+		title: 'Validation Rules';
+		priority: 2;
+		object: [ self rule ]
+]
+
 { #category : 'instance creation' }
 LcsSlotValidationError >> signalInvalidAuditValue: aValue rule: aRule inSlot: aSlotDefinition context: aDomainObject [
 	self value: aValue.

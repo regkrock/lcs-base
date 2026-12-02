@@ -1,0 +1,49 @@
+Class {
+	#name : 'LcsAllowInitialNilRuleExamples',
+	#superclass : 'LcsExamples',
+	#category : 'Lcs-SystemManagementTests-Examples',
+	#package : 'Lcs-SystemManagementTests',
+	#tag : 'Examples'
+}
+
+{ #category : 'as yet unclassified' }
+LcsAllowInitialNilRuleExamples >> ruleWithInitialNilAllowed [
+	<gtExample>
+	| rule slot|
+	slot := LcsStringSlot new.
+	slot allowInitialNil: true.
+	rule := LcsAllowInitialNilRule new.
+	slot addValidationRule: rule.
+	self assert: rule description equals: rule defaultDescription.
+	self assert: rule errorMessage equals: rule defaultErrorMessage.
+	self assert: rule auditMessage equals: rule defaultAuditMessage.
+
+	self assert: (rule isValid: '' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: 'def').
+	self assert: (rule isValid: '' domainObject: 'xxx' oldValue: 'abc').
+	self assert: (rule isValid: nil domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isValid: nil domainObject: 'xxx' oldValue: '').
+	^ rule
+]
+
+{ #category : 'as yet unclassified' }
+LcsAllowInitialNilRuleExamples >> ruleWithInitialNilNotAllowed [
+	<gtExample>
+	| rule slot|
+	slot := LcsStringSlot new.
+	slot allowInitialNil: false.
+	rule := LcsAllowInitialNilRule new.
+	slot addValidationRule: rule.
+	self assert: rule description equals: rule defaultDescription.
+	self assert: rule errorMessage equals: rule defaultErrorMessage.
+	self assert: rule auditMessage equals: rule defaultAuditMessage.
+
+	self assert: (rule isValid: '' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: 'def').
+	self assert: (rule isValid: '' domainObject: 'xxx' oldValue: 'abc').
+	self assert: (rule isValid: nil domainObject: 'xxx' oldValue: nil).
+	self deny: (rule isValid: nil domainObject: 'xxx' oldValue: '').
+	^ rule
+]

@@ -646,7 +646,7 @@ LuiComponent >> parentComponent: anObject [
 
 { #category : 'components - querying' }
 LuiComponent >> parentComponentId [
-	^ self parentComponent componentId
+	^ (self parentComponent ifNil: [ ^ nil ]) componentId
 ]
 
 { #category : 'components - querying' }

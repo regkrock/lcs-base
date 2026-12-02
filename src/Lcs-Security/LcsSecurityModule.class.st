@@ -100,6 +100,11 @@ LcsSecurityModule >> hasPermissionToWriteSlot: aSlotDefinition in: aDomainObject
 	^ true
 ]
 
+{ #category : 'testing' }
+LcsSecurityModule >> hasUserWithId: aString [
+	^ self users hasUserWithId: aString
+]
+
 { #category : 'loading' }
 LcsSecurityModule >> loadData [
 	super loadData.
@@ -115,6 +120,11 @@ LcsSecurityModule >> securityRoles [
 { #category : 'accessing' }
 LcsSecurityModule >> securityRoles: anObject [
 	self slotVarNamed: 'securityRoles' put: anObject 
+]
+
+{ #category : 'events' }
+LcsSecurityModule >> signOutCurrentUser [
+	self currentUser: self guestuser
 ]
 
 { #category : 'asking' }

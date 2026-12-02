@@ -299,7 +299,7 @@ LcsAccessorSlotBuilder >> initialize [
 	super initialize.
 	self slotTypeRules: (LcsSlotTypeRules newOn: self).
 	self slotTypeRules addRule: self defaultTypeOfSlotRuleClass new.
-	self validationRules: (LcsValidationRules newOn: self).
+	self validationRules: (LcsValidationAndRules newOn: self).
 	self postUpdateActions: (LcsUpdateActions newOn: self)
 ]
 
@@ -498,7 +498,7 @@ LcsAccessorSlotBuilder >> validationRuleItemsDescription [
 
 { #category : 'properties' }
 LcsAccessorSlotBuilder >> validationRules [
-	^ self propertyAt: #validationRules ifAbsentPut: [ LcsValidationRules newOn: self]
+	^ self propertyAt: #validationRules ifAbsentPut: [ LcsValidationAndRules newOn: self]
 ]
 
 { #category : 'properties' }

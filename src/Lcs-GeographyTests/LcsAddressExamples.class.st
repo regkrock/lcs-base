@@ -15,6 +15,7 @@ LcsAddressExamples class >> usaAddress [
 LcsAddressExamples >> britishAddress [
 	<gtExample>
 	| address country |
+	"self ensureCurrentSystemIsDemoSystem."
 	address := self newAddress.
 
 	country := self currentSystem geographyModule countries find: [:each | each isoCode = 'GB'].

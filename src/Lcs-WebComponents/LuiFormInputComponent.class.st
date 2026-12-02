@@ -2,7 +2,8 @@ Class {
 	#name : 'LuiFormInputComponent',
 	#superclass : 'LuiModelWidget',
 	#instVars : [
-		'codec'
+		'codec',
+		'cssErrorClass'
 	],
 	#category : 'Lcs-WebComponents-Widgets',
 	#package : 'Lcs-WebComponents',
@@ -54,9 +55,24 @@ LuiFormInputComponent >> componentIdOf: aComponentName [
 	^ (self myParentPresenterComponent componentNamed: aComponentName) componentId
 ]
 
+{ #category : 'accessing' }
+LuiFormInputComponent >> cssErrorClass [
+	^ cssErrorClass ifNil: [ cssErrorClass := self defaultCssErrorClass ]
+]
+
+{ #category : 'accessing' }
+LuiFormInputComponent >> cssErrorClass: aCssClassName [
+	cssErrorClass := aCssClassName
+]
+
 { #category : 'defaults' }
 LuiFormInputComponent >> defaultCssClasses [
 	^OrderedCollection with: LuiCssClassesMap / #inputField
+]
+
+{ #category : 'defaults' }
+LuiFormInputComponent >> defaultCssErrorClass [
+	^ LuiCssClassesMap / #inputFieldError
 ]
 
 { #category : 'rendering' }
@@ -81,13 +97,13 @@ LuiFormInputComponent >> gtViewTagName [
 
 { #category : 'callbacks' }
 LuiFormInputComponent >> handleCallbackValue: value [
-	self removeCssClass: LuiCssClassesMap / #inputFieldError.
+	self removeCssClass: self cssErrorClass.
 	[ self valueAccessor candidateValue: value.
 	self applyCallbackValue: value.
 	self valueAccessor candidateValue: '' ]
 		on: LcsSlotDefinitionError
 		do: [ :s | 
-			self addCssClass: LuiCssClassesMap / #inputFieldError.
+			self addCssClass: self cssErrorClass.
 			s return: self ]
 ]
 
@@ -123,4 +139,15 @@ LuiFormInputComponent >> name: aName [
 { #category : 'attributes' }
 LuiFormInputComponent >> placeholderAttribute [
 	^ self attributes placeholderAttribute
+]
+
+{ #category : 'commands' }
+LuiFormInputComponent >> removeCssErrorClass [
+	self removeCssClass: self cssErrorClass.
+	self cssErrorClass: ''
+]
+
+{ #category : 'commands' }
+LuiFormInputComponent >> restoreCssErrorClass [
+	self cssErrorClass: self defaultCssErrorClass
 ]

@@ -67,7 +67,7 @@ LcsAccessorSlot >> _initializeSlotWithValue: aValue in: aDomainObject [
 	self slotVarPut: aValue in: aDomainObject oldValue: LcsApplicationEnvironment undefinedObject
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'presenter - building' }
 LcsAccessorSlot >> addLabelAndInputTo: aPresenter [
 	| labelAndInputGridComponent |
 	labelAndInputGridComponent := aPresenter addComponent: (LuiDiv named: 'labelAndInputGrid').
@@ -110,6 +110,11 @@ LcsAccessorSlot >> addValidationRuleBlock: aBlock description: aString [
 { #category : 'slot model' }
 LcsAccessorSlot >> addValidationRuleBlock: aBlock description: aString errorMessage: aStringOrBlock [
 	^ self validationRules addRuleBlock: aBlock description: aString errorMessage: aStringOrBlock
+]
+
+{ #category : 'commands' }
+LcsAccessorSlot >> allValidationRulesMustEvaluateToTrue [
+	self validationRules beAndEvaluationType
 ]
 
 { #category : 'properties' }
@@ -365,7 +370,7 @@ LcsAccessorSlot >> defaultPragmaSelector [
 	^ self class accessorSlotDefinitionName
 ]
 
-{ #category : 'initialize' }
+{ #category : 'defaults' }
 LcsAccessorSlot >> defaultPresaveTransformBlock [
 	^ [ :value :domainObject :oldValue | value ]
 ]
@@ -492,7 +497,7 @@ LcsAccessorSlot >> initialize [
 	self makeUpdateOfVariableViaUnitOfWork.
 	self slotTypeRules: (LcsSlotTypeRules newOn: self).
 	self slotTypeRules addRule: self defaultTypeOfSlotRuleClass new.
-	self validationRules: (LcsValidationRules newOn: self).
+	self validationRules: (LcsValidationAndRules newOn: self).
 	self postUpdateActions: (LcsUpdateActions newOn: self).
 	self initialValueBlock: self defaultInitialValueBlock.
 	self prevalidationTransformBlock: self defaultPrevalidationTransformBlock.

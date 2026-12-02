@@ -59,7 +59,7 @@ LuiImageExamples >> seasideImageComponent [
 	<gtExample>
 	| component |
 	component := (LuiImage named: 'logo')
-					cssClass: LuiCssClassesMap / #'logo';
+					cssClass: LuiCssClassesMap / #logo;
 					title: 'Seas Monmouth';
 					altText: 'The Seas Monmouth logo';
 					url: self currentSystem fileLibraryClass / #favicon.	

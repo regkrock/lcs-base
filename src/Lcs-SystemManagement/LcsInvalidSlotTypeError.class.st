@@ -87,6 +87,17 @@ LcsInvalidSlotTypeError >> gtSlotDefinitionMethods: aView [
 ]
 
 { #category : 'gt view' }
+LcsInvalidSlotTypeError >> gtSlotPropertiesView: aView [
+	<gtView>
+	<gtExceptionView>
+	^aView forward
+		title: 'Slot Properties';
+		priority: 2;
+		object: [ self slotDefinition ];
+		view: #gtSlotPropertiesViewFor:
+]
+
+{ #category : 'gt view' }
 LcsInvalidSlotTypeError >> gtSlotPropertiesViewFor: aView [
 	<gtView>
 	<gtExceptionView>

@@ -11,7 +11,7 @@ LuiMenuExamples >> addSubSubMenuTo: submenu [
 	| subSubMenu |
 	subSubMenu := ((LuiMenu newSubmenuNamed: 'contactSubMenuSubmenu')
 					removeAllCssClasses;
-					cssClass: LuiCssClassesMap / #'submenu-right';
+					cssClass: LuiCssClassesMap / #submenuRight;
 					yourself).
 	submenu  addComponent: subSubMenu.
 	subSubMenu
@@ -33,7 +33,7 @@ LuiMenuExamples >> addSubmenuTo: contactMenuItem [
 
 	submenu := (LuiMenu newSubmenuNamed: 'contactSubMenu')
 				removeAllCssClasses;
-				cssClass: LuiCssClassesMap / #'submenu';
+				cssClass: LuiCssClassesMap / #submenu;
 				yourself.
 	self assert: submenu componentName equals: 'contactSubMenu'.
 	"self assert: submenu cssClassesString equals: 'submenu'."

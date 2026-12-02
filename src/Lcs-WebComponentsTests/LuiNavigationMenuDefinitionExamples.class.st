@@ -71,28 +71,28 @@ LuiNavigationMenuDefinitionExamples >> softwareCompanyNavigatioMenuFromHandCoded
 				addMenuItem: ((LuiMenuItem named: 'webDesign')
 						anchorHref: '#';
 						anchorLabel: 'Web Design';
-						cssClass: LuiCssClassesMap / #'submenu-item');
+						cssClass: LuiCssClassesMap / #submenuItem);
 				addMenuItem: (((LuiDropDownMenuItem named: 'development' label: 'Development')
-					cssClass: LuiCssClassesMap / #'submenu-item')
+					cssClass: LuiCssClassesMap / #submenuItem)
 						addMenuItem: ((LuiMenuItem named: 'frontEnd')
 								anchorHref: '#';
 								anchorLabel: 'Frontend Code';
-								cssClass: LuiCssClassesMap / #'submenu-item';
+								cssClass: LuiCssClassesMap / #submenuItem;
 								yourself);
 						addMenuItem: ((LuiMenuItem named: 'backend')
 								anchorHref: '#';
 								anchorLabel: 'Backend Logic';
-								cssClass: LuiCssClassesMap / #'submenu-item';
+								cssClass: LuiCssClassesMap / #submenuItem;
 								yourself);
 						addMenuItem: ((LuiMenuItem named: 'mobile')
 								anchorHref: '#';
 								anchorLabel: 'Mobile Apps';
-								cssClass: LuiCssClassesMap / #'submenu-item';
+								cssClass: LuiCssClassesMap / #submenuItem;
 								yourself));
 				addMenuItem: ((LuiMenuItem named: 'seoMarketing')
 						anchorHref: '#';
 						anchorLabel: 'SEO Marketing';
-						cssClass: LuiCssClassesMap / #'submenu-item');
+						cssClass: LuiCssClassesMap / #submenuItem);
 				yourself);
 		addComponent: (((LuiDropDownMenuItem named: 'company' label: 'Company')
 									cssClass: 'nav-item';
@@ -100,15 +100,15 @@ LuiNavigationMenuDefinitionExamples >> softwareCompanyNavigatioMenuFromHandCoded
 				addMenuItem: ((LuiMenuItem named: 'aboutUs')
 						anchorHref: '#';
 						anchorLabel: 'About Us';
-						cssClass: LuiCssClassesMap / #'submenu-item');
+						cssClass: LuiCssClassesMap / #submenuItem);
 				addMenuItem: ((LuiMenuItem named: 'ourTeam')
 						anchorHref: '#';
 						anchorLabel: 'Our Team';
-						cssClass: LuiCssClassesMap / #'submenu-item');
+						cssClass: LuiCssClassesMap / #submenuItem);
 				addMenuItem: ((LuiMenuItem named: 'carrers')
 						anchorHref: '#';
 						anchorLabel: 'Carrers';
-						cssClass: LuiCssClassesMap / #'submenu-item');
+						cssClass: LuiCssClassesMap / #submenuItem);
 				yourself);
 		addComponent: ((LuiMenuItem named: 'contact')
 				anchorHref: '#';

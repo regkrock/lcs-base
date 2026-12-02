@@ -88,6 +88,23 @@ LcsBaseRules >> addRulesTo: stream [
 		separatedBy: [ stream nextPutAll: ';' ]
 ]
 
+{ #category : 'validations' }
+LcsBaseRules >> andValidate: aValue context: aDomainObject oldValue: anOldValue [
+	self collection do: [ :eachRule | 
+		(eachRule
+			validate: aValue
+			context: aDomainObject
+			oldValue: anOldValue)
+				ifFalse: [ LcsSlotValidationError
+						signalInvalidValue: aValue
+						rule: eachRule
+						inSlot: self parent
+						oldValue: anOldValue
+						context: aDomainObject.
+						^ false ] ].
+	^ true
+]
+
 { #category : 'as yet unclassified' }
 LcsBaseRules >> asCreationString [
 	| stream |
@@ -101,8 +118,8 @@ LcsBaseRules >> asCreationStringOn: stream [
 	| referenceInstance |
 	referenceInstance := self class new.
 	stream addClassCreatonLine: self class.
-	self isAndEvaluationType ifTrue: [
-		stream addUnaryMessage: #beAndEvaluationType ].
+	"self isAndEvaluationType ifTrue: [
+		stream addUnaryMessage: #beAndEvaluationType ]."
 	referenceInstance description = self description ifFalse: [
 		stream addKeyword: #description argument: self description printString ].
 	self collection isNotEmpty ifTrue: [
@@ -116,7 +133,7 @@ LcsBaseRules >> asCreationStringOn: stream [
 
 { #category : 'validations' }
 LcsBaseRules >> audit: aValue context: aDomainObject [
-	self isOrEvaluation ifTrue: [
+	self isOrRules ifTrue: [
 		self collection do: [ :eachRule | 
 			(eachRule audit: aValue context: aDomainObject) 
 				ifTrue: [ ^ true ] ] ]
@@ -152,7 +169,7 @@ LcsBaseRules >> gtDisplayOn: stream [
 	self printNameOn: stream.
 	stream
 		nextPut: $<;
-		nextPutAll: (self isOrEvaluation ifTrue: 'OR' ifFalse: ['AND']);
+		nextPutAll: (self isOrRules ifTrue: 'OR' ifFalse: ['AND']);
 		nextPut: $>;
 		space;
 		nextPut: $[.
@@ -201,8 +218,7 @@ LcsBaseRules >> hash [
 { #category : 'initialize' }
 LcsBaseRules >> initialize [
 	super initialize.
-	self collection: OrderedCollection new.
-	self beOrEvaluationType
+	self collection: OrderedCollection new
 ]
 
 { #category : 'initialize' }
@@ -210,19 +226,31 @@ LcsBaseRules >> initializeOn: anObject [
 	self parent: anObject
 ]
 
-{ #category : 'testing' }
-LcsBaseRules >> isAndEvaluationType [
-	^ self evaluationType = 'and'
-]
-
 { #category : 'validations' }
-LcsBaseRules >> isOrEvaluation [
-	^ self evaluationType = 'or'
+LcsBaseRules >> isAndRules [
+	^ false
 ]
 
 { #category : 'testing' }
 LcsBaseRules >> isOrEvaluationType [
 	^ self evaluationType = 'or'
+]
+
+{ #category : 'validations' }
+LcsBaseRules >> isOrRules [
+	^ false
+]
+
+{ #category : 'validations' }
+LcsBaseRules >> orValidate: aValue context: aDomainObject oldValue: anOldValue [
+	self collection isEmpty ifTrue: [ ^ true ].
+	self collection do: [ :eachRule | 
+		(eachRule
+			validate: aValue
+			context: aDomainObject
+			oldValue: anOldValue) ifTrue: [  ^ true ] ].
+	^ false
+
 ]
 
 { #category : 'conditions' }
@@ -269,14 +297,17 @@ LcsBaseRules >> validate: aValue context: aDomainObject [
 
 { #category : 'validations' }
 LcsBaseRules >> validate: aValue context: aDomainObject oldValue: anOldValue [
-	self isOrEvaluation ifTrue: [
-		self collection do: [ :eachRule | 
-			(eachRule validate: aValue context: aDomainObject oldValue: anOldValue) 
-				ifTrue: [ ^ true ] ] ]
-		ifFalse: [
-			self collection do: [ :eachRule | 
-			(eachRule validate: aValue context: aDomainObject oldValue: anOldValue) ] ].
-	^ true
+	^ self isOrRules
+		ifTrue: [ 
+			self
+				orValidate: aValue
+				context: aDomainObject
+				oldValue: anOldValue ]
+		ifFalse: [ 
+			self
+				andValidate: aValue
+				context: aDomainObject
+				oldValue: anOldValue ]
 ]
 
 { #category : 'validations' }

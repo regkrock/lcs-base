@@ -27,6 +27,13 @@ LuiMainForm >> currentSwitchableComponentName [
 	^ (self currentSwitchableComponent ifNil: [ ^ nil ]) componentName
 ]
 
+{ #category : 'components' }
+LuiMainForm >> currentSwitchableComponentNamed: aComponentName [
+	| target |
+	target := self switchableComponents detect: [ :each | each componentName = aComponentName ] ifNone: [ ].
+	self switchableComponents remove: target ifAbsent: [ ]
+]
+
 { #category : 'defaults' }
 LuiMainForm >> defaultComponentName [
 	^ 'mainForm'
@@ -58,6 +65,11 @@ LuiMainForm >> homePresenterComponentDefinition [
 LuiMainForm >> initialize [
 	super initialize.
 	self switchableComponents: IdentitySet new
+]
+
+{ #category : 'components' }
+LuiMainForm >> removeSwitchableComponentNamed: aName [
+	self switchableComponents remove: (self switchableComponentNamed: aName) ifAbsent: []
 ]
 
 { #category : 'components' }
