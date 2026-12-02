@@ -18,15 +18,15 @@ LcsAllowNullRuleExamples >> ruleWithNullAllowed [
 	self assert: rule errorMessage equals: rule defaultErrorMessage.
 	self assert: rule auditMessage equals: rule defaultAuditMessage.
 
-	self assert: (rule isValid: '' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: 'def').
-	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: '').
-	self assert: (rule isValid: '' domainObject: 'xxx' oldValue: '').
-	self assert: (rule isValid: '' domainObject: 'xxx' oldValue: 'abc').
-	self deny: (rule isValid: nil domainObject: 'xxx' oldValue: nil).
-	self deny: (rule isValid: nil domainObject: 'xxx' oldValue: 'nil').
-	self deny: (rule isValid: nil domainObject: 'xxx' oldValue: '').
+	self assert: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: 'def').
+	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: '').
+	self assert: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: '').
+	self assert: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: 'abc').
+	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: nil).
+	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: 'nil').
+	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: '').
 ]
 
 { #category : 'as yet unclassified' }
@@ -41,13 +41,13 @@ LcsAllowNullRuleExamples >> ruleWithNullNotAllowed [
 	self assert: rule errorMessage equals: rule defaultErrorMessage.
 	self assert: rule auditMessage equals: rule defaultAuditMessage.
 
-	self deny: (rule isValid: '' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: 'def').
-	self assert: (rule isValid: 'abc' domainObject: 'xxx' oldValue: '').
-	self deny: (rule isValid: '' domainObject: 'xxx' oldValue: '').
-	self deny: (rule isValid: '' domainObject: 'xxx' oldValue: 'abc').
-	self deny: (rule isValid: nil domainObject: 'xxx' oldValue: nil).
-	self deny: (rule isValid: nil domainObject: 'xxx' oldValue: 'nil').
-	self deny: (rule isValid: nil domainObject: 'xxx' oldValue: '').
+	self deny: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: nil).
+	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: 'def').
+	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: '').
+	self deny: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: '').
+	self deny: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: 'abc').
+	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: nil).
+	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: 'nil').
+	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: '').
 ]

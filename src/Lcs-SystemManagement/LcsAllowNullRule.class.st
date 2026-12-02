@@ -9,7 +9,7 @@ Class {
 { #category : 'defaults' }
 LcsAllowNullRule >> defaultConditionBlock [
 	^ [ :value :parentDomainObject :oldValue | 
-		self isValid: value domainObject: parentDomainObject oldValue: oldValue ]
+		self isSatisfiedBy: value domainObject: parentDomainObject oldValue: oldValue ]
 ]
 
 { #category : 'defaults' }
@@ -23,7 +23,7 @@ LcsAllowNullRule >> defaultErrorMessage [
 ]
 
 { #category : 'defaults' }
-LcsAllowNullRule >> isValid: value domainObject: domainObject oldValue: oldValue [
+LcsAllowNullRule >> isSatisfiedBy: value domainObject: domainObject oldValue: oldValue [
 	value isNil ifTrue: [ ^ false ].
 	(self slotDefinition isNullObject: value)
 		ifTrue: [ ^ self slotDefinition isNullAllowed ].
