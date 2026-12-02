@@ -112,11 +112,6 @@ LcsAccessorSlot >> addValidationRuleBlock: aBlock description: aString errorMess
 	^ self validationRules addRuleBlock: aBlock description: aString errorMessage: aStringOrBlock
 ]
 
-{ #category : 'commands' }
-LcsAccessorSlot >> allValidationRulesMustEvaluateToTrue [
-	self validationRules beAndEvaluationType
-]
-
 { #category : 'properties' }
 LcsAccessorSlot >> allowInitialNil [ 
 	^ self propertyAt: #'allowInitialNil'

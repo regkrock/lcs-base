@@ -87,7 +87,6 @@ LcsUserRegistrationProcess class >> userIdSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsStringSlot new
 		slotName: 'userId';
-		allValidationRulesMustEvaluateToTrue;
 		addValidationRule: (
 			LcsValidationRule new
 				conditionBlock: [ :value :domainObject : oldValue | oldValue isNil or: [value notEmpty ] ];

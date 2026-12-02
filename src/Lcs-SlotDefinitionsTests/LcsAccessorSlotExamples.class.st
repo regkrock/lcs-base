@@ -202,7 +202,6 @@ LcsAccessorSlotExamples >> accessorSlotWithIntegerValidationWithValidRangeOf2To1
 		description: 'Must be an Ingeter'.
 	self shouldnt: [ slot validate: 1 ] raise: LcsSlotValidationError.
 
-	slot validationRules beAndEvaluationType.
 	slot
 		addValidationRuleBlock: [ :value | value >= 2 ]
 		description: 'Must be greater than 1'.

@@ -12,7 +12,7 @@ LcsValidationRulesExamples >> initialNilAndTwoDateAndRules [
 	| rules dateRules |
 	rules := self newAndRules.
 	rules addRule: LcsAllowInitialNilRule new.
-	dateRules := rules addRule: (LcsValidationAndRules newAndRules description: 'Validate Date'; yourself).
+	dateRules := rules addRule: (LcsValidationAndRules new description: 'Validate Date'; yourself).
 	dateRules addRule: LcsValidationRuleExamples new dateOnOrAfterTodayRule.
 	dateRules addRule: LcsValidationRuleExamples new dateOnOrBeforeTodayRule.
 	self assert: rules collection size = 2.
@@ -48,7 +48,7 @@ LcsValidationRulesExamples >> initialNilAndTwoDateRules [
 	| rules dateRules |
 	rules := self newRules.
 	rules addRule: LcsAllowInitialNilRule new.
-	dateRules := rules addRule: (LcsValidationAndRules newAndRules description: 'Validate Date'; yourself).
+	dateRules := rules addRule: (LcsValidationAndRules new description: 'Validate Date'; yourself).
 	dateRules addRule: LcsValidationRuleExamples new dateOnOrAfterTodayRule.
 	dateRules addRule: LcsValidationRuleExamples new dateOnOrBeforeTodayRule.
 	self assert: rules collection size = 2.
@@ -82,7 +82,7 @@ LcsValidationRulesExamples >> initialNilAndTwoDateRules [
 LcsValidationRulesExamples >> newAndRules [
 	<gtExample>
 	| rules |
-	rules := LcsValidationAndRules newAndRules.
+	rules := LcsValidationAndRules new.
 	self assert: rules collection isEmpty.
 	self assert: rules parent isNil.
 	self assert: (rules collection isKindOf: OrderedCollection).
@@ -99,7 +99,7 @@ LcsValidationRulesExamples >> newAndRules [
 LcsValidationRulesExamples >> newOrRules [
 	<gtExample>
 	| rules |
-	rules := LcsValidationOrRules newAndRules.
+	rules := LcsValidationOrRules new.
 	self assert: rules collection isEmpty.
 	self assert: rules parent isNil.
 	self assert: (rules collection isKindOf: OrderedCollection).

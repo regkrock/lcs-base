@@ -4,24 +4,12 @@ Class {
 	#traits : 'LtOrderedCollection',
 	#classTraits : 'LtOrderedCollection classTrait',
 	#instVars : [
-		'evaluationType'
+		''
 	],
 	#category : 'Lcs-SystemManagement-Slot',
 	#package : 'Lcs-SystemManagement',
 	#tag : 'Slot'
 }
-
-{ #category : 'instance creation' }
-LcsBaseRules class >> newAndRules [
-	^ self new 
-		beAndEvaluationType;
-		yourself
-]
-
-{ #category : 'instance creation' }
-LcsBaseRules class >> newOrRules [
-	^ self new
-]
 
 { #category : 'comparing' }
 LcsBaseRules >> = aValidations [
@@ -144,26 +132,6 @@ LcsBaseRules >> audit: aValue context: aDomainObject [
 	^ true
 ]
 
-{ #category : 'configuration' }
-LcsBaseRules >> beAndEvaluationType [
-	self evaluationType: 'and'
-]
-
-{ #category : 'configuration' }
-LcsBaseRules >> beOrEvaluationType [
-	self evaluationType: 'or'
-]
-
-{ #category : 'accessing' }
-LcsBaseRules >> evaluationType [
-	^ evaluationType
-]
-
-{ #category : 'accessing' }
-LcsBaseRules >> evaluationType: anObject [
-	evaluationType := anObject
-]
-
 { #category : 'printing' }
 LcsBaseRules >> gtDisplayOn: stream [
 	self printNameOn: stream.
@@ -229,11 +197,6 @@ LcsBaseRules >> initializeOn: anObject [
 { #category : 'validations' }
 LcsBaseRules >> isAndRules [
 	^ false
-]
-
-{ #category : 'testing' }
-LcsBaseRules >> isOrEvaluationType [
-	^ self evaluationType = 'or'
 ]
 
 { #category : 'validations' }

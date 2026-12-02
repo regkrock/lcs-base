@@ -13,8 +13,7 @@ LcsStringSlotExamples >> lastNameSlotAllowingInitialNullAndRequiring2To10Charact
 	slot := self lastNameSlotAllowingNull.
 	slot beAllowInitialNull.
 	self assert: slot validationRules collectionSize = 1.
-	slot validationRules beAndEvaluationType.
-	subrules := slot validationRules addRule: (LcsValidationRules newAndRules).
+	subrules := slot validationRules addRule: LcsValidationRules new.
 	self assert: subrules parent equals: slot validationRules.
 	subrules
 		addRuleBlock: [ :value :parentDomainObject :oldValue | value size <= 10 ] 
@@ -49,7 +48,6 @@ LcsStringSlotExamples >> lastNameSlotAllowingInitialNullAndRequiringAtLeast2Char
 	slot := self lastNameSlotAllowingNull.
 	self assert: slot validationRules collectionSize = 1.
 
-	slot validationRules beAndEvaluationType.
 	self assert: slot validationRules isAndRules.
 	self assert: slot validationRules collectionSize = 1.
 	slot beAllowInitialNull.
