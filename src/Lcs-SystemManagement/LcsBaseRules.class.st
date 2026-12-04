@@ -80,7 +80,7 @@ LcsBaseRules >> addRulesTo: stream [
 LcsBaseRules >> andValidate: aValue context: aDomainObject oldValue: anOldValue [
 	self collection do: [ :eachRule | 
 		(eachRule
-			validate: aValue
+			isSatisfiedBy: aValue
 			context: aDomainObject
 			oldValue: anOldValue)
 				ifFalse: [ LcsSlotValidationError
@@ -205,11 +205,36 @@ LcsBaseRules >> isOrRules [
 ]
 
 { #category : 'validations' }
+LcsBaseRules >> isSatisfiedBy: aValue [
+	^ self isSatisfiedBy: aValue context: nil
+]
+
+{ #category : 'validations' }
+LcsBaseRules >> isSatisfiedBy: aValue context: aDomainObject [
+	^ self isSatisfiedBy: aValue context: aDomainObject oldValue: nil
+]
+
+{ #category : 'validations' }
+LcsBaseRules >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
+	^ self isOrRules
+		ifTrue: [ 
+			self
+				orValidate: aValue
+				context: aDomainObject
+				oldValue: anOldValue ]
+		ifFalse: [ 
+			self
+				andValidate: aValue
+				context: aDomainObject
+				oldValue: anOldValue ]
+]
+
+{ #category : 'validations' }
 LcsBaseRules >> orValidate: aValue context: aDomainObject oldValue: anOldValue [
 	self collection isEmpty ifTrue: [ ^ true ].
 	self collection do: [ :eachRule | 
 		(eachRule
-			validate: aValue
+			isSatisfiedBy: aValue
 			context: aDomainObject
 			oldValue: anOldValue) ifTrue: [  ^ true ] ].
 	^ false
@@ -254,29 +279,9 @@ LcsBaseRules >> validate: aValue [
 ]
 
 { #category : 'validations' }
-LcsBaseRules >> validate: aValue context: aDomainObject [
-	^ self validate: aValue context: aDomainObject oldValue: nil
-]
-
-{ #category : 'validations' }
-LcsBaseRules >> validate: aValue context: aDomainObject oldValue: anOldValue [
-	^ self isOrRules
-		ifTrue: [ 
-			self
-				orValidate: aValue
-				context: aDomainObject
-				oldValue: anOldValue ]
-		ifFalse: [ 
-			self
-				andValidate: aValue
-				context: aDomainObject
-				oldValue: anOldValue ]
-]
-
-{ #category : 'validations' }
 LcsBaseRules >> validate: aValue withValidator: aValidator [
 	self collection do: [ :eachValidation | 
-		eachValidation validate: aValue context: nil oldValue: nil ]
+		eachValidation isSatisfiedBy: aValue context: nil oldValue: nil ]
 ]
 
 { #category : 'magritte' }

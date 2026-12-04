@@ -16,8 +16,8 @@ LcsCountrySubdivisionClassSlotSlot >> newSlot [
 	self assert: slot initialValue equals: LcsCountrySubdivision.
 	self assert: slot superclassClass equals: LcsBaseCountrySubdivision.
 	self assert: slot slotTypeRules collection first  errorMessage equals: 'Class is not in slot types'.
-	self should: [ slot validate: LcsBaseCountrySubdivision ] raise: LcsInvalidSlotTypeError.
-	errorMessage := [ slot validate: LcsBaseCountrySubdivision ]
+	self should: [ slot isSatisfiedBy: LcsBaseCountrySubdivision ] raise: LcsInvalidSlotTypeError.
+	errorMessage := [ slot isSatisfiedBy: LcsBaseCountrySubdivision ]
 			on: LcsInvalidSlotTypeError
 			do: [ :s | s return: s messageText ].
 	self

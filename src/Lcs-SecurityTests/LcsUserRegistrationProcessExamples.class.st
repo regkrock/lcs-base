@@ -28,18 +28,41 @@ LcsUserRegistrationProcessExamples >> userRegistrationUserValidation [
 	| registration |
 	registration := self newUserRegistrationProcess.
 
-	self should: [ registration userId: 'superuser' ] raise: LcsSlotValidationError.
-	self assert: ([ registration userId: 'superuser' ] on: LcsSlotValidationError do: [ :s | s return: s messageText]) equals: 'User Id already exists, please choose a different User Id'.
+	self should: [ registration userId: 'superuser' ] raise: LcsRuleValidationError.
+	self 
+		assert: (
+			[ registration userId: 'superuser' ] 
+				on: LcsRuleValidationError 
+				do: [ :s | s return: s messageText]) 
+		equals: 'User Id already exists, please choose a different User Id'.
+
 	self assert: registration userId equals: ''.
 
 	registration userId: 'foo'.
 	self assert: registration userId equals: 'foo'.
-	self should: [ registration userId: '' ] raise: LcsSlotValidationError.
-	self assert: ([ registration userId: '' ] on: LcsSlotValidationError do: [ :s | s return: s messageText]) equals: 'User Id is required'.
+	
+	self should: [ registration userId: '' ] raise: LcsInvalidSlotTypeError.
+	
+	self 
+		assert: (
+			[ registration userId: '' ] 
+				on: LcsInvalidSlotTypeError 
+				do: [ :s | s return: s messageText])
+		equals: 'Attempt to update userId  slot("LcsStringSlot") in "LcsUserRegistrationProcess" with: '''''.
 
 	self should: [ registration userId: nil ] raise: LcsInvalidSlotTypeError.
-	self assert: ([ registration userId: nil ] on: LcsInvalidSlotTypeError do: [ :s | s return: s messageText]) equals: 'Attempt to update userId  slot("LcsStringSlot") in "LcsUserRegistrationProcess" with: nil'.
-	self assert: ([ registration userId: '' ] on: LcsSlotValidationError do: [ :s | s return: s messageText]) equals: 'User Id is required'.
+	self 
+		assert: ([ registration userId: nil ] 
+					on: LcsInvalidSlotTypeError 
+					do: [ :s | s return: s messageText]) 
+		equals: 'Attempt to update userId  slot("LcsStringSlot") in "LcsUserRegistrationProcess" with: nil'.
+
+	self 
+		assert: (
+			[ registration userId: '' ] 
+				on: LcsInvalidSlotTypeError 
+				do: [ :s | s return: s messageText]) 
+		equals: 'Attempt to update userId  slot("LcsStringSlot") in "LcsUserRegistrationProcess" with: '''''. 
 
 	self assert: registration userId equals: 'foo'.
 	^ registration

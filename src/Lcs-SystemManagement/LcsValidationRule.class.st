@@ -50,6 +50,20 @@ LcsValidationRule >> evaluateWith: aValidator [
 		aValidator addErrorDescription: self descriptionDescription in: self ]
 ]
 
+{ #category : 'validation' }
+LcsValidationRule >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
+	^ (super isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue) 
+		ifTrue: [ true ]
+		ifFalse: [ 	
+			LcsRuleValidationError
+				signalInvalidValue: aValue
+				rule: self
+				inSlot: self slotDefinition
+				oldValue: anOldValue
+				context: aDomainObject.
+			^ false ]
+]
+
 { #category : 'magritte' }
 LcsValidationRule >> magritteAcceptAction [
 	<magritteActionDescription>
@@ -79,13 +93,4 @@ LcsValidationRule >> magritteInspectAction [
 				action: [ :aModel :aButton :aMemento :aDescription | 
 					aButton phlow spawnObject: aMemento ]);
 		beToolbarAction
-]
-
-{ #category : 'validation' }
-LcsValidationRule >> validate: aValue context: aDomainObject oldValue: anOldValue [
-	^ (super validate: aValue context: aDomainObject oldValue: anOldValue) 
-		ifTrue: [ true ]
-		ifFalse: [
-		self signalValidationError: aValue context: aDomainObject oldValue: anOldValue.
-		false ]
 ]

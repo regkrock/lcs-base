@@ -14,12 +14,12 @@ LcsValidationRuleExamples >> alwaysFalseRule [
 	| rule |
 	rule := self newRule.
 	rule conditionBlock: [ :value :parentDomainObject | false ].
-	self should: [ rule validate: true ] raise: LcsSlotValidationError.
-	self should: [ rule validate: false ] raise: LcsSlotValidationError.
-	self should: [ rule validate: true context: 'aString' ] raise: LcsSlotValidationError.
-	self should: [ rule validate: false context: 'aString' ] raise: LcsSlotValidationError.
-	self should: [ rule validate: false context: 'aString' oldValue: 'xxx' ] raise: LcsSlotValidationError.
-	self should: [ rule validate: true context: 'aString' oldValue: 'xxx' ] raise: LcsSlotValidationError.
+	self should: [ rule isSatisfiedBy: true ] raise: LcsRuleValidationError.
+	self should: [ rule isSatisfiedBy: false ] raise: LcsRuleValidationError.
+	self should: [ rule isSatisfiedBy: true context: 'aString' ] raise: LcsRuleValidationError.
+	self should: [ rule isSatisfiedBy: false context: 'aString' ] raise: LcsRuleValidationError.
+	self should: [ rule isSatisfiedBy: false context: 'aString' oldValue: 'xxx' ] raise: LcsRuleValidationError.
+	self should: [ rule isSatisfiedBy: true context: 'aString' oldValue: 'xxx' ] raise: LcsRuleValidationError.
 	self assert: rule asCreationString equals: 'LcsValidationRule new
 	conditionBlock: [ :value :parentDomainObject | false ];
 	yourself'.	
@@ -36,10 +36,10 @@ LcsValidationRuleExamples >> birthDateRule [
 					description: description;
 					conditionBlock: conditionBlock.
 
-	self assert: (rule validate: Date today).
-	self assert: (rule validate: (Date newDay: 31 month: 12 year: (Date today year - 119))).
-	self should: [ rule validate: (Date newDay: 31 month: 12 year: (Date today year - 120)) ] raise: LcsSlotValidationError.
-	self should: [ rule validate: (Date today addDays: 1) ] raise: LcsSlotValidationError.
+	self assert: (rule isSatisfiedBy: Date today).
+	self assert: (rule isSatisfiedBy: (Date newDay: 31 month: 12 year: (Date today year - 119))).
+	self should: [ rule isSatisfiedBy: (Date newDay: 31 month: 12 year: (Date today year - 120)) ] raise: LcsRuleValidationError.
+	self should: [ rule isSatisfiedBy: (Date today addDays: 1) ] raise: LcsRuleValidationError.
 	self assert: rule asCreationString equals: 'LcsValidationRule new
 	description: ''Age must be between 0 and 120 years'';
 	conditionBlock: [ :newDate | ((newDate year) > (Date today year - 120)) and: [ newDate <= Date today ] ];
@@ -61,9 +61,9 @@ LcsValidationRuleExamples >> dateOnOrAfterTodayRule [
 	self assert: rule description == description.
 	self assert: rule parent isNil.
 
-	self assert: (rule validate: Date today).
-	self should: [ rule validate: 'xxxx' ] raise: Error description: 'Comparison execution error'.
-	self should: [ rule validate: (Date today subtractDays: 1) ] raise: LcsSlotValidationError.
+	self assert: (rule isSatisfiedBy: Date today).
+	self should: [ rule isSatisfiedBy: 'xxxx' ] raise: Error description: 'Comparison execution error'.
+	self should: [ rule isSatisfiedBy: (Date today subtractDays: 1) ] raise: LcsRuleValidationError.
 	self assert: rule asCreationString equals: 'LcsValidationRule new
 	description: ''Date must be today or beyond'';
 	conditionBlock: [ :newDate | newDate >= Date today ];
@@ -84,9 +84,9 @@ LcsValidationRuleExamples >> dateOnOrBeforeTodayRule [
 	self assert: rule description == description.
 	self assert: rule parent isNil.
 
-	self assert: (rule validate: Date today).
-	self should: [ rule validate: 'xxxx' ] raise: Error description: 'Comparison execution error'..
-	self should: [ rule validate: (Date today addDays: 1) ] raise: LcsSlotValidationError.
+	self assert: (rule isSatisfiedBy: Date today).
+	self should: [ rule isSatisfiedBy: 'xxxx' ] raise: Error description: 'Comparison execution error'..
+	self should: [ rule isSatisfiedBy: (Date today addDays: 1) ] raise: LcsRuleValidationError.
 	self assert: rule asCreationString equals: 'LcsValidationRule new
 	description: ''Date must be on or before today'';
 	conditionBlock: [ :newDate | newDate <= Date today ];
@@ -104,15 +104,15 @@ LcsValidationRuleExamples >> newRule [
 	self assert: rule description equals: LcsValidationRule new defaultDescription.
 	self assert: rule errorMessage isNil.
 	self assert: rule parent isNil.
-	self assert: (rule validate: true) equals: true.
-	self assert: (rule validate: 'xxxx') equals: true. 
+	self assert: (rule isSatisfiedBy: true) equals: true.
+	self assert: (rule isSatisfiedBy: 'xxxx') equals: true. 
 	rule conditionBlock: [ :value :parentDomainObject | value == false ].
-	self should: [ rule validate: true ] raise: LcsSlotValidationError.
-	self shouldnt: [ rule validate: false ] raise: LcsSlotValidationError.
-	self should: [ rule validate: true context: 'aString' ] raise: LcsSlotValidationError.
-	self shouldnt: [ rule validate: false context: 'aString' ] raise: LcsSlotValidationError.
-	self should: [ rule validate: true context: 'aString' oldValue: 'xxx' ] raise: LcsSlotValidationError.
-	self shouldnt: [ rule validate: false context: 'aString' oldValue: 'xxx' ] raise: LcsSlotValidationError.
+	self should: [ rule isSatisfiedBy: true ] raise: LcsRuleValidationError.
+	self shouldnt: [ rule isSatisfiedBy: false ] raise: LcsSlotValidationError.
+	self should: [ rule isSatisfiedBy: true context: 'aString' ] raise: LcsRuleValidationError.
+	self shouldnt: [ rule isSatisfiedBy: false context: 'aString' ] raise: LcsSlotValidationError.
+	self should: [ rule isSatisfiedBy: true context: 'aString' oldValue: 'xxx' ] raise: LcsRuleValidationError.
+	self shouldnt: [ rule isSatisfiedBy: false context: 'aString' oldValue: 'xxx' ] raise: LcsSlotValidationError.
 	self assert: rule asCreationString equals: 'LcsValidationRule new
 	conditionBlock: [ :value :parentDomainObject | value == false ];
 	yourself'.	
@@ -127,10 +127,10 @@ LcsValidationRuleExamples >> ruleCausingMessageUnderstoodError [
 					description: 'Value >= 10';
 					conditionBlock: [ :value :parentDomainObject | value + 5 < 10 ].
 	self 
-		should: [ rule validate: true context: 'aString' ]  
+		should: [ rule isSatisfiedBy: true context: 'aString' ]  
 		raise: MessageNotUnderstood.
 	self 
-		shouldnt: [ rule validate: 2 context: 'aString' ] 
+		shouldnt: [ rule isSatisfiedBy: 2 context: 'aString' ] 
 		raise: MessageNotUnderstood.
 	^ rule
 ]

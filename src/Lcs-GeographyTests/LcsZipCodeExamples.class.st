@@ -14,12 +14,12 @@ LcsZipCodeExamples >> invalidPostalCode [
 	self ensureCurrentSystemIsDemoSystem.
 	postalCode := self newPostalCode.
 	codeSlot := postalCode slotDefinitionNamed: 'code'.
-	self should: [ postalCode code: 'a' ] raise: LcsSlotValidationError.
-	self should: [ postalCode code: '1234' ] raise: LcsSlotValidationError.
-	self should: [ postalCode code: '123456' ] raise: LcsSlotValidationError.
-	self should: [ postalCode code: '12345-' ] raise: LcsSlotValidationError.
-	self should: [ postalCode code: '12345-123' ] raise: LcsSlotValidationError.
-	self should: [ postalCode code: '' ] raise: LcsSlotValidationError.
+	self should: [ postalCode code: 'a' ] raise: LcsRuleValidationError.
+	self should: [ postalCode code: '1234' ] raise: LcsRuleValidationError.
+	self should: [ postalCode code: '123456' ] raise: LcsRuleValidationError.
+	self should: [ postalCode code: '12345-' ] raise: LcsRuleValidationError.
+	self should: [ postalCode code: '12345-123' ] raise: LcsRuleValidationError.
+	self should: [ postalCode code: '' ] raise: LcsInvalidSlotTypeError.
 	self should: [ postalCode code: nil ] raise: LcsInvalidSlotTypeError.
 ]
 

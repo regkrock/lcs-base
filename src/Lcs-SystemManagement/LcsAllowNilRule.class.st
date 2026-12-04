@@ -22,7 +22,16 @@ LcsAllowNilRule >> defaultErrorMessage [
 ]
 
 { #category : 'testing' }
-LcsAllowNilRule >> isSatisfiedBy: value domainObject: domainObject oldValue: oldValue [
-	value isNil ifTrue: [ ^ self slotDefinition isNilAllowed ]. 
-	^true
+LcsAllowNilRule >> isSatisfiedBy: aValue domainObject: aDomainObject oldValue: anOldValue [
+	aValue notNil ifTrue: [ ^ false ].
+	self slotDefinition isNilAllowed
+		ifTrue: [ ^ true ]
+		ifFalse: [ 	
+			LcsRuleValidationError
+				signalInvalidValue: aValue
+				rule: self
+				inSlot: self slotDefinition
+				oldValue: anOldValue
+				context: aDomainObject.
+			^ false]
 ]

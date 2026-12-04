@@ -21,10 +21,10 @@ LcsCountrySubdivisionClassSlotExamples >> newSlot [
 	self assert: slot superclassClass equals: LcsBaseCountrySubdivision.
 	LcsBaseCountrySubdivision subclassesDo: [ :each |
 		self assert: (slot slotTypes includes: each) ].
-	self assert: (slot validate: LcsCountrySubdivision).
-	self assert: (slot validate: LcsCanadaSubdivision).
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
-	self should: [ slot validate: LcsBasePostCode ] raise: LcsInvalidSlotTypeError.
+	self assert: (slot isSatisfiedBy: LcsCountrySubdivision).
+	self assert: (slot isSatisfiedBy: LcsCanadaSubdivision).
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: LcsBasePostCode ] raise: LcsInvalidSlotTypeError.
 	^ slot
 ]
 
@@ -34,6 +34,6 @@ LcsCountrySubdivisionClassSlotExamples >> slotWithValidationError [
 	<noTest>
 	| slot |
 	slot := self newSlot.
-	slot validate: LcsBaseCountrySubdivision.
+	slot isSatisfiedBy: LcsBaseCountrySubdivision.
 	^ slot
 ]

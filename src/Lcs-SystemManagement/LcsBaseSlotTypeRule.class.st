@@ -6,6 +6,14 @@ Class {
 	#tag : 'Slot'
 }
 
+{ #category : 'validation' }
+LcsBaseSlotTypeRule >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
+	^self conditionBlock
+		cull: aValue
+		cull: aDomainObject
+		cull: anOldValue 
+]
+
 { #category : 'error signalling' }
 LcsBaseSlotTypeRule >> signalInvalidSlotTypeError: value for: aDomainObject [ 
 	^ LcsInvalidSlotTypeError
@@ -13,12 +21,4 @@ LcsBaseSlotTypeRule >> signalInvalidSlotTypeError: value for: aDomainObject [
 		rule: self
 		inSlot: self slotDefinition
 		context: aDomainObject
-]
-
-{ #category : 'validation' }
-LcsBaseSlotTypeRule >> validate: aValue context: aDomainObject oldValue: anOldValue [
-	^self conditionBlock
-		cull: aValue
-		cull: aDomainObject
-		cull: anOldValue 
 ]

@@ -37,11 +37,12 @@ LcsPasswordSlot >> passwordHashingBlock [
 LcsPasswordSlot >> passwordValidationRule [
 	^ LcsValidationRule new
 		conditionBlock: [ :value :domainObject :oldValue | 
-			value size >= 8 and: [ 
-			(value includesAnyOf: self specialCharacters) and: [
-			(value includesAnyOf: self alphabet) and: [ 
-			(value includesAnyOf: self uppercaseAlphabet) and: [
-			(value includesAnyOf: '1234567890') ] ] ] ] ];
+			((self isNullObject: value) and: [ oldValue isNil ]) or: [
+				value size >= 8 and: [ 
+				(value includesAnyOf: self specialCharacters) and: [
+				(value includesAnyOf: self alphabet) and: [ 
+				(value includesAnyOf: self uppercaseAlphabet) and: [
+				(value includesAnyOf: '1234567890') ] ] ] ] ] ];
 		description: 'Password is required';
 		errorMessage: 'Password must be least 8 characters long and include at least one number, one special character (' , Character specialCharacters , ') and one uppercase character';
 		yourself

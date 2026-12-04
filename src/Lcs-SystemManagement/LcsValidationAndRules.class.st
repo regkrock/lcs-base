@@ -12,10 +12,10 @@ LcsValidationAndRules >> isAndRules [
 ]
 
 { #category : 'validations' }
-LcsValidationAndRules >> validate: aValue context: aDomainObject oldValue: anOldValue [
+LcsValidationAndRules >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
 	self collection do: [ :eachRule | 
 		(eachRule
-			validate: aValue
+			isSatisfiedBy: aValue
 			context: aDomainObject
 			oldValue: anOldValue)
 				ifFalse: [ 

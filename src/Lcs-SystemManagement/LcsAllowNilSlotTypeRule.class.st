@@ -9,11 +9,7 @@ Class {
 { #category : 'defaults' }
 LcsAllowNilSlotTypeRule >> defaultConditionBlock [
 	^ [ :value :parentDomainObject :oldValue | 
-	value isNil
-		ifTrue: [ self isNilAllowed
-					ifTrue: [ true ]
-					ifFalse: [ self signalInvalidSlotTypeError: value for: parentDomainObject ] ]
-		ifFalse: [ false ] ]
+		self isSatisfiedBy: value domainObject: parentDomainObject oldValue: oldValue  ]
 ]
 
 { #category : 'defaults' }
@@ -27,8 +23,13 @@ LcsAllowNilSlotTypeRule >> defaultErrorMessage [
 ]
 
 { #category : 'testing' }
+LcsAllowNilSlotTypeRule >> isInitialNilAllowed [
+	^ self slotDefinition ifNil: [ false ] ifNotNil: [ :slot | slot allowInitialNil ]
+]
+
+{ #category : 'testing' }
 LcsAllowNilSlotTypeRule >> isNilAllowed [
-	^ self slotDefinition ifNil: [ false ] ifNotNil: [ :slot | slot allowNil or: [ slot allowInitialNil ] ] 
+	^ self slotDefinition ifNil: [ false ] ifNotNil: [ :slot | slot allowNil ] 
 ]
 
 { #category : 'testing' }
@@ -37,9 +38,15 @@ LcsAllowNilSlotTypeRule >> isNilRule [
 ]
 
 { #category : 'defaults' }
-LcsAllowNilSlotTypeRule >> validateValue: value domainObject: parentDomainObject oldValue: oldValue [ 
-	value isNil ifFalse: [ ^ true ].
+LcsAllowNilSlotTypeRule >> isSatisfiedBy: value domainObject: parentDomainObject oldValue: oldValue [ 
+	value isNil ifFalse: [ ^ false ].
 	self isNilAllowed ifTrue: [ ^ true ].
-	self signalInvalidSlotTypeError: value for: parentDomainObject.
+	self isInitialNilAllowed ifTrue: [
+		oldValue isNil 
+			ifTrue: [ ^true ]
+			ifFalse: [
+				self signalInvalidSlotTypeError: value for: parentDomainObject .
+				^ false ] ].
+	self signalInvalidSlotTypeError: value for: parentDomainObject .
 	^ false
 ]

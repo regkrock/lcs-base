@@ -14,8 +14,8 @@ LcsSlotTypeRulesExamples >> newRules [
 	self assert: rules collection isEmpty.
 	self assert: rules parent isNil.
 	self assert: (rules collection isKindOf: OrderedCollection).
-	self should: [ rules validate: Date today ] raise: LcsInvalidSlotTypeError.
-	self should: [ rules validate: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ rules isSatisfiedBy: Date today ] raise: LcsInvalidSlotTypeError.
+	self should: [ rules isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	self assert: rules asCreationString equals: 'LcsSlotTypeRules new'.
 	^ rules
 ]
@@ -27,7 +27,7 @@ LcsSlotTypeRulesExamples >> noRulesError [
 	| rules |
 	rules := self newRules.
 	self assert: rules collection isEmpty.
-	rules validate: Date today.
+	self should: [ rules isSatisfiedBy: Date today ] raise: LcsInvalidSlotTypeError.
 	^ rules
 ]
 
@@ -40,10 +40,10 @@ LcsSlotTypeRulesExamples >> numberSlotTypeRules [
 	self assert: rules hasElements.
 	self assert: rules collection size = 1.
 	self assert: (rules collection any isKindOf: LcsInstanceIsKindOfSlotTypesRule).
-	self assert: (rules validate: 1).
-	self assert: (rules validate: 1 context: nil).
-	self should: [ rules validate: 'a' ] raise: LcsInvalidSlotTypeError.
-	self should: [ rules validate: nil ] raise: LcsInvalidSlotTypeError.
+	self assert: (rules isSatisfiedBy: 1).
+	self assert: (rules isSatisfiedBy: 1 context: nil).
+	self should: [ rules isSatisfiedBy: 'a' ] raise: LcsInvalidSlotTypeError.
+	self should: [ rules isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	self assert: rules asCreationString equals: 
 'LcsSlotTypeRules new
 	addRule: (
@@ -58,7 +58,7 @@ LcsSlotTypeRulesExamples >> numberSlotTypeRulesWithInvalidTypeError [
 	<noTest>
 	| rules |
 	rules := self numberSlotTypeRules.
-	rules validate: 'a'.
+	self should: [ rules isSatisfiedBy: 'a' ] raise: LcsInvalidSlotTypeError.
 	^ rules
 ]
 
@@ -67,13 +67,13 @@ LcsSlotTypeRulesExamples >> numberTypeRulesAndInitialNilIsAllowed [
 	<gtExample>
 	| rules slot |
 	slot := LcsNumberSlotExamples new newSlot.
-	self should: [ rules validate: nil ] raise: Error.
+	self should: [ rules isSatisfiedBy: nil ] raise: Error.
 	slot beAllowInitialNil.
 	rules := slot slotTypeRules.
 	self assert: rules collection size = 2.
-	rules validate: nil.
-	self assert: (rules validate: 1).
-	self should: [ rules validate: 'a' ] raise: LcsInvalidSlotTypeError.
+	rules isSatisfiedBy: nil.
+	self assert: (rules isSatisfiedBy: 1).
+	self should: [ rules isSatisfiedBy: 'a' ] raise: LcsInvalidSlotTypeError.
 	self assert: rules asCreationString equals: 
 'LcsSlotTypeRules new
 	addRule: (
@@ -89,7 +89,7 @@ LcsSlotTypeRulesExamples >> numberTypeRulesAndInitialNulIsAllowed [
 	<gtExample>
 	| rules slot |
 	slot := LcsNumberSlotExamples new newSlot.
-	self should: [ rules validate: nil ] raise: Error.
+	self should: [ rules isSatisfiedBy: nil ] raise: Error.
 	slot beAllowInitialNull.
 	rules := slot slotTypeRules.
 	self assert: rules collection size = 2.
@@ -108,13 +108,13 @@ LcsSlotTypeRulesExamples >> numberTypeRulesAndNilIsAllowed [
 	<gtExample>
 	| rules slot |
 	slot := LcsNumberSlotExamples new newSlot.
-	self should: [ rules validate: nil ] raise: Error.
+	self should: [ rules isSatisfiedBy: nil ] raise: Error.
 	slot beAllowNil.
 	rules := slot slotTypeRules.
 	self assert: rules collection size = 2.
-	rules validate: nil.
-	self assert: (rules validate: 1).
-	self should: [ rules validate: 'a' ] raise: LcsInvalidSlotTypeError.
+	rules isSatisfiedBy: nil.
+	self assert: (rules isSatisfiedBy: 1).
+	self should: [ rules isSatisfiedBy: 'a' ] raise: LcsInvalidSlotTypeError.
 	self assert: rules asCreationString equals: 
 'LcsSlotTypeRules new
 	addRule: (
@@ -130,18 +130,18 @@ LcsSlotTypeRulesExamples >> numberTypeRulesAndNilIsNotAllowed [
 	<gtExample>
 	| rules slot |
 	slot := LcsNumberSlotExamples new newSlot.
-	self should: [ rules validate: nil ] raise: Error.
+	self should: [ rules isSatisfiedBy: nil ] raise: Error.
 	slot beAllowNil.
 	rules := slot slotTypeRules.
 	self assert: rules collection size = 2.
-	rules validate: nil.
-	self assert: (rules validate: 1).
-	self should: [ rules validate: 'a' ] raise: LcsInvalidSlotTypeError.
+	rules isSatisfiedBy: nil.
+	self assert: (rules isSatisfiedBy: 1).
+	self should: [ rules isSatisfiedBy: 'a' ] raise: LcsInvalidSlotTypeError.
 	slot beDisallowNil.
 	self assert: rules collection size = 1.
-	self should: [ rules validate: nil ] raise: LcsInvalidSlotTypeError.
-	self assert: (rules validate: 1).
-	self should: [ rules validate: 'a' ] raise: LcsInvalidSlotTypeError.
+	self should: [ rules isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self assert: (rules isSatisfiedBy: 1).
+	self should: [ rules isSatisfiedBy: 'a' ] raise: LcsInvalidSlotTypeError.
 	self assert: rules asCreationString equals: 
 'LcsSlotTypeRules new
 	addRule: (
@@ -159,7 +159,7 @@ LcsSlotTypeRulesExamples >> rulesWithInstanceIsMemberOfSlotTypeRuleButNoSlot [
 	self assert: rules hasElements.
 	self assert: rules collection size = 1.
 	self assert: (rules collection any isKindOf: LcsInstanceIsKindOfSlotTypesRule).
-	self should: [ rules validate: 1 ] raise: LcsInvalidSlotTypeError.
+	self should: [ rules isSatisfiedBy: 1 ] raise: LcsInvalidSlotTypeError.
 	self assert: rules asCreationString equals: 
 'LcsSlotTypeRules new
 	addRule: (
@@ -172,12 +172,14 @@ LcsSlotTypeRulesExamples >> rulesWithInstanceIsMemberOfSlotTypeRuleButNoSlot [
 LcsSlotTypeRulesExamples >> rulesWithInstanceIsMemberOfSlotTypeRuleButNoSlot_InvalidTypeError [
 	<gtExample>
 	<noTest>
-	| rules |
+	| rules slot|
 	rules := self newRules.
 	rules addRule: (LcsInstanceIsKindOfSlotTypesRule new).
 	self assert: rules hasElements.
 	self assert: rules collection size = 1.
 	self assert: (rules collection any isKindOf: LcsInstanceIsKindOfSlotTypesRule).
-	rules validate: 1.
+	self should: [ rules isSatisfiedBy: 1 ] raise: LcsInvalidSlotTypeError.
+	slot := LcsIntegerSlot new.
+	slot slotTypeRules isSatisfiedBy: 1.
 	^ rules
 ]

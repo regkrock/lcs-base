@@ -35,8 +35,8 @@ LcsDomainClassSlotExamples >> subdivisionClassSlot [
 		subclassesDo: [ :eachClass | self assert: (slot slotTypes includes: eachClass) ].
 	self assert: slot initialValue equals: LcsCanadaSubdivision.
 	self assert: slot superclassClass equals: LcsBaseCountrySubdivision.
-	self should: [ slot validate: LcsBaseCountrySubdivision ] raise: LcsInvalidSlotTypeError.
-	errorMessage := [ slot validate: LcsBaseCountrySubdivision ]
+	self should: [ slot isSatisfiedBy: LcsBaseCountrySubdivision ] raise: LcsInvalidSlotTypeError.
+	errorMessage := [ slot isSatisfiedBy: LcsBaseCountrySubdivision ]
 			on: LcsInvalidSlotTypeError
 			do: [ :s | s return: s messageText ].
 	self

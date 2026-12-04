@@ -28,20 +28,22 @@ LcsSlotTypeRules >> hash [
 	^ self collection inject: self identityHash into: [ :each :hash | hash bitXor: each hash ]
 ]
 
-{ #category : 'configuration' }
-LcsSlotTypeRules >> ruleClass [
-	^ LcsBaseSlotTypeRule
-]
-
 { #category : 'validations' }
-LcsSlotTypeRules >> validate: aValue context: aDomainObject oldValue: anOldValue [
+LcsSlotTypeRules >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
 	self collection isEmpty ifTrue: [ 
 		LcsInvalidSlotTypeError 
 			signalNoRulesToValidateType: aValue
 			forSlot: self slotDefinition
 			for: nil ].
-	self collection do: [ :eachValidation | (eachValidation validate: aValue context: aDomainObject oldValue: anOldValue) ifTrue: [ ^ true ] ].
+	self collection do: [ :eachRule | 
+		(eachRule isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue) 
+			ifTrue: [ ^ true ] ].
 	^ true
+]
+
+{ #category : 'configuration' }
+LcsSlotTypeRules >> ruleClass [
+	^ LcsBaseSlotTypeRule
 ]
 
 { #category : 'magritte' }

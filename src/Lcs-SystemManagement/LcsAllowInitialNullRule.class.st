@@ -14,7 +14,7 @@ LcsAllowInitialNullRule >> defaultAuditMessage [
 { #category : 'defaults' }
 LcsAllowInitialNullRule >> defaultConditionBlock [
 	^ [ :value :parentDomainObject :oldValue | 
-	self isSatisfiedBy: value domainObject: parentDomainObject oldValue: oldValue ]
+		self isSatisfiedBy: value domainObject: parentDomainObject oldValue: oldValue ]
 ]
 
 { #category : 'defaults' }
@@ -29,7 +29,16 @@ LcsAllowInitialNullRule >> defaultErrorMessage [
 
 { #category : 'testing' }
 LcsAllowInitialNullRule >> isSatisfiedBy: value domainObject: aDomainObject oldValue: oldValue [
-	value isNil ifTrue: [ ^ false ].
-	(self slotDefinition isNullObject: value) ifFalse: [ ^ true ].
-	^ self slotDefinition isInitialNullAllowed and: [ oldValue isNil ]
+	oldValue notNil ifTrue: [ ^ false ].
+	(self slotDefinition isNullObject: value) ifFalse: [ ^ false ].
+	self slotDefinition isInitialNullAllowed 
+		ifTrue: [ ^ true ]
+		ifFalse: [ 	
+			LcsRuleValidationError
+				signalInvalidValue: value
+				rule: self
+				inSlot: self slotDefinition
+				oldValue: oldValue
+				context: aDomainObject.
+			^ false]
 ]

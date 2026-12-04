@@ -154,8 +154,8 @@ LcsAccessorSlotExamples >> accessorSlotWithIntegerValidationError [
 	<noTest>
 	| slot |
 	slot := self accessorSlotWithIntegerValidationRule.
-	self should: [ slot validate: 'text' ] raise: LcsInvalidSlotTypeError .
-	^ slot validate: 'text' 
+	self should: [ slot isSatisfiedBy: 'text' ] raise: LcsInvalidSlotTypeError .
+	^ slot isSatisfiedBy: 'text' 
 ]
 
 { #category : 'examples' }
@@ -166,7 +166,7 @@ LcsAccessorSlotExamples >> accessorSlotWithIntegerValidationErrorInThirdConditio
 	slot addValidationRuleBlock: [ :value | value isInteger not ] description: 'Must be an Ingeter'.
 	slot addValidationRuleBlock: [ :value | value < 2 ] description: 'Must be greater than 1'.
 	slot addValidationRuleBlock: [ :value | value > 10 ] description: 'Must be less than 11'.
-	^ [ slot validate: 12 ] on: LcsInvalidSlotTypeError do: [ :s | s return: s ]
+	^ [ slot isSatisfiedBy:  12 ] on: LcsInvalidSlotTypeError do: [ :s | s return: s ]
 ]
 
 { #category : 'examples' }
@@ -187,36 +187,34 @@ LcsAccessorSlotExamples >> accessorSlotWithIntegerValidationWithValidRangeOf2To1
 	| slot |
 	slot := self newSlot.
 	self
-		should: [ slot validate: 'text' ]
+		should: [ slot isSatisfiedBy: 'text' ]
 		raise: LcsInvalidSlotTypeError
-		description: 'No slot ype defined'.
-	self should: [ slot validate: 'text' ] raise: LcsInvalidSlotTypeError.
+		description: 'No slot type defined'.
+	self should: [ slot isSatisfiedBy: 'text' ] raise: LcsInvalidSlotTypeError.
 
 	slot addSlotType: Integer.
-	self assert: (slot validate: 1).
-	self assert: (slot validate: 11).
-	self should: [ slot validate: 'text' ] raise: LcsInvalidSlotTypeError.
+	self assert: (slot isSatisfiedBy: 1).
+	self assert: (slot isSatisfiedBy: 11).
+	self should: [ slot isSatisfiedBy: 'text' ] raise: LcsInvalidSlotTypeError.
 
-	slot
-		addValidationRuleBlock: [ :value | value isInteger ]
-		description: 'Must be an Ingeter'.
-	self shouldnt: [ slot validate: 1 ] raise: LcsSlotValidationError.
+	self shouldnt: [ slot isSatisfiedBy: 1 ] raise: LcsSlotValidationError.
 
-	slot
-		addValidationRuleBlock: [ :value | value >= 2 ]
-		description: 'Must be greater than 1'.
-	slot
-		addValidationRuleBlock: [ :value | value < 11 ]
-		description: 'Must be less than 11'.
-	self assert: (slot validate: 2) description: 'Lower range boundary'.
-	self assert: (slot validate: 10) description: 'Upper range boundary'.
+	slot addValidationRule: (
+		LcsValidationAndRules new
+			addRuleBlock: [ :value | value >= 2 ]
+				description: 'Must be greater than 1';
+			addRuleBlock: [ :value | value < 11 ]
+				description: 'Must be less than 11';
+			yourself).
+	self assert: (slot isSatisfiedBy: 2) description: 'Lower range boundary'.
+	self assert: (slot isSatisfiedBy: 10) description: 'Upper range boundary'.
 	self
-		should: [ slot validate: 1 ]
-		raise: LcsSlotValidationError
+		should: [ slot isSatisfiedBy: 1 ]
+		raise: LcsRuleValidationError
 		description: 'Outsisde lower range boundary'.
 	self
-		should: [ slot validate: 11 ]
-		raise: LcsSlotValidationError
+		should: [ slot isSatisfiedBy: 11 ]
+		raise: LcsRuleValidationError
 		description: 'Outsisde upper range boundary'.
 	^ slot
 ]
@@ -226,17 +224,17 @@ LcsAccessorSlotExamples >> accessorSlotWithNilAllowed [
 	<gtExample>
 	| slot |
 	slot := self newSlot.
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
-	self should: [ slot validate: nil context: 'xxx' oldValue: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil context: 'xxx' oldValue: nil ] raise: LcsInvalidSlotTypeError.
 
 	slot beAllowNil.
 	self assert: slot isNilAllowed.
 	self assert: slot slotTypeRules collectionSize = 2.
 	self assert: slot slotTypeRules first class equals: LcsAllowNilSlotTypeRule.
 	self assert: slot validationRules collectionSize = 1.
-	self assert: (slot validate: nil).
-	self assert: (slot validate: nil context: 'xxx' oldValue: nil).
-	self assert: (slot validate: nil context: 'xxx' oldValue: 'xx').
+	self assert: (slot isSatisfiedBy: nil).
+	self assert: (slot isSatisfiedBy: nil context: 'xxx' oldValue: nil).
+	self assert: (slot isSatisfiedBy: nil context: 'xxx' oldValue: 'xx').
 	
 	slot beDisallowNil.
 	self deny: slot isNilAllowed.
@@ -244,11 +242,11 @@ LcsAccessorSlotExamples >> accessorSlotWithNilAllowed [
 	self assert: slot slotTypeRules collectionSize = 1.
 	self deny: slot slotTypeRules first class equals: LcsAllowNilSlotTypeRule.
 	self assert: slot validationRules collectionSize = 0.
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
-	self should: [ slot validate: nil context: 'xxx' oldValue: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil context: 'xxx' oldValue: nil ] raise: LcsInvalidSlotTypeError.
 	
 	slot beAllowNil.
-	self assert: (slot validate: nil).
+	self assert: (slot isSatisfiedBy: nil).
 	^ slot
 ]
 
@@ -259,10 +257,10 @@ LcsAccessorSlotExamples >> accessorSlotWithNilAllowedOnlyAtInitialization [
 	slot := self newSlot.
 	self assert: slot slotTypes isEmpty.
 	self 
-		should: [ slot validate: nil ] 
+		should: [ slot isSatisfiedBy: nil ] 
 		raise: LcsInvalidSlotTypeError.
 	self 
-		should: [ slot validate: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
+		should: [ slot isSatisfiedBy: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
 		raise: LcsInvalidSlotTypeError.
 
 	"Nil is allowed only on object creation"
@@ -271,13 +269,13 @@ LcsAccessorSlotExamples >> accessorSlotWithNilAllowedOnlyAtInitialization [
 	self assert: slot slotTypeRules collectionSize = 2.
 	self assert: slot slotTypeRules first class equals: LcsAllowNilSlotTypeRule.
 	self assert: slot validationRules collectionSize = 1.
-	self  assert: (slot validate: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject).
-	self shouldnt: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
+	self  assert: (slot isSatisfiedBy: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject).
+	self shouldnt: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	self 
-		shouldnt: [ slot validate: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
+		shouldnt: [ slot isSatisfiedBy: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
 		raise: LcsInvalidSlotTypeError.
 	self 
-		shouldnt: [ slot validate: nil context: nil oldValue: nil ] 
+		shouldnt: [ slot isSatisfiedBy: nil context: nil oldValue: nil ] 
 		raise: LcsError.
 
 
@@ -288,7 +286,7 @@ LcsAccessorSlotExamples >> accessorSlotWithNilAllowedOnlyAtInitialization [
 	self assert: slot slotTypeRules collectionSize = 1.
 	self deny: slot slotTypeRules first class equals: LcsAllowNilSlotTypeRule.
 	self assert: slot validationRules collectionSize = 0.
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	^ slot
 ]
 
@@ -299,10 +297,10 @@ LcsAccessorSlotExamples >> accessorSlotWithNullAllowedOnlyAtInitialization [
 	slot := self newSlot.
 	slot addSlotType: String.
 	self 
-		should: [ slot validate: nil ] 
+		should: [ slot isSatisfiedBy: nil ] 
 		raise: LcsInvalidSlotTypeError.
 	self 
-		should: [ slot validate: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
+		should: [ slot isSatisfiedBy: nil context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
 		raise: LcsInvalidSlotTypeError.
 
 	"Nil is allowed only on object creation"
@@ -311,10 +309,10 @@ LcsAccessorSlotExamples >> accessorSlotWithNullAllowedOnlyAtInitialization [
 	self assert: slot slotTypeRules collectionSize = 2.
 	self assert: slot slotTypeRules first class equals: LcsAllowNullSlotTypeRule.
 	self assert: slot validationRules collectionSize = 1.
-	self  assert: (slot validate: '' context: nil oldValue: LcsApplicationEnvironment undefinedObject).
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
+	self  assert: (slot isSatisfiedBy: '' context: nil oldValue: LcsApplicationEnvironment undefinedObject).
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	self 
-		shouldnt: [ slot validate: '' context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
+		shouldnt: [ slot isSatisfiedBy: '' context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
 		raise: LcsInvalidSlotTypeError.
 
 
@@ -325,7 +323,7 @@ LcsAccessorSlotExamples >> accessorSlotWithNullAllowedOnlyAtInitialization [
 	self assert: slot slotTypeRules collectionSize = 1.
 	self deny: slot slotTypeRules first class equals: LcsAllowNullSlotTypeRule.
 	self assert: slot validationRules collectionSize = 0.
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	^ slot
 ]
 
@@ -336,9 +334,9 @@ LcsAccessorSlotExamples >> accessorSlotWithNumberType [
 	slot := self newSlot.
 	slot addSlotType: Number.
 	self deny: slot allowNil.
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
-	self should: [ slot validate: nil context: nil ] raise: LcsInvalidSlotTypeError.
-	self assert: (slot validate: 12 context: nil).
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil context: nil ] raise: LcsInvalidSlotTypeError.
+	self assert: (slot isSatisfiedBy: 12 context: nil).
 	^ slot
 ]
 
@@ -348,15 +346,15 @@ LcsAccessorSlotExamples >> accessorSlotWithNumberTypeVerifyingNilAllowedAndNotAl
 	| slot |
 	slot := self accessorSlotWithNumberType.
 	slot beAllowNil.
-	slot validate: nil.
-	self shouldnt: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
-	self shouldnt: [ slot validate: nil context: nil ] raise: LcsInvalidSlotTypeError.
-	self assert: (slot validate: nil).
-	self assert: (slot validate: 12 context: nil).
+	slot isSatisfiedBy: nil.
+	self shouldnt: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self shouldnt: [ slot isSatisfiedBy: nil context: nil ] raise: LcsInvalidSlotTypeError.
+	self assert: (slot isSatisfiedBy: nil).
+	self assert: (slot isSatisfiedBy: 12 context: nil).
 	slot beDisallowNil.
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
-	self should: [ slot validate: nil context: nil ] raise: LcsInvalidSlotTypeError.
-	self assert: (slot validate: 12 context: nil).
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: nil context: nil ] raise: LcsInvalidSlotTypeError.
+	self assert: (slot isSatisfiedBy: 12 context: nil).
 	^ slot
 ]
 
@@ -510,7 +508,7 @@ LcsAccessorSlotExamples >> validateAccessorStyleSlot: slot [
 	self assert: (slot slotTypeRules isKindOf: LcsSlotTypeRules).
 	self assert: slot slotTypeRules hasElements.
 	self assert: slot slotTypeRules collection size = 1.
-	self assert: (slot validationRules isKindOf: LcsValidationAndRules).
+	self assert: (slot validationRules isKindOf: LcsValidationOrRules).
 	self assert: slot validationRules parent equals: slot.
 	self assert: slot validationRules isEmpty.
 
@@ -535,8 +533,8 @@ LcsAccessorSlotExamples >> validateAccessorStyleSlot: slot [
 	self assert: slot prevalidationTransformBlock printString = slot defaultPrevalidationTransformBlock printString.
 	self assert: slot pragmaSelector = slot defaultPragmaSelector.
 	self assert: slot comment isEmpty.
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError description: 'Slot does not allow nil'.
-	self should: [ slot validate: nil context: nil ] raise: LcsInvalidSlotTypeError description: 'Slot does not allow nil'.
-	self should: [ slot validate: 'abc' ] raise: LcsInvalidSlotTypeError description: 'Slot has types defined'.
-	self should: [ slot validate: 'abc' context: nil ] raise: LcsInvalidSlotTypeError description: 'Slot has types defined'
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError description: 'Slot does not allow nil'.
+	self should: [ slot isSatisfiedBy: nil context: nil ] raise: LcsInvalidSlotTypeError description: 'Slot does not allow nil'.
+	self should: [ slot isSatisfiedBy: 'abc' ] raise: LcsInvalidSlotTypeError description: 'Slot has types defined'.
+	self should: [ slot isSatisfiedBy: 'abc' context: nil ] raise: LcsInvalidSlotTypeError description: 'Slot has types defined'
 ]

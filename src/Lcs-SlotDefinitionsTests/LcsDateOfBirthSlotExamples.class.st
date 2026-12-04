@@ -36,7 +36,7 @@ LcsDateOfBirthSlotExamples >> slotValidationError [
 	<noTest>
 	| slot |
 	slot := self newSlot.
-	(slot validate: (Date today addDays: 1) context: nil oldValue: nil).
+	(slot isSatisfiedBy: (Date today addDays: 1) context: nil oldValue: nil).
 	^ slot
 ]
 
@@ -58,7 +58,7 @@ LcsDateOfBirthSlotExamples >> verifyValidationConditions: slot [
 	| futureDate |
 	futureDate := Date today addDays: 1.
 	self
-		should: [ slot validate: 'futureDate' context: nil oldValue: nil ]
+		should: [ slot isSatisfiedBy: 'futureDate' context: nil oldValue: nil ]
 		raise: LcsInvalidSlotTypeError
 		description: 'Invalid type - a string, not a date'.
 	self
@@ -70,15 +70,15 @@ LcsDateOfBirthSlotExamples >> verifyValidationConditions: slot [
 		assert: (slot validateSlotType: nil context: nil oldValue: nil)
 		description: 'Nil is allowed, so shouldnt raise an invalid type'.
 	slot beDisallowNil.
-	self assert: (slot validate: Date today context: nil oldValue: nil ).
+	self assert: (slot isSatisfiedBy: Date today context: nil oldValue: nil ).
 	self
-		should: [ slot validate: futureDate context: nil oldValue: nil ]
+		should: [ slot isSatisfiedBy: futureDate context: nil oldValue: nil ]
 		raise: LcsSlotValidationError.
 	self
-		should: [ slot validate: futureDate context: nil ]
+		should: [ slot isSatisfiedBy: futureDate context: nil ]
 		raise: Error
 		description: 'DomainObject is nil so cannot get oldValue. An error is signalled'.
 	self
-		should: [ slot validate: futureDate context: nil oldValue: nil ]
+		should: [ slot isSatisfiedBy: futureDate context: nil oldValue: nil ]
 		raise: LcsSlotValidationError
 ]

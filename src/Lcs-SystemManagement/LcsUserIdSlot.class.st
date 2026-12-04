@@ -9,12 +9,12 @@ Class {
 { #category : 'initialize' }
 LcsUserIdSlot >> initialize [
 	super initialize.
-	self 
+	self
 		slotName: 'userId';
+		validationRules: LcsValidationOrRules new;
 		required: true;
 		beAllowInitialNull;
-		addValidationRule: (
-			LcsValidationRule new
-				conditionBlock: [ :value :domainObject : oldValue | value notEmpty];
+		addValidationRule: (LcsValidationRule new
+				conditionBlock: [ :value :domainObject :oldValue | value notEmpty ];
 				description: 'userId is required')
 ]

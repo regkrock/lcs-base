@@ -87,15 +87,15 @@ LcsUserRegistrationProcess class >> userIdSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsStringSlot new
 		slotName: 'userId';
+		beAllowInitialNull;
 		addValidationRule: (
-			LcsValidationRule new
-				conditionBlock: [ :value :domainObject : oldValue | oldValue isNil or: [value notEmpty ] ];
-				description: 'User Id is required');
-		addValidationRule: (
-			LcsValidationRule new
-				conditionBlock: [ :value :domainObject : oldValue | 
-					domainObject isUserIdUnique: value oldValue: oldValue ];
-				description: 'User Id already exists, please choose a different User Id');
+			LcsValidationAndRules new 
+				addRuleBlock: [ :value :domainObject : oldValue | value notEmpty ]
+					description: 'User Id is required';
+				addRuleBlock: [ :value :domainObject : oldValue | 
+					domainObject isUserIdUnique: value oldValue: oldValue ]
+						description: 'User Id already exists, please choose a different User Id';
+				yourself);
 		makeDirectUpdateOfVariable;
 		yourself
 ]

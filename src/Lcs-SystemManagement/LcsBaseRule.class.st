@@ -197,6 +197,34 @@ LcsBaseRule >> isNilRule [
 	^ false
 ]
 
+{ #category : 'validation' }
+LcsBaseRule >> isSatisfiedBy: aValue [
+	^ self isSatisfiedBy: aValue context: nil 
+]
+
+{ #category : 'validation' }
+LcsBaseRule >> isSatisfiedBy: aValue context: aDomainObject [
+	^ self isSatisfiedBy: aValue context: aDomainObject oldValue: nil
+]
+
+{ #category : 'validation' }
+LcsBaseRule >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
+	| result |
+	[ result := self conditionBlock cull: aValue cull: aDomainObject cull: anOldValue cull: self slotDefinition ]
+		on: Error
+		do: [ :exception | 
+					LcsSlotValidationExecutionError
+						signalInvalidValue: aValue
+						forRule: self
+						inSlot: self slotDefinition
+						context: aDomainObject
+						oldValue: anOldValue
+						parentException: exception ].
+	^ result 
+		ifTrue: [ result ]
+		ifFalse: [ self signalValidationError: aValue context: aDomainObject oldValue: anOldValue ]
+]
+
 { #category : 'magritte' }
 LcsBaseRule >> magritteAcceptAction [
 	<magritteActionDescription>
@@ -256,34 +284,6 @@ LcsBaseRule >> signalValidationError: aValue context: aDomainObject oldValue: an
 { #category : 'slot model' }
 LcsBaseRule >> slotDefinition [
 	^ self parent ifNotNil: [:p | p slotDefinition ]
-]
-
-{ #category : 'validation' }
-LcsBaseRule >> validate: aValue [
-	^ self validate: aValue context: nil oldValue: nil
-]
-
-{ #category : 'validation' }
-LcsBaseRule >> validate: aValue context: aDomainObject [
-	^ self validate: aValue context: aDomainObject oldValue: nil
-]
-
-{ #category : 'validation' }
-LcsBaseRule >> validate: aValue context: aDomainObject oldValue: anOldValue [
-	| result |
-	[ result := self conditionBlock cull: aValue cull: aDomainObject cull: anOldValue cull: self slotDefinition ]
-		on: Error
-		do: [ :exception | 
-					LcsSlotValidationExecutionError
-						signalInvalidValue: aValue
-						forRule: self
-						inSlot: self slotDefinition
-						context: aDomainObject
-						oldValue: anOldValue
-						parentException: exception ].
-	^ result 
-		ifTrue: [ result ]
-		ifFalse: [ self signalValidationError: aValue context: aDomainObject oldValue: anOldValue ]
 ]
 
 { #category : 'accessing' }

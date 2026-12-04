@@ -24,7 +24,7 @@ LcsBaseRuleExamples >> ruleWithSmalltalkErrorInConditionBlock [
 	| rule |
 	rule := self newRule.
 	rule conditionBlock: [ :value | (value + 3) < 7 ].
-	self should: [ rule validate: 'abd' ] raise: LcsSlotValidationExecutionError.
+	self should: [ rule isSatisfiedBy: 'abd' ] raise: LcsSlotValidationExecutionError.
 	^ rule
 ]
 
@@ -34,6 +34,6 @@ LcsBaseRuleExamples >> slotValidationExecutionError [
 	<noTest>
 	| rule |
 	rule := self ruleWithSmalltalkErrorInConditionBlock.
-	self should: [ rule validate: 'abd' ] raise: LcsSlotValidationExecutionError.
-	^ rule validate: 'abd'
+	self should: [ rule isSatisfiedBy: 'abd' ] raise: LcsSlotValidationExecutionError.
+	^ rule isSatisfiedBy: 'abd'
 ]

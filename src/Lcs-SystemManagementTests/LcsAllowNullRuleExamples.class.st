@@ -19,9 +19,9 @@ LcsAllowNullRuleExamples >> ruleWithNullAllowed [
 	self assert: rule auditMessage equals: rule defaultAuditMessage.
 
 	self assert: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: 'def').
-	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: '').
+	self deny: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: nil).
+	self deny: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: 'def').
+	self deny: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: '').
 	self assert: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: '').
 	self assert: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: 'abc').
 	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: nil).
@@ -41,13 +41,13 @@ LcsAllowNullRuleExamples >> ruleWithNullNotAllowed [
 	self assert: rule errorMessage equals: rule defaultErrorMessage.
 	self assert: rule auditMessage equals: rule defaultAuditMessage.
 
-	self deny: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: nil).
-	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: 'def').
-	self assert: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: '').
-	self deny: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: '').
-	self deny: (rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: 'abc').
+	self should: [ rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: nil ] raise: LcsRuleValidationError.
+	self deny: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: nil).
+	self deny: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: 'def').
+	self deny: (rule isSatisfiedBy: 'abc' domainObject: 'xxx' oldValue: '').
+	self should: [ rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: '' ] raise: LcsRuleValidationError.
+	self should: [ rule isSatisfiedBy: '' domainObject: 'xxx' oldValue: 'abc' ] raise: LcsRuleValidationError.
 	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: nil).
 	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: 'nil').
-	self deny: (rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: '').
+	self deny: ( rule isSatisfiedBy: nil domainObject: 'xxx' oldValue: '' ).
 ]

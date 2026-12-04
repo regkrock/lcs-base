@@ -12,18 +12,14 @@ LcsValidationOrRules >> isOrRules [
 ]
 
 { #category : 'validations' }
-LcsValidationOrRules >> validate: aValue context: aDomainObject oldValue: anOldValue [
+LcsValidationOrRules >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
 	self collection isEmpty ifTrue: [ ^ true ].
-	self collection do: [ :eachRule | 
-		(eachRule
-			validate: aValue
-			context: aDomainObject
-			oldValue: anOldValue) ifTrue: [  ^ true ] ].
-	LcsRuleValidationError
-		signalInvalidValue: aValue
-		rule: self
-		inSlot: self parent
-		oldValue: anOldValue
-		context: aDomainObject.
-	^ false
+	self collection
+		do: [ :eachRule | 
+			(eachRule
+				isSatisfiedBy: aValue
+				context: aDomainObject
+				oldValue: anOldValue)
+				ifTrue: [ ^ true ] ].
+	^ true
 ]

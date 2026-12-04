@@ -156,7 +156,8 @@ LcsBaseClassBuilder >> initializeTargetSuperclassName [
 
 { #category : 'build' }
 LcsBaseClassBuilder >> installClass [
-	self newClassAlreadyExists ifTrue: [ ^ self ].
+	self newClassAlreadyExists ifTrue: [ self installedClass: (self newClassName asClass).
+		^ self ].
 	self addRefactoring: (RBAddClassChange definitionString: self classCreationString) execute.
 	self installedClass: self refactorings last changeClass.
 	(self targetPackageTagName isString and: [ self targetPackageTagName notEmpty ])

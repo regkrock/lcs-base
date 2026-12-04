@@ -64,6 +64,7 @@ LcsSecurityModule class >> securityRolesSlotDefinition [
 LcsSecurityModule class >> usersSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsGlobalCollectionSlot new
+		priority: 1;
 		slotName: 'users';
 		addSlotType: LcsUsers;
 		addCollectionMemberType: LcsBaseUser;
@@ -109,7 +110,8 @@ LcsSecurityModule >> hasUserWithId: aString [
 LcsSecurityModule >> loadData [
 	super loadData.
 	self users superuser.
-	self users guestuser
+	self users guestuser.
+	self currentUser: self superuser
 ]
 
 { #category : 'accessing' }

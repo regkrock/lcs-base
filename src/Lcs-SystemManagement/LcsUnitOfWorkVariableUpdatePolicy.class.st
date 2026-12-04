@@ -8,7 +8,7 @@ Class {
 
 { #category : 'slot model' }
 LcsUnitOfWorkVariableUpdatePolicy >> slotVarPut: anObject in: aDomainObject [
-	self validate: anObject context: aDomainObject.
+	self isSatisfiedBy: anObject context: aDomainObject.
 	LcsLogger logReceiver: thisContext receiver message: thisContext message.
 	self currentUnitOfWork
 		setValueIn: aDomainObject
@@ -20,7 +20,7 @@ LcsUnitOfWorkVariableUpdatePolicy >> slotVarPut: anObject in: aDomainObject [
 { #category : 'slot model' }
 LcsUnitOfWorkVariableUpdatePolicy >> slotVarPut: anObject in: aDomainObject oldValue: anOldValue [
 	| transformedObject |
-	self validate: anObject context: aDomainObject oldValue: anOldValue.
+	self isSatisfiedBy: anObject context: aDomainObject oldValue: anOldValue.
 	LcsLogger logReceiver: thisContext receiver message: thisContext message inSlotNamed: self parent slotName.
 	transformedObject := self parent presaveTransformBlock
 			cull: anObject

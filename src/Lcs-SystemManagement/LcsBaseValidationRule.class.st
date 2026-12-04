@@ -25,8 +25,8 @@ LcsBaseValidationRule >> audit: aValue context: aDomainObject [
 ]
 
 { #category : 'validation' }
-LcsBaseValidationRule >> validate: aValue context: aDomainObject oldValue: anOldValue [
-	^self conditionBlock
+LcsBaseValidationRule >> isSatisfiedBy: aValue context: aDomainObject oldValue: anOldValue [
+	^ self conditionBlock
 		cull: aValue
 		cull: aDomainObject
 		cull: anOldValue 

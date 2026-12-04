@@ -21,6 +21,21 @@ LcsVariableUpdatePolicy >> currentUnitOfWork [
 	^ self parent currentUnitOfWork
 ]
 
+{ #category : 'validation' }
+LcsVariableUpdatePolicy >> isSatisfiedBy: anObject [
+	self parent isSatisfiedBy: anObject
+]
+
+{ #category : 'validation' }
+LcsVariableUpdatePolicy >> isSatisfiedBy: anObject context: aDomainObject [
+	self parent isSatisfiedBy: anObject context: aDomainObject
+]
+
+{ #category : 'validation' }
+LcsVariableUpdatePolicy >> isSatisfiedBy: anObject context: aDomainObject oldValue: anOldvalue [
+	self parent isSatisfiedBy: anObject context: aDomainObject oldValue: anOldvalue
+]
+
 { #category : 'acccessing' }
 LcsVariableUpdatePolicy >> parent [
 	^ parent
@@ -34,14 +49,4 @@ LcsVariableUpdatePolicy >> parent: aSlotDefinition [
 { #category : 'validation' }
 LcsVariableUpdatePolicy >> validate: anObject [
 	self parent validate: anObject
-]
-
-{ #category : 'validation' }
-LcsVariableUpdatePolicy >> validate: anObject context: aDomainObject [
-	self parent validate: anObject context: aDomainObject
-]
-
-{ #category : 'validation' }
-LcsVariableUpdatePolicy >> validate: anObject context: aDomainObject oldValue: anOldvalue [
-	self parent validate: anObject context: aDomainObject oldValue: anOldvalue
 ]

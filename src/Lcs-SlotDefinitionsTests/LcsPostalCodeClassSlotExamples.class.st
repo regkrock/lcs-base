@@ -21,10 +21,10 @@ LcsPostalCodeClassSlotExamples >> newSlot [
 	self assert: slot superclassClass equals: LcsBasePostCode.
 	LcsBasePostCode subclassesDo: [ :each |
 		self assert: (slot slotTypes includes: each) ].
-	self assert: (slot validate: LcsGenericPostalCode).
-	self assert: (slot validate: LcsCanadaPostalCode).
-	self should: [ slot validate: nil ] raise: LcsInvalidSlotTypeError.
-	self should: [ slot validate: LcsBasePostCode ] raise: LcsInvalidSlotTypeError.
+	self assert: (slot isSatisfiedBy: LcsGenericPostalCode).
+	self assert: (slot isSatisfiedBy: LcsCanadaPostalCode).
+	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ slot isSatisfiedBy: LcsBasePostCode ] raise: LcsInvalidSlotTypeError.
 	^ slot
 ]
 
@@ -34,6 +34,6 @@ LcsPostalCodeClassSlotExamples >> slotWithValidationError [
 	<noTest>
 	| slot |
 	slot := self newSlot.
-	slot validate: LcsBasePostCode.
+	slot isSatisfiedBy: LcsBasePostCode.
 	^ slot
 ]

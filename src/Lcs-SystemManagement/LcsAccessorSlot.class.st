@@ -492,7 +492,7 @@ LcsAccessorSlot >> initialize [
 	self makeUpdateOfVariableViaUnitOfWork.
 	self slotTypeRules: (LcsSlotTypeRules newOn: self).
 	self slotTypeRules addRule: self defaultTypeOfSlotRuleClass new.
-	self validationRules: (LcsValidationAndRules newOn: self).
+	self validationRules: LcsValidationOrRules new.
 	self postUpdateActions: (LcsUpdateActions newOn: self).
 	self initialValueBlock: self defaultInitialValueBlock.
 	self prevalidationTransformBlock: self defaultPrevalidationTransformBlock.
@@ -614,6 +614,28 @@ LcsAccessorSlot >> isOptional [
 { #category : 'testing' }
 LcsAccessorSlot >> isRequired [
 	^ self required == true
+]
+
+{ #category : 'validations' }
+LcsAccessorSlot >> isSatisfiedBy: aValue [
+	^ self isSatisfiedBy: aValue context: nil
+]
+
+{ #category : 'validations' }
+LcsAccessorSlot >> isSatisfiedBy: aValue context: aDomainObject [
+	^ self isSatisfiedBy: aValue context: aDomainObject oldValue: nil
+]
+
+{ #category : 'validations' }
+LcsAccessorSlot >> isSatisfiedBy: anObject context: aDomainObject oldValue: anOldvalue [
+	self
+		validateSlotType: anObject
+		context: aDomainObject
+		oldValue: anOldvalue.
+	^ self
+		validateRules: anObject
+		context: aDomainObject
+		oldValue: anOldvalue
 ]
 
 { #category : 'configuration' }
@@ -901,24 +923,7 @@ LcsAccessorSlot >> updateVariableIn: aDomainObject oldValue: anOldValue with: tr
 
 { #category : 'validations' }
 LcsAccessorSlot >> validate: aValue [
-	^ self validate: aValue context: nil
-]
-
-{ #category : 'validations' }
-LcsAccessorSlot >> validate: aValue context: aDomainObject [
-	^ self validate: aValue context: aDomainObject oldValue: nil
-]
-
-{ #category : 'validations' }
-LcsAccessorSlot >> validate: anObject context: aDomainObject oldValue: anOldvalue [
-	self
-		validateSlotType: anObject
-		context: aDomainObject
-		oldValue: anOldvalue.
-	^ self
-		validateRules: anObject
-		context: aDomainObject
-		oldValue: anOldvalue
+	^ self isSatisfiedBy: aValue context: nil
 ]
 
 { #category : 'validations' }
@@ -935,7 +940,7 @@ LcsAccessorSlot >> validate: aValue withValidator: aValidator [
 { #category : 'validations' }
 LcsAccessorSlot >> validateRules: anObject context: aDomainObject oldValue: anOldvalue [
 	^ self validationRules
-		validate: anObject
+		isSatisfiedBy: anObject
 		context: aDomainObject
 		oldValue: anOldvalue
 ]
@@ -953,7 +958,7 @@ LcsAccessorSlot >> validateSlotType: anObject context: aDomainObject [
 { #category : 'validations' }
 LcsAccessorSlot >> validateSlotType: anObject context: aDomainObject oldValue: anOldvalue [
 	^ self slotTypeRules
-		validate: anObject
+		isSatisfiedBy: anObject
 		context: aDomainObject
 		oldValue: anOldvalue
 ]
@@ -965,6 +970,7 @@ LcsAccessorSlot >> validationRules [
 
 { #category : 'properties' }
 LcsAccessorSlot >> validationRules: anObject [
+	anObject parent: self.
 	self propertyAt: #'validationRules' put: anObject
 ]
 

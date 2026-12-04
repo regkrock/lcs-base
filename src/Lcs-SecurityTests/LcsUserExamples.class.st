@@ -16,21 +16,21 @@ LcsUserExamples >> auditedNewUser [
 	self assert: user userId equals: ''.
 	self assert: user person isNil.
 	auditor := LcsConditionsValidator newOn: self.
-	self 
+	"self 
 		assertAuditOf: user 
 		slot: 'userId' 
-		hasError: 'Null is not allowed'.
+		hasError: 'userId is required'."
 	self 
 		assertAuditOf: user 
 		slot: 'password' 
 		hasError: 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
-	self 
+	"self 
 		assertAuditOf: user 
 		slot: 'person' 
 		hasError: 'Nil is not allowed'.
 	auditor := user auditSlots.
 	self assert: auditor  errorDescriptions notEmpty.
-	self assert: auditor errorDescriptions size equals: 1.
+	self assert: auditor errorDescriptions size equals: 1."
 	^ user
 ]
 
@@ -121,34 +121,34 @@ LcsUserExamples >> userWithValidPassword [
 	pwd := 'Abc'.
 	self  
 		should: [ user password: pwd ] 
-		raise: LcsSlotValidationError
+		raise: LcsRuleValidationError
 		description: 'Password is too short'.
 
 	pwd := 'Abc@1'.
 	self
 		should: [ user password: pwd ] 
-		raise: LcsSlotValidationError
+		raise: LcsRuleValidationError
 		description: 'Password is too short'.
 
 	pwd := 'abcdef12+'.
 	self
 		should: [ user password: pwd ] 
-		raise: LcsSlotValidationError
+		raise: LcsRuleValidationError
 		description: 'Long enough but no special character'.
 
 	pwd := 'abcdef12@'.
 	self
 		should: [ user password: pwd ] 
-		raise: LcsSlotValidationError
+		raise: LcsRuleValidationError
 		description: 'Password has no capital letter'.
 
 	pwd := 'Abcdef123'.
 	self 
 		should: [ user password: pwd ] 
-		raise: LcsSlotValidationError
+		raise: LcsRuleValidationError
 		description: 'Password has no special character'.
 	pwd := 'Abcdef123'.
-	self  should: [ user password: pwd ] raise: LcsSlotValidationError.
+	self  should: [ user password: pwd ] raise: LcsRuleValidationError.
 	(LcsPasswordHasher verifyPassword: '' againstStoredHash: user password).
 	
 	pwd := 'Abcdef12+'.

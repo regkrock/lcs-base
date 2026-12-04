@@ -28,8 +28,17 @@ LcsAllowInitialNilRule >> defaultErrorMessage [
 ]
 
 { #category : 'defaults' }
-LcsAllowInitialNilRule >> isSatisfiedBy: value domainObject: parentDomainObject oldValue: oldValue [ 
-	value notNil ifTrue: [ ^ true ].
-	oldValue isNil ifTrue: [ ^ true ].
-	^ self slotDefinition isInitialNilAllowed
+LcsAllowInitialNilRule >> isSatisfiedBy: value domainObject: aDomainObject oldValue: oldValue [ 
+	oldValue notNil ifTrue: [ ^ false ].
+	value notNil ifTrue: [ ^ false ].
+	self slotDefinition isInitialNilAllowed
+		ifTrue: [ ^ true ]
+		ifFalse: [ 	
+			LcsRuleValidationError
+				signalInvalidValue: value
+				rule: self
+				inSlot: self slotDefinition
+				oldValue: oldValue
+				context: aDomainObject.
+			^ false]
 ]

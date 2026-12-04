@@ -8,14 +8,14 @@ Class {
 
 { #category : 'slot model' }
 LcsDirectVariableUpdatePolicy >> slotVarPut: anObject in: aDomainObject [
-	self validate: anObject context: aDomainObject.
+	self isSatisfiedBy: anObject context: aDomainObject.
 	aDomainObject instVarNamed: self parent slotName put: anObject
 ]
 
 { #category : 'slot model' }
 LcsDirectVariableUpdatePolicy >> slotVarPut: anObject in: aDomainObject oldValue: existingValue [
 	| transformedObject |
-	self validate: anObject context: aDomainObject  oldValue: existingValue.
+	self isSatisfiedBy: anObject context: aDomainObject  oldValue: existingValue.
 	transformedObject := self parent presaveTransformBlock
 			cull: anObject
 			cull: self

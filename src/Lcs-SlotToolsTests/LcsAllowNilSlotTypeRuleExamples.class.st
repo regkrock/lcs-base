@@ -12,10 +12,10 @@ LcsAllowNilSlotTypeRuleExamples >> conditionWithNilAllowed [
 	| rule numberSlot|
 	rule := self newRule.
 	numberSlot := LcsNumberSlotExamples new newSlot.
-	self should: [ rule validate: nil ] raise: LcsInvalidSlotTypeError.
+	self should: [ rule isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	numberSlot slotTypeRules addFirstRule: rule.
-	numberSlot  propertyAt: #'allowNil' put: true.
-	self shouldnt: [ rule validate: nil ] raise: LcsInvalidSlotTypeError.
+	numberSlot  allowNil: true.
+	self shouldnt: [ rule isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	^ rule
 ]
 
@@ -38,7 +38,7 @@ LcsAllowNilSlotTypeRuleExamples >> nilNotAllowedError [
 	rule := self newRule.
 	numberSlot := LcsNumberSlotExamples new newSlot.
 	numberSlot addSlotTypeRule: rule.
-	rule validate: nil.
+	self should: [ rule isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	^ rule
 ]
 
@@ -51,8 +51,8 @@ LcsAllowNilSlotTypeRuleExamples >> ruleWithNilNotAllowed [
 	self assert: numberSlot isNilAllowed.
 	self assert: numberSlot slotTypeRules collection size = 2.
 	self assert: numberSlot validationRules collection size = 1.
-	self assert: (numberSlot validate: nil).
-	self shouldnt: [ numberSlot validate: nil ] raise: LcsSlotValidationError.
-	self assert: (numberSlot validate: nil context: 'aaa' oldValue: 1).
+	self assert: (numberSlot isSatisfiedBy: nil).
+	self shouldnt: [ numberSlot isSatisfiedBy: nil ] raise: LcsSlotValidationError.
+	self assert: (numberSlot isSatisfiedBy: nil context: 'aaa' oldValue: 1).
 	^ numberSlot slotTypeRules collection first
 ]
