@@ -59,7 +59,7 @@ LcsUserRegistrationProcess class >> firstNameSlotDefinition [
 { #category : 'slot definitions' }
 LcsUserRegistrationProcess class >> passwordAgainSlotDefinition [
 	<accessorSlotDefinition>
-	^LcsPasswordSlot new
+	^ LcsPasswordAgainSlot new
 		slotName: 'passwordAgain';
 		makeDirectUpdateOfVariable;
 		yourself

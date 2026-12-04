@@ -20,5 +20,5 @@ LcsDirectVariableUpdatePolicy >> slotVarPut: anObject in: aDomainObject oldValue
 			cull: anObject
 			cull: self
 			cull: aDomainObject.
-	aDomainObject instVarNamed: self parent slotName put: anObject
+	aDomainObject instVarNamed: self parent slotName put: transformedObject
 ]

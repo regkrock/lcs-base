@@ -169,27 +169,27 @@ LuiLabelWithInputComponentExamples >> mainSkillsAsRadioGroupWithInputComponent [
 LuiLabelWithInputComponentExamples >> passwordLabelWithInputComponent [
 	<gtExample>
 	<after: #clearUnitOfWork>
-	| component model inputComponent labelComponent|
+	| passwordLabelWithInputComponent model passwordInputComponent labelComponent|
 	self ensureCurrentSystemIsPrototypeSystem.
 	model := LcsSignInProcess new.
-	component := LuiLabelWithInputComponent onSlot: LcsSignInProcess passwordSlotDefinition model: model.
-	self assert: component componentName equals: 'passwordLabelAndInput'.
+	passwordLabelWithInputComponent := LuiLabelWithInputComponent onSlot: LcsSignInProcess passwordSlotDefinition model: model.
+	self assert: passwordLabelWithInputComponent componentName equals: 'passwordLabelAndInput'.
 
-	inputComponent := component inputComponent.
-	self assert: inputComponent notNil.
-	labelComponent := component labelComponent.
+	passwordInputComponent := passwordLabelWithInputComponent inputComponent.
+	self assert: passwordInputComponent notNil.
+	labelComponent := passwordLabelWithInputComponent labelComponent.
 	self assert: labelComponent notNil.
 
-	self assert: inputComponent componentName equals: 'password'.
-	self assert: inputComponent valueAccessor slotName equals: 'password'.
-	self assert: inputComponent displayValue equals: ''.
-	self assert: inputComponent model equals: model.
+	self assert: passwordInputComponent componentName equals: 'password'.
+	self assert: passwordInputComponent valueAccessor slotName equals: 'password'.
+	self assert: passwordInputComponent displayValue equals: ''.
+	self assert: passwordInputComponent model equals: model.
 	self assert: labelComponent componentName equals: 'passwordLabel'.
 	self assert: labelComponent text equals: 'Password'.
 	self assert: labelComponent model equals: model.
-	self assert: labelComponent for equals: inputComponent componentId.
-	self assertRendered: component equals: self expectedPasswordGroupHtml.
-	^ component
+	self assert: labelComponent for equals: passwordInputComponent componentId.
+	self assertRendered: passwordLabelWithInputComponent equals: self expectedPasswordGroupHtml.
+	^ passwordLabelWithInputComponent
 ]
 
 { #category : 'examples' }

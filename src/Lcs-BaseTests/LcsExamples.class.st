@@ -18,6 +18,16 @@ LcsExamples >> abortTransaction [
 ]
 
 { #category : 'asserting' }
+LcsExamples >> assert: aBlock error: aErrorClass messageEquals: aString [
+	self assert: (aBlock on: aErrorClass do: [ :s | s return: s messageText ]) equals: aString
+]
+
+{ #category : 'asserting' }
+LcsExamples >> assert: aBlock errorMessageEquals: aString [
+	self assert: (aBlock on: LcsError do: [ :s | s return: s messageText ]) equals: aString
+]
+
+{ #category : 'asserting' }
 LcsExamples >> assert: aCollection includes: anElement [
 	^ self
 		assert: (aCollection includes: anElement)
