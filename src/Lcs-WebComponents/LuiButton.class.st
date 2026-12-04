@@ -21,14 +21,14 @@ LuiButton >> addTrailingImageComponent [
 	self addComponent: (LuiImage named: 'trailingImage')
 ]
 
-{ #category : 'initialize' }
-LuiButton >> beButtonType [
-	self buttonTypeAttribute beButtonType
-]
-
 { #category : 'properties - command' }
 LuiButton >> beDisabled [
 	self attributes beDisabled
+]
+
+{ #category : 'initialize' }
+LuiButton >> bePushButtonType [
+	self buttonTypeAttribute bePushButtonType
 ]
 
 { #category : 'initialize' }
@@ -99,7 +99,7 @@ LuiButton >> imageUrl: aString [
 { #category : 'initialize' }
 LuiButton >> initialize [
 	super initialize.
-	self beButtonType
+	self bePushButtonType
 ]
 
 { #category : 'decorations' }

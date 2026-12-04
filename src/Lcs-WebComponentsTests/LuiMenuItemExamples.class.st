@@ -59,7 +59,7 @@ LuiMenuItemExamples >> menuItemButtonWithAjaxOnClick [
 	block := [ self ].
 	item := self newMenuItem.
 	item buttonLabel: 'Hello'.
-	item beButtonType.
+	item bePushButtonType.
 	self assert: (item buttonComponent onClickScriptBlockAttribute isKindOf: LuiOnClickScriptBlockAttribute).
 	self assert: item buttonType equals: 'button'.
 	item buttonOnClickScriptBlock: block.

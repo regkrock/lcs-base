@@ -31,7 +31,7 @@ LuiDateInputFunctionalTest >> initialize [
 	self addComponent: item.
 	button := 
 		(LuiButton named: 'button') 
-			beButtonType; 
+			bePushButtonType; 
 			text: 'OK'; 
 			yourself.
 	self addComponent: button.

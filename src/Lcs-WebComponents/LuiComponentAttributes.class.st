@@ -39,6 +39,22 @@ LuiComponentAttributes >> appendToStyleString: aString [
 	^ self styleStringAttribute appendToStyleString: aString
 ]
 
+{ #category : 'generated method' }
+LuiComponentAttributes >> ariaLabel [
+	self hasAriaLabelAttribute ifFalse: [ ^ nil ].
+	^ self ariaLabelAttribute attributeValue
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> ariaLabel: anObject [
+	self ariaLabelAttribute ariaLabel: anObject
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> ariaLabelAttribute [
+	^ self lazyInitializedAttribute: LuiAriaLabelAttribute
+]
+
 { #category : 'subscription' }
 LuiComponentAttributes >> attributeAnnounceKey: anAttributeKey oldValue: anOldValue newValue: aNewValue [
 	"Announce a property change if there are subscriptions."
@@ -299,6 +315,11 @@ LuiComponentAttributes >> gtViewAttributesOn: aView [
 		column: 'Block' text: [ :anAssociation | anAssociation value  valueBlock displayString];
 		send: [ :e | e value ];
 		actionUpdateButton
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> hasAriaLabelAttribute [
+	^ self hasAttribute: LuiAriaLabelAttribute attributeName
 ]
 
 { #category : 'properties - testing' }

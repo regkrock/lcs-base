@@ -128,6 +128,16 @@ LuiComponent >> addHtmlStructureAtLevel: anIndentNumaber toStream: aStream [
 		do: [ :each | each addHtmlStructureAtLevel: anIndentNumaber + 2 toStream: aStream ]
 ]
 
+{ #category : 'accessing - attribute' }
+LuiComponent >> ariaLabel [
+	^ self attributes ariaLabel
+]
+
+{ #category : 'accessing - attribute' }
+LuiComponent >> ariaLabel: anObject [
+	^ self attributes ariaLabel: anObject
+]
+
 { #category : 'components - adding' }
 LuiComponent >> assignComponentIds [
 	self componentsDo: [ :each | each assignId ].

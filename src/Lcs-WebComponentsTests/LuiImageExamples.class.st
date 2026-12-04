@@ -38,13 +38,34 @@ LuiImageExamples >> seasImageComponent [
 ]
 
 { #category : 'examples' }
+LuiImageExamples >> seasImageComponentWithAriaLabel [
+	<gtExample>
+	| component |
+	component := (LuiImage named: 'exampleImage')
+					cssClass: LuiCssClassesMap / #logo;
+					title: 'Seaside';
+					url: 'http://www.seaside.st/logo.jpeg';
+					ariaLabel: 'Show Password';
+					yourself.	
+	self assert: component title equals: 'Seaside'.
+	self assert: component altText isNil.
+	self assert: component url equals: 'http://www.seaside.st/logo.jpeg'.
+	self assert: component cssClassesString equals: 'logo'.
+	self assert: (component attributes attributeNamed: 'altText') isNil.
+	self assert: component ariaLabel equals: 'Show Password'.
+	self assertRendered: component equals: '<img alt="" data-name="exampleImage" data-StClass="LuiImage" aria-label="Show Password" title="Seaside" class="logo" src="http://www.seaside.st/logo.jpeg"/>'.
+	^ component
+]
+
+{ #category : 'examples' }
 LuiImageExamples >> seasImageComponentWithoutAltText [
 	<gtExample>
 	| component |
 	component := (LuiImage named: 'exampleImage')
-					cssClass: LuiCssClassesMap / #'logo';
+					cssClass: LuiCssClassesMap / #logo;
 					title: 'Seaside';
-					url: 'http://www.seaside.st/logo.jpeg'.	
+					url: 'http://www.seaside.st/logo.jpeg';
+					yourself.	
 	self assert: component title equals: 'Seaside'.
 	self assert: component altText isNil.
 	self assert: component url equals: 'http://www.seaside.st/logo.jpeg'.

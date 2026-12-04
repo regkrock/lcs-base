@@ -11,7 +11,7 @@ Class {
 
 { #category : 'constant\t' }
 LuiAutocompleteAttribute class >> attributeName [
-	^ 'autocomplete'
+	^ #autocomplete
 ]
 
 { #category : 'css classes' }

@@ -66,8 +66,8 @@ LuiMenuItem >> anchorSpanComponent [
 ]
 
 { #category : 'button - attributes' }
-LuiMenuItem >> beButtonType [
-	self buttonComponent beButtonType
+LuiMenuItem >> bePushButtonType [
+	self buttonComponent bePushButtonType
 ]
 
 { #category : 'building' }

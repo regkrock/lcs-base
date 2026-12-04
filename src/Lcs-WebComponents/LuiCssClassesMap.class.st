@@ -259,6 +259,11 @@ LuiCssClassesMap >> submenuToggle [
 ]
 
 { #category : 'css classes' }
+LuiCssClassesMap >> togglePassword [
+	^ 'toggle-password'
+]
+
+{ #category : 'css classes' }
 LuiCssClassesMap >> topHeader [
 	^ 'topHeader'
 ]

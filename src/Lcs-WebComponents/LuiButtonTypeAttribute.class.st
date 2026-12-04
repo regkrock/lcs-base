@@ -12,7 +12,7 @@ LuiButtonTypeAttribute class >> attributeName [
 ]
 
 { #category : 'configuration' }
-LuiButtonTypeAttribute >> beButtonType [
+LuiButtonTypeAttribute >> bePushButtonType [
 	self valueBlock: [ 'button' ]
 ]
 
@@ -24,6 +24,6 @@ LuiButtonTypeAttribute >> beSubmitType [
 { #category : 'initialize' }
 LuiButtonTypeAttribute >> initialize [
 	super initialize.
-	self beButtonType.
+	self bePushButtonType.
 	self tagAttributeSetterSelector: #type:
 ]

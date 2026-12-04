@@ -66,7 +66,7 @@ LuiLabelWithInputComponentExamples >> hasRedHairBooleanExpectedHtml [
 LuiLabelWithInputComponentExamples >> htmlForLastNameInputComponent [
 	<gtExample>
 	| expectedHtml|
-	expectedHtml := '<input id="17819216" data-name="lastName" data-StClass="LuiTextInput" placeholder="Last Name" class="inputField" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#17819216&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="Smith" type="text"/>'.
+	expectedHtml := '<input id="17819216" data-name="lastName" data-StClass="LuiTextInput" placeholder="Last Name" class="inputField" autocomplete="lastName" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#17819216&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="Smith" type="text"/>'.
 	^ self assertRendered: self lastNameLabelWithInputComponent inputComponent equals: expectedHtml
 ]
 
@@ -84,7 +84,7 @@ LuiLabelWithInputComponentExamples >> htmlForLastNameLabel [
 LuiLabelWithInputComponentExamples >> htmlForLastNameWithInLabelAndInputComponent [
 	<gtExample>
 	| expectedHtml|
-	expectedHtml := '<div data-name="lastNameLabelAndInput" data-StClass="LuiLabelWithInputComponent" class="labelAndInputRow"><label id="1052112" data-name="lastNameLabel" data-StClass="LuiLabel" for="17819216" class="inputFieldLabel">Last Name</label><input id="17819216" data-name="lastName" data-StClass="LuiTextInput" placeholder="Last Name" class="inputField" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#17819216&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="Smith" type="text"/></div>'.
+	expectedHtml := '<div data-name="lastNameLabelAndInput" data-StClass="LuiLabelWithInputComponent" class="labelAndInputRow"><label id="1052112" data-name="lastNameLabel" data-StClass="LuiLabel" for="17819216" class="inputFieldLabel">Last Name</label><input id="17819216" data-name="lastName" data-StClass="LuiTextInput" placeholder="Last Name" class="inputField" autocomplete="lastName" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#17819216&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="Smith" type="text"/></div>'.
 	^ self assertRendered: self lastNameLabelWithInputComponent equals: expectedHtml
 ]
 
@@ -97,7 +97,9 @@ LuiLabelWithInputComponentExamples >> lastNameLabelWithInputComponent [
 	person := LxxPerson new.
 	person dateOfBirth: (Date newDay: 1 month: 1 year: 2000).
 	person lastName: 'Smith'.
-	component := LuiLabelWithInputComponent onSlot: LxxPerson lastNameSlotDefinition model: person.
+	component := (LuiLabelWithInputComponent onSlot: LxxPerson lastNameSlotDefinition model: person)
+					autocomplete: 'lastName';
+					yourself.
 	self assert: person lastName equals: 'Smith'.
 	self assert: component componentName equals: 'lastNameLabelAndInput'.
 
@@ -114,7 +116,13 @@ LuiLabelWithInputComponentExamples >> lastNameLabelWithInputComponent [
 	self assert: labelComponent text equals: 'Last Name'.
 	self assert: labelComponent model equals: person.
 	self assert: labelComponent for equals: inputComponent componentId.
+	self assertRendered: component equals: self lastNameLabelWithInputComponentHtml.
 	^ component
+]
+
+{ #category : 'examples' }
+LuiLabelWithInputComponentExamples >> lastNameLabelWithInputComponentHtml [
+	^ '<div data-name="lastNameLabelAndInput" data-StClass="LuiLabelWithInputComponent" class="labelAndInputRow"><label id="1052112" data-name="lastNameLabel" data-StClass="LuiLabel" for="17819216" class="inputFieldLabel">Last Name</label><input id="17819216" data-name="lastName" data-StClass="LuiTextInput" placeholder="Last Name" class="inputField" autocomplete="lastName" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#17819216&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="Smith" type="text"/></div>'
 ]
 
 { #category : 'examples' }

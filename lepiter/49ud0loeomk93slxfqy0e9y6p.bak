@@ -197,7 +197,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:12:11.314657-04:00"
+						"dateAndTimeString" : "2026-12-04T14:58:49.635932-05:00"
 					}
 				},
 				"editEmail" : {
@@ -208,7 +208,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:12:11.314657-04:00"
+						"dateAndTimeString" : "2026-12-04T14:58:49.635932-05:00"
 					}
 				},
 				"uid" : {
@@ -218,7 +218,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : ""
+				"string" : "####This is an example of the tag having a setter"
 			},
 			{
 				"__type" : "textSnippet",
@@ -245,7 +245,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:13:10.120435-04:00"
+						"dateAndTimeString" : "2026-12-04T14:59:06.020095-05:00"
 					}
 				},
 				"uid" : {
@@ -255,7 +255,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "3) Fill in the root name and inspect the builderJob."
+				"string" : "3.1) Fill in the root name and inspect the builderJob. "
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -282,14 +282,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-06-20T17:01:32.959533-04:00"
+						"dateAndTimeString" : "2026-12-04T15:16:33.719389-05:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "2l/SgUimT22JMzox4+iLzA=="
 				},
-				"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'ReadOnly';\r\t\t\"attributeName: 'level';\"\r\t\ttagAttributeSetterSelector: #readOnly:; \r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\t\" componentAttributesClassName: LuiComponentAttributes name; \"\r\t\tcomponentAttributesClassName: 'LuiModalWidgetAttributes';\r\t\tcomponentClassName: LuiModalWidgetAttributes name. \r\tbuilderJob buildJobSteps.\r\t^ builderJob"
+				"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'Autocomplete';\r\t\t\"The following are commented out becuase defaults handle these options. Implement as needed\"\r\t\t\"attributeName: #autocomplete;\"\r\t\t\"tagAttributeSetterSelector: #autocomplete: \"\r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiComponentAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
 			},
 			{
 				"__type" : "textSnippet",
@@ -316,7 +316,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:13:15.153957-04:00"
+						"dateAndTimeString" : "2026-12-04T14:59:12.890562-05:00"
 					}
 				},
 				"uid" : {
@@ -326,7 +326,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "4) After verifying, then  install the code"
+				"string" : "3.2) After verifying, then  install the code"
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -353,14 +353,85 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-26T18:24:53.642339-04:00"
+						"dateAndTimeString" : "2026-12-04T15:02:16.97947-05:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "wydYA6u1SSOJW3CMPIJEgw=="
 				},
-				"code" : "builderJob installCode"
+				"code" : "builderJob installCode. LuiAutocompleteAttribute"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T14:57:14.070564-05:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T14:58:10.578898-05:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "z6kFAm68QPGjXtVcWF0njg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "####Example of how to define the setting of the attribute when the brush does not have a predefined stter"
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T14:58:15.448828-05:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-04T14:58:22.308939-05:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "G91VYTC+SROQyjD2zeFt7Q=="
+				},
+				"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'AriaLabel';\r\t\tattributeName: 'arial-label';\r\t\ttagAttributeSetterSelector: #attributeAt:put:; \r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiComponentAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
 			},
 			{
 				"__type" : "textSnippet",

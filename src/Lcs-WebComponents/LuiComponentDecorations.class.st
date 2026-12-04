@@ -17,7 +17,7 @@ LuiComponentDecorations class >> on: aComponent [
 		yourself
 ]
 
-{ #category : 'decorations' }
+{ #category : 'decoration' }
 LuiComponentDecorations >> addDependentComponent: aLuiComponent [
 	self dependentComponentsDecoration addDependentComponent: aLuiComponent
 ]
@@ -66,15 +66,11 @@ LuiComponentDecorations >> decorationAnnouncerDo: aBlock [
 
 { #category : 'properties - accessing' }
 LuiComponentDecorations >> decorationAt: aKey [
-	"Answer the value of the property ==aKey==, raises an error if the property doesn't exist."
-
-	^ self attributeAt: aKey ifAbsent: [ self errorAttributeNotFound: aKey ]
+	self decorationAt: aKey ifAbsent: [ ]
 ]
 
 { #category : 'properties - accessing' }
 LuiComponentDecorations >> decorationAt: aKey ifAbsent: aBlock [
-	"Answer the value of the attribute ==aKey==, or the result of ==aBlock== if the attribute doesn't exist."
-
 	^ self collection at: aKey ifAbsent: aBlock
 ]
 
@@ -265,7 +261,7 @@ LuiComponentDecorations >> postCopyProperties [
 	collection := collection copy
 ]
 
-{ #category : 'decorations' }
+{ #category : 'decoration' }
 LuiComponentDecorations >> removeDependentComponent: aLuiComponent [
 	self dependentComponentsDecoration removeDependentComponent: aLuiComponent
 ]

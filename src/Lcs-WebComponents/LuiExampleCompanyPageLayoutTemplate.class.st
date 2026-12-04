@@ -11,7 +11,7 @@ LuiExampleCompanyPageLayoutTemplate >> aboutContactItemDefinition [
 	| item |
 	^ (item := LuiMenuItem named: 'contactMenuItem')
 		cssClass: LuiCssClassesMap / #'navItem';
-        beButtonType;
+        bePushButtonType;
 		buttonLabel: 'About';
 		buttonOnClickExecute: [ item rootComponent switchMainComponentTo: self aboutPresenterDefinition]
 			update: [ item rootComponent currentSwitchableComponent ]
@@ -72,7 +72,7 @@ LuiExampleCompanyPageLayoutTemplate >> homeMenuItemComponentDefinition [
 	| item |
 	^ (item := LuiMenuItem named: 'homeMenuItem')
 		cssClass: LuiCssClassesMap / #navItem;
-		beButtonType;
+		bePushButtonType;
 		buttonLabel: 'Home';
 		buttonOnClickExecute: [ item rootComponent switchToHomePresenter ]
 			update: [ item rootComponent currentSwitchableComponent ]

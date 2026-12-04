@@ -18,7 +18,7 @@ LuiPrototypeStandardPageLayoutTemplate >> homeMenuItemComponentDefinition [
 	| item |
 	^ (item := LuiMenuItem named: 'homeMenuItem')
 		cssClass: LuiCssClassesMap / #navItem;
-		beButtonType;
+		bePushButtonType;
 		buttonLabel: 'Home';
 		buttonOnClickExecute: [ item rootComponent switchToHomePresenter ]
 			update: [ item rootComponent currentSwitchableComponent ]
@@ -42,7 +42,7 @@ LuiPrototypeStandardPageLayoutTemplate >> navigationMenuDefinition [
 LuiPrototypeStandardPageLayoutTemplate >> signInMenuItemComponentDefinition [
 	| item |
 	^ (item := LuiMenuItem named: 'signInMenuItem')
-		beButtonType;
+		bePushButtonType;
 		buttonLabel: 'Sign In';
 		buttonOnClickExecute: [
 				item currentUser isGuestUser 

@@ -114,9 +114,16 @@ LuiComponentAttribute >> parent: anObject [
 
 { #category : 'rendering' }
 LuiComponentAttribute >> renderOnTag: aTagBrush [
-	aTagBrush
-		perform: self tagAttributeSetterSelector
-		with: (self attributeObjectForTag: aTagBrush)
+	self tagAttributeSetterSelector = #attributeAt:put:
+		ifTrue: [
+			aTagBrush
+				perform: self tagAttributeSetterSelector
+				with: self attributeName
+				with: (self attributeObjectForTag: aTagBrush)]
+		ifFalse: [
+			aTagBrush
+				perform: self tagAttributeSetterSelector
+			with: (self attributeObjectForTag: aTagBrush) ]
 ]
 
 { #category : 'accessing' }
