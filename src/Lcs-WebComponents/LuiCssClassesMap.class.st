@@ -119,6 +119,11 @@ LuiCssClassesMap >> inputFieldLabel [
 ]
 
 { #category : 'css classes' }
+LuiCssClassesMap >> isVisible [
+	^ 'isVisible'
+]
+
+{ #category : 'css classes' }
 LuiCssClassesMap >> labelAndInputRow [
 	^ 'labelAndInputRow'
 ]
@@ -186,6 +191,11 @@ LuiCssClassesMap >> pageHeader [
 { #category : 'css classes' }
 LuiCssClassesMap >> pageTitle [
 	^ 'pageTitle'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> passwordWrapper [
+	^ 'passwordWrapper'
 ]
 
 { #category : 'css classes' }
@@ -281,4 +291,14 @@ LuiCssClassesMap >> verticalInputGroup [
 { #category : 'css classes' }
 LuiCssClassesMap >> verticalInputLabel [
 	^ 'verticalInputLabel'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> visibilityOff [
+	^ 'visibilityOff'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> visibilityOn [
+	^ 'visibilityOn'
 ]

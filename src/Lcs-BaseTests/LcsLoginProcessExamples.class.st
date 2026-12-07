@@ -15,6 +15,7 @@ LcsLoginProcessExamples >> signInSuperuser [
 		ifFalse: [ self currentSystem currentUser: self currentSystem guestuser ].
 	process := LcsSignInProcess new.
 	self assert: process userId isEmpty.
+	self assert: process password isEmpty.
 	process userId: 'superuser'.
 	process password: 'R0binhood$'.
 	process signInUser.

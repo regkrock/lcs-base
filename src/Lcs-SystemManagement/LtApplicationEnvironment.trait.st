@@ -51,6 +51,11 @@ LtApplicationEnvironment >> currentUser: aUser [
 ]
 
 { #category : 'application environment' }
+LtApplicationEnvironment >> fileLibraryClass [
+	^ self currentSystem fileLibraryClass
+]
+
+{ #category : 'application environment' }
 LtApplicationEnvironment >> securityModule [
 	^ self class securityModule
 ]

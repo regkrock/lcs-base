@@ -103,6 +103,26 @@ LuiOnClickScriptBlockAttribute >> onClickScriptBlock: aBlock [
 	self valueBlock: aBlock
 ]
 
+{ #category : 'updating' }
+LuiOnClickScriptBlockAttribute >> onClickTogglePasswordVisibity: anInputComponent [
+	"This changes what is displayed without any verification"
+	self clearDependentComponents.
+	"self actionBlock: anActionBlock.
+	self updateBlocks addAll: aComponents."
+	self valueBlock: [ :s |
+		s << "JSStream on: "
+                    ('const inp = document.getElementById("', anInputComponent value componentIdSelector , '");' ,
+                    'const btn = document.getElementById("', self component componentIdSelector , '");' ,
+                    'const isHidden = inp.type === "password";' ,
+                    'inp.type = isHidden ? "text" : "password";' ,
+                    'btn.classList.toggle("is-visible", isHidden);')]
+		"self actionBlock value."
+		"self updateBlocks do: [ :eachBlock |
+			s << ((s jQuery: eachBlock value parentComponent componentIdSelector)
+						html: [ :r | r render: eachBlock value ]) ]"
+
+]
+
 { #category : 'accessing' }
 LuiOnClickScriptBlockAttribute >> serializeForm [
 	^ serializeForm

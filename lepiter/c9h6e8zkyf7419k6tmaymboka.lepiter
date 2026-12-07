@@ -3018,7 +3018,7 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2026-05-26T18:17:29.313517-04:00"
+												"dateAndTimeString" : "2026-12-07T11:52:23.873875-05:00"
 											}
 										},
 										"uid" : {
@@ -3028,7 +3028,7 @@
 										"paragraphStyle" : {
 											"__type" : "textStyle"
 										},
-										"string" : "[[Component Attribute Class Generation]]"
+										"string" : "[[Generating A New Component Attribute Class]]"
 									},
 									{
 										"__type" : "textSnippet",

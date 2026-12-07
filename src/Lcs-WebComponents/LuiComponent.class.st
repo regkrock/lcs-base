@@ -31,6 +31,13 @@ LuiComponent class >> named: aName [
 ]
 
 { #category : 'instance creation' }
+LuiComponent class >> named: aName on: aComponent [
+	^ super new 
+		initializeNamed: aName on: aComponent;
+		yourself
+]
+
+{ #category : 'instance creation' }
 LuiComponent class >> on: aWebComponent [
 	^ self named: nil on: aWebComponent
 ]
@@ -389,6 +396,25 @@ LuiComponent >> gtDisplayOn: aStream [
 		nextPutAll: ')'
 ]
 
+{ #category : 'gt views' }
+LuiComponent >> gtHierarchyFor: aView [
+	"LuiComponent new"
+    <gtView>
+    ^ aView mondrian
+        title: 'Graph';
+        priority: 60;
+        painting: [ :aMondrian |
+            aMondrian nodes
+                stencil: [ :each |
+                    BrLabel new
+                        aptitude: BrGlamorousLabelAptitude;
+                        text: each class name , '-' , each componentName asString ];
+                with: (self withDeepCollect: #orderedComponents).
+            aMondrian edges
+                connectToAll: #children.
+            aMondrian layout tree ]
+]
+
 { #category : 'gt - views' }
 LuiComponent >> gtParentComponentsFor: aView [
 	<gtView>
@@ -524,6 +550,13 @@ LuiComponent >> initializeCssClasses [
 { #category : 'initialize' }
 LuiComponent >> initializeNamed: aName [
 	self componentName: aName
+]
+
+{ #category : 'instance creation' }
+LuiComponent >> initializeNamed: aName on: aComponent [ 
+	self 
+		initializeNamed: aName;
+		parentComponent: aComponent
 ]
 
 { #category : 'testing' }

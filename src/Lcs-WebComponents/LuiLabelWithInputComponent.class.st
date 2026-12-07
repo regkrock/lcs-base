@@ -224,7 +224,12 @@ LuiLabelWithInputComponent >> initializeOnSlotName: aSlotName model: aModel widg
 
 { #category : 'components' }
 LuiLabelWithInputComponent >> inputComponent [
-	^ self componentNamed: self inputComponentName
+	(self componentNamed: self inputComponentName) ifNotNil: [ :component | ^ component ].
+	self orderedComponents do: [ :each |
+			(each hasComponentNamed: self inputComponentName)
+				ifTrue: [ ^ each componentNamed: self inputComponentName ] ].
+	^ nil
+				
 ]
 
 { #category : 'accessing' }
@@ -258,11 +263,6 @@ LuiLabelWithInputComponent >> newInputComponent [
 		onSlot: self slotDefinition
 		model: self model
 		componentName: self inputComponentName
-]
-
-{ #category : 'as yet unclassified' }
-LuiLabelWithInputComponent >> renderComponentOn: html [
-	super renderComponentOn: html
 ]
 
 { #category : 'accessing' }

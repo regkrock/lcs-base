@@ -1,0 +1,147 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-05T10:33:21.479516-05:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-05T11:48:34.457478-05:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "1hvjeXs6TweysAb9v1QyUA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "\nFor icons preferred source: <https://fonts.google.com/>\n| Attribute | Value | Description |\n|-----------|-------|---------------------------|\n|Type:| svg | |\n|Color:|#1f1f1f||\n|Size:|\t\t 24dp|\t\t  The default bounding box dimensions in density-independent pixels (24×24)|\n|Weight:|400|The stroke weight (400, equivalent to regular/normal thickness, on a scale from 100 to 700)| \n\n\n|Fill:|0|The fill state (0 for outlined/unfilled; 1 would be solid/filled)|\n|Grade:|0 |(0 for default thickness adjustment, which ranges from -25 for dark backgrounds to 200 for high emphasis).|\n|Optical Size(opsz)|24|optimizing stroke weight and detail to look crisp at 24px|\n|Style:|Material Symbols New||\n|Shape:|Rounded||\n"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-05T11:27:32.99092-05:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-05T11:51:26.582593-05:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "/FXMewzyT0u67QgzW3OLZg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "####Import SVG File \n\n1) Go to <<https://fonts.google.com/> and find the icon and export the svg version to the downloads file.\n2) Copy the file name and paste it in the code below and load it.\n3) Rename the file "
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-05T11:27:08.890178-05:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-05T11:49:52.908605-05:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "ai4B3lHDQASP8fCpUXw3PQ=="
+				},
+				"code" : "LcsBaseFileLibrary addDownloadsFileAt: 'visibility_off_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg'"
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-05T10:33:19.798565-05:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-05T10:33:19.798565-05:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Image Standards and Importing"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "e39e5c9b-733b-4e9c-8b4b-bd62453c3c60"
+	}
+}

@@ -485,7 +485,7 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2026-08-04T09:37:16.860062-04:00"
+												"dateAndTimeString" : "2026-08-04T09:37:35.610872-04:00"
 											}
 										},
 										"uid" : {
@@ -495,7 +495,7 @@
 										"paragraphStyle" : {
 											"__type" : "textStyle"
 										},
-										"string" : "CSS Tables"
+										"string" : "[[CSS Tables]]"
 									}
 								]
 							},

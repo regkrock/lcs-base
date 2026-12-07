@@ -18,7 +18,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-26T18:21:36.907143-04:00"
+						"dateAndTimeString" : "2026-12-07T12:01:47.12296-05:00"
 					}
 				},
 				"editEmail" : {
@@ -29,17 +29,17 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T11:20:54.344655-04:00"
+						"dateAndTimeString" : "2026-12-07T12:36:28.741915-05:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
-					"uidString" : "1Uwbvt3ITmaEpxh2WJM4UA=="
+					"uidString" : "w26z2125ROu4eTlZ8jQQjg=="
 				},
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "The following was used to create LuiHeadingLevel which is a component attribute"
+				"string" : "#Determine which component attributes ato add the new attribute.\n\nSome attributes do not apply to all components. The {{gtClass:name=LuiComponentAttributes}}is associated with {{gtClass:name=LuiComponent}} . \n\nDecide if a new component attributes class needs to be created (go to step 1).\nNow go to step 2 and created the attribute and all of its helper methods."
 			},
 			{
 				"__type" : "textSnippet",
@@ -55,7 +55,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T11:21:47.843865-04:00"
+						"dateAndTimeString" : "2026-12-07T12:39:13.509756-05:00"
 					}
 				},
 				"editEmail" : {
@@ -66,20 +66,20 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:12:58.477272-04:00"
+						"dateAndTimeString" : "2026-12-07T12:41:06.214026-05:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
-					"uidString" : "VDk7ag+aSee8rFTw710mbw=="
+					"uidString" : "zYDP8BL3RxaqLOrD6Lzkjg=="
 				},
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "1) If needed add subclass of LuiComponentAttributes\n\nDecide if a subclass of LuiComponentAttributes needs to be created in order to limit scope issues it everything is implemented in the superclass.\n\nIn this example, a heading level is being added. However its scope is limited to {{gtClass:name=LuiHeading}} . To facilitate this, a new subclass of {{gtClass:name=LuiComponentAttributes}} is created. \n\nSo LuiHeadingAttributes is created and installed in LuiHeading."
+				"string" : "{{gtExample:name=LcsUml>>#componentAndComponentAttributesRelationships|noCode}}"
 			},
 			{
-				"__type" : "pharoSnippet",
+				"__type" : "exampleSnippet",
 				"children" : {
 					"__type" : "snippets",
 					"items" : [ ]
@@ -92,7 +92,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T11:27:53.955459-04:00"
+						"dateAndTimeString" : "2026-12-07T12:31:48.919392-05:00"
 					}
 				},
 				"editEmail" : {
@@ -103,20 +103,171 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T11:55:19.061874-04:00"
+						"dateAndTimeString" : "2026-12-07T12:31:48.919392-05:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
-					"uidString" : "TR+eKONvRumUNWlYpaDhGQ=="
+					"uidString" : "TWE1NHYHQ6a42vJbFZ/3xg=="
 				},
-				"code" : "builder := LcsComponentAttributesSubclassAndInstallationBuilder new.\rbuilder\r\tclassPrefix: 'Lui';\r\tclassRootName: 'Heading';\r\ttargetComponentClassName: LuiHeading name;\r\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Core'.\r\rbuilder buildJobSteps.\r^ builder"
+				"exampleSelector" : "componentAndComponentAttributesRelationships",
+				"previewHeight" : 200,
+				"previewShowSelector" : "gtViewsFor:",
+				"exampleBehaviorName" : "LcsUml",
+				"codeExpanded" : true,
+				"previewExpanded" : false,
+				"noCode" : false
 			},
 			{
 				"__type" : "textSnippet",
 				"children" : {
 					"__type" : "snippets",
-					"items" : [ ]
+					"items" : [
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [
+									{
+										"__type" : "pharoSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-05-27T11:27:53.955459-04:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T12:07:29.927323-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "TR+eKONvRumUNWlYpaDhGQ=="
+										},
+										"code" : "builder := LcsComponentAttributesSubclassAndInstallationBuilder new.\rbuilder\r\tclassPrefix: 'Lui';\r\tclassRootName: 'Heading';\r\ttargetComponentClassName: LuiHeading name;\r\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Core'.\rbuilder buildJobSteps.\r^ builder"
+									}
+								]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-05-27T11:21:47.843865-04:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:07:20.028181-05:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "VDk7ag+aSee8rFTw710mbw=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "1.1) In this example, a heading level is being added. However its scope is limited to {{gtClass:name=LuiHeading}} . To facilitate this, a new subclass of {{gtClass:name=LuiComponentAttributes}} is created. \n\nThe code below show how to create a new Heading Attributes class (ex:  {{gtClass:name=LuiHeadingAttributes}})  and have it installed in the {{gtMethod:name=LuiHeading>>componentAttributesClass}}"
+						},
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [
+									{
+										"__type" : "pharoSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-05-27T13:13:40.697313-04:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-05-27T13:13:48.943106-04:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "5eO+vjTNTO+v9S70stSItA=="
+										},
+										"code" : "builder installCode"
+									}
+								]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-05-27T13:13:25.957795-04:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T12:07:24.526903-05:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "/TaFMm+xTI6hiPKPvdbiTA=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "1.22) After verifying, then  install the new class"
+						}
+					]
 				},
 				"createEmail" : {
 					"__type" : "email",
@@ -126,7 +277,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:13:25.957795-04:00"
+						"dateAndTimeString" : "2026-12-07T11:30:14.615465-05:00"
 					}
 				},
 				"editEmail" : {
@@ -137,57 +288,384 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:13:33.74258-04:00"
+						"dateAndTimeString" : "2026-12-07T12:07:01.894883-05:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
-					"uidString" : "/TaFMm+xTI6hiPKPvdbiTA=="
+					"uidString" : "395cXQ09R1CjXwoG03DOvw=="
 				},
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "2) After verifying, then  install the new class"
-			},
-			{
-				"__type" : "pharoSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:13:40.697313-04:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T13:13:48.943106-04:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "5eO+vjTNTO+v9S70stSItA=="
-				},
-				"code" : "builder installCode"
+				"string" : "#1) Define a new subclass of LcsComponentAttritbutes "
 			},
 			{
 				"__type" : "textSnippet",
 				"children" : {
 					"__type" : "snippets",
-					"items" : [ ]
+					"items" : [
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T08:41:14.03757-05:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T08:47:46.355179-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "IS5Zn86zRpyN5jxQLCjzng=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "In this example, the tag attribute has a setter #autocomplete: in the tag class {{gtClass:name=WAFormInputTag}}  The builder below used to generate this attribute class and its related helper methods {{gtClass:name=LuiAutocompleteAttribute}}"
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-05-26T18:22:27.89788-04:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T08:43:38.577354-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "U7kBxTcwQWyFhU+dcl0/GA=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "1) Fill in the root name and inspect the builderJob. "
+									},
+									{
+										"__type" : "pharoSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T08:40:18.59337-05:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T08:40:25.40502-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "kaStE+74Qrqmw7tLXeugtA=="
+										},
+										"code" : "LuiAutocompleteAttribute"
+									},
+									{
+										"__type" : "pharoSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-05-26T18:19:59.228211-04:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T09:01:13.204847-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "2l/SgUimT22JMzox4+iLzA=="
+										},
+										"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'Autocomplete';\r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiLabelWithInputComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiAbstractTextAreaAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-05-26T18:23:47.344191-04:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T08:43:44.908066-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "RdZTTriaQS+lgUvwLkBg7A=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "2) After verifying, then  install the code"
+									},
+									{
+										"__type" : "pharoSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-05-26T18:24:14.165816-04:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-04T15:02:16.97947-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "wydYA6u1SSOJW3CMPIJEgw=="
+										},
+										"code" : "builderJob installCode. LuiAutocompleteAttribute"
+									}
+								]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-04T14:58:49.635932-05:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T11:27:28.181474-05:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "0w0VpOS+QnyGelBiOKkAMg=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "#2.A) Example Where Tag Has an attribute setting method"
+						},
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T08:55:42.698798-05:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-07T09:01:47.319331-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "c8digr69R7OLlFUdXrQ3ZA=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "In this example, the 'aria-label' attribute does not have a setter in the Tag class.  The builder below was used to create this attribute  {{gtClass:name=LuiAriaLabelAttribute}}"
+									},
+									{
+										"__type" : "pharoSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-04T14:58:15.448828-05:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-04T14:58:22.308939-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "G91VYTC+SROQyjD2zeFt7Q=="
+										},
+										"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'AriaLabel';\r\t\tattributeName: 'arial-label';\r\t\ttagAttributeSetterSelector: #attributeAt:put:; \r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiComponentAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
+									}
+								]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T08:54:01.875002-05:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-07T11:27:39.981885-05:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "z6kFAm68QPGjXtVcWF0njg=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "##2.B) Example Where Tag uses the generic attribute setting method"
+						}
+					]
 				},
 				"createEmail" : {
 					"__type" : "email",
@@ -197,7 +675,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:58:49.635932-05:00"
+						"dateAndTimeString" : "2026-12-07T11:26:50.349826-05:00"
 					}
 				},
 				"editEmail" : {
@@ -208,267 +686,17 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:58:49.635932-05:00"
+						"dateAndTimeString" : "2026-12-07T11:27:22.481385-05:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
-					"uidString" : "0w0VpOS+QnyGelBiOKkAMg=="
+					"uidString" : "BitSZ7fFQv+5YqG5HmttjQ=="
 				},
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "####This is an example of the tag having a setter"
-			},
-			{
-				"__type" : "textSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-26T18:22:27.89788-04:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:59:06.020095-05:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "U7kBxTcwQWyFhU+dcl0/GA=="
-				},
-				"paragraphStyle" : {
-					"__type" : "textStyle"
-				},
-				"string" : "3.1) Fill in the root name and inspect the builderJob. "
-			},
-			{
-				"__type" : "pharoSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-26T18:19:59.228211-04:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T15:17:04.981599-05:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "2l/SgUimT22JMzox4+iLzA=="
-				},
-				"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'Autocomplete2';\r\t\t\"The following are commented out becuase defaults handle these options. Implement as needed\"\r\t\t\"attributeName: #autocomplete;\"\r\t\t\"tagAttributeSetterSelector: #autocomplete: \"\r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiComponentAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
-			},
-			{
-				"__type" : "textSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-26T18:23:47.344191-04:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:59:12.890562-05:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "RdZTTriaQS+lgUvwLkBg7A=="
-				},
-				"paragraphStyle" : {
-					"__type" : "textStyle"
-				},
-				"string" : "3.2) After verifying, then  install the code"
-			},
-			{
-				"__type" : "pharoSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-26T18:24:14.165816-04:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T15:02:16.97947-05:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "wydYA6u1SSOJW3CMPIJEgw=="
-				},
-				"code" : "builderJob installCode. LuiAutocompleteAttribute"
-			},
-			{
-				"__type" : "textSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:57:14.070564-05:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:58:10.578898-05:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "z6kFAm68QPGjXtVcWF0njg=="
-				},
-				"paragraphStyle" : {
-					"__type" : "textStyle"
-				},
-				"string" : "####Example of how to define the setting of the attribute when the brush does not have a predefined stter"
-			},
-			{
-				"__type" : "pharoSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:58:15.448828-05:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-04T14:58:22.308939-05:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "G91VYTC+SROQyjD2zeFt7Q=="
-				},
-				"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'AriaLabel';\r\t\tattributeName: 'arial-label';\r\t\ttagAttributeSetterSelector: #attributeAt:put:; \r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiComponentAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
-			},
-			{
-				"__type" : "textSnippet",
-				"children" : {
-					"__type" : "snippets",
-					"items" : [ ]
-				},
-				"createEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"createTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T07:59:36.661861-04:00"
-					}
-				},
-				"editEmail" : {
-					"__type" : "email",
-					"emailString" : "<unknown>"
-				},
-				"editTime" : {
-					"__type" : "time",
-					"time" : {
-						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-05-27T08:00:18.328954-04:00"
-					}
-				},
-				"uid" : {
-					"__type" : "uid",
-					"uidString" : "fc3dS/EYTjmpMh+hUVJICg=="
-				},
-				"paragraphStyle" : {
-					"__type" : "textStyle"
-				},
-				"string" : "Now add code to the Components Attributes class to instantiate and access the new attribute"
+				"string" : "#2) Define A New Attribute"
 			}
 		]
 	},
@@ -491,12 +719,12 @@
 		"__type" : "time",
 		"time" : {
 			"__type" : "dateAndTime",
-			"dateAndTimeString" : "2026-05-26T18:17:32.50759-04:00"
+			"dateAndTimeString" : "2026-12-07T11:52:23.845579-05:00"
 		}
 	},
 	"pageType" : {
 		"__type" : "namedPage",
-		"title" : "Component Attribute Class Generation"
+		"title" : "Generating A New Component Attribute Class"
 	},
 	"uid" : {
 		"__type" : "uuid",

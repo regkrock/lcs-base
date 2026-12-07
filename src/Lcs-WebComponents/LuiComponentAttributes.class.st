@@ -607,10 +607,7 @@ LuiComponentAttributes >> renderAttributesOnTag: aTagBrush [
 		dataStClass: self parentComponent.
 	self attributes do: [ :eachaAtribute | 
 			eachaAtribute cachedValue ifNotNil: [ :object |
-				eachaAtribute renderOnTag: aTagBrush
-				"aTagBrush
-					perform: eachaAtribute tagAttributeSetterSelector
-					with: object" ] ]
+				eachaAtribute renderOnTag: aTagBrush ] ]
 ]
 
 { #category : 'attributes' }
