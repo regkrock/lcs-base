@@ -41,8 +41,8 @@ LuiPasswordInputExamples >> newComponentOnSlot [
 	self ensureCurrentSystemIsPrototypeSystem.
 	signInProcess := LcsSignInProcess new.
 	inputComponentClass := LcsSignInProcess passwordSlotDefinition inputComponentClass.
-	self assert: inputComponentClass equals: LuiPasswordInput.
-	component := inputComponentClass onSlot: (signInProcess slotDefinitionNamed: 'password').
+	self assert: inputComponentClass equals: LuiPasswordInputWrapper.
+	component := LuiPasswordInput onSlot: (signInProcess slotDefinitionNamed: 'password').
 	self assert: component hasNoComponents.
 	self assert: component componentName equals: 'password'.
 	self assert: component cssClassesString equals: 'inputField'.

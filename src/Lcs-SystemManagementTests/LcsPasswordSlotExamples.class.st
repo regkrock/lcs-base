@@ -63,7 +63,7 @@ LcsPasswordSlotExamples >> newSlot [
 	self
 		assert: aSlot presaveTransformBlock printString
 		equals: blockString.
-	self assert: aSlot inputComponentClass equals: LuiPasswordInput.
+	self assert: aSlot inputComponentClass equals: LuiPasswordInputWrapper.
 	aSlot inputComponentClass.
 	self should: [ aSlot isSatisfiedBy: 'abc' ] raise: LcsRuleValidationError.
 	self shouldnt: [ aSlot isSatisfiedBy: 'A1sdfajs$dd1' ] raise: LcsRuleValidationError.
