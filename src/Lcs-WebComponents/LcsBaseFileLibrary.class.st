@@ -60,6 +60,8 @@ LcsBaseFileLibrary >> mainCss [
   --ocean-200: #ade8f4; /* Electric Aqua */
   --ocean-100: #cafafc16; /* Light Cyan #caf0f8; */
   --ocean-white: #ffffff;
+  --error-color: red;
+
 
   /* Default (Light Theme) */
   --bg-page: var(--ocean-100);
@@ -73,6 +75,8 @@ LcsBaseFileLibrary >> mainCss [
   --accent-highlight: var(--ocean-500);
   --border-subtle: var(--ocean-400);
   --focus-ring: var(--ocean-400);
+
+  --row-height: 1.5rem;
 }
 
 /* Dark Theme (Supports explicit toggle or OS preference) */
@@ -99,7 +103,7 @@ LcsBaseFileLibrary >> mainCss [
     --text-secondary: var(--ocean-200);
     --text-inverse: var(--ocean-900);
     --accent-primary: var(--ocean-500);
-    --accent-hover: var(--ocean-400);
+    --accent-hover: brown;
     --accent-active: var(#FF0000);
     --accent-link: var(#19ce0fbf);
     --accent-visited: var(#750bdfc0);
@@ -108,10 +112,10 @@ LcsBaseFileLibrary >> mainCss [
     --focus-ring: var(--ocean-400);
   }
 }
-a:link{color: var(--accent-link)}
-a:active{color: var(--accent-active)}
-a:visited{color: var(--accent-vistied)}
-a:hover{color: var(--accent-hover)}
+a:link{color: brown/*var(--accent-link)*/}
+a:active{color: greenyellow/*var(--accent-active)*/}
+a:visited{color: peachpuff/*var(--accent-visited)*/}
+a:hover{color: rgba(14, 234, 116, 0.286)/*var(--accent-hover)*/}
 body {
 	font-family: sans-serif;
 	background-color: var(--bg-page);
@@ -199,6 +203,11 @@ body {
   min-height: 100vh;
   justify-content: center;
 	}
+.errorMessage {
+  color: var(--error-color);
+  weight: 700; 
+ height: var(--row-height);
+  }
 .verticalInputGroup {
 	display: grid;
 	grid-template-columns: 1fr;
@@ -208,7 +217,7 @@ body {
 	}
 .inputField {
   font-size: 1rem; /* At least 16px prevents auto-zoom on mobile iOS */
-  height: 1.5rem;
+  height: var(--row-height);
   color: var(--text-primary);
   border: solid var(--border-subtle) 0.005rem;
  	}

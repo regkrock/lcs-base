@@ -270,7 +270,7 @@ LuiCssClassesMap >> submenuToggle [
 
 { #category : 'css classes' }
 LuiCssClassesMap >> togglePassword [
-	^ 'toggle-password'
+	^ 'togglePassword'
 ]
 
 { #category : 'css classes' }
