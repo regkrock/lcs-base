@@ -70,27 +70,22 @@ LuiLabelWithInputComponent class >> onSlotNamed: aName model: aModel widgetClass
 		yourself
 ]
 
-{ #category : 'components' }
+{ #category : 'components - adding' }
 LuiLabelWithInputComponent >> addEmptyLabel [
 	self addComponent: (LuiLabel named: self labelComponentName)
 ]
 
-{ #category : 'components' }
+{ #category : 'components - adding' }
 LuiLabelWithInputComponent >> addEmptyLabelAndCompoundInputComponents [
 	self addEmptyLabel.
 	self addComponent: self newInputComponent
 ]
 
-{ #category : 'components' }
+{ #category : 'components - adding' }
 LuiLabelWithInputComponent >> addLabelAndInputComponents [
-	| labelComponent |
-	labelComponent := LuiLabel
-			onSlot: self slotDefinition
-			model: self model
-			componentName: self labelComponentName.
-	labelComponent addCssClass: LuiCssClassesMap / #inputFieldLabel.
-	self addComponent: labelComponent.
-	self addComponent: self newInputComponent
+	self addComponent: self newLabelComponent.
+	self addComponent: self newInputComponent.
+	self addComponent: self newErrorMessageComponent
 ]
 
 { #category : 'components - updating' }
@@ -146,6 +141,16 @@ LuiLabelWithInputComponent >> defaultCssClasses [
 	^ OrderedCollection with: LuiCssClassesMap / #labelAndInputRow
 ]
 
+{ #category : 'components' }
+LuiLabelWithInputComponent >> errorMessageComponent [
+	^ self componentNamed: self errorMessageComponentName
+]
+
+{ #category : 'components' }
+LuiLabelWithInputComponent >> errorMessageComponentName [
+	^ 'errorMessage'
+]
+
 { #category : 'testing' }
 LuiLabelWithInputComponent >> hasInputComponent [
 	^ (self componentNamed: self inputComponentName) notNil
@@ -154,6 +159,11 @@ LuiLabelWithInputComponent >> hasInputComponent [
 { #category : 'testing' }
 LuiLabelWithInputComponent >> hasLabelComponent [
 	^ (self componentNamed: self labelComponentName) notNil
+]
+
+{ #category : 'components - updating' }
+LuiLabelWithInputComponent >> hideError [
+	self errorMessageComponent hideError
 ]
 
 { #category : 'initialize' }
@@ -258,11 +268,31 @@ LuiLabelWithInputComponent >> labelComponentName: anObject [
 ]
 
 { #category : 'components' }
+LuiLabelWithInputComponent >> newErrorMessageComponent [
+	^ LuiInputErrorMessage named: self errorMessageComponentName
+]
+
+{ #category : 'components' }
 LuiLabelWithInputComponent >> newInputComponent [
 	^ self widgetClass
 		onSlot: self slotDefinition
 		model: self model
 		componentName: self inputComponentName
+]
+
+{ #category : 'components' }
+LuiLabelWithInputComponent >> newLabelComponent [
+	^ (LuiLabel
+		onSlot: self slotDefinition
+		model: self model
+		componentName: self labelComponentName)
+		addCssClass: LuiCssClassesMap / #inputFieldLabel;
+		yourself
+]
+
+{ #category : 'components - updating' }
+LuiLabelWithInputComponent >> showError: aSignal [
+	self errorMessageComponent showError: aSignal
 ]
 
 { #category : 'accessing' }

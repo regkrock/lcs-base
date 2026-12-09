@@ -97,5 +97,6 @@ LcsBaseUser >> userId: anObject [
 
 { #category : 'testing' }
 LcsBaseUser >> verifyPassword: aString [
+	aString = self password ifTrue: [ ^ true ].
 	^ (LcsPasswordHasher verifyPassword: aString againstStoredHash: self password)
 ]

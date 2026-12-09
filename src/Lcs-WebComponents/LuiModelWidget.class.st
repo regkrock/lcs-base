@@ -151,6 +151,14 @@ LuiModelWidget >> hasDependentComponents [
 	^ self componentDecorations hasDependentComponents
 ]
 
+{ #category : 'callbacks' }
+LuiModelWidget >> hideError [
+	self parentComponent ifNil: [ ^ self ].
+	(self parentComponent isKindOf: LuiLabelWithInputComponent)
+		ifFalse: [ ^ self ].
+	self parentComponent hideError
+]
+
 { #category : 'initialize' }
 LuiModelWidget >> initialize [
 	super initialize.
@@ -229,6 +237,14 @@ LuiModelWidget >> renderDependentComponentsOn: html [
 	^ html jQuery script: [  :script | 
 		self dependentComponents do: [ :eachComponent | 
 			self addRenderingOfComponent: eachComponent to: script ] ]
+]
+
+{ #category : 'callbacks' }
+LuiModelWidget >> showError: aStringOrSignal [
+	self parentComponent ifNil: [ ^ self ].
+	(self parentComponent isKindOf: LuiLabelWithInputComponent)
+		ifFalse: [ ^ self ].
+	self parentComponent showError: aStringOrSignal
 ]
 
 { #category : 'accessing' }

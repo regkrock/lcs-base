@@ -98,12 +98,14 @@ LuiFormInputComponent >> gtViewTagName [
 { #category : 'callbacks' }
 LuiFormInputComponent >> handleCallbackValue: value [
 	self removeCssClass: self cssErrorClass.
+	self hideError.
 	[ self valueAccessor candidateValue: value.
 	self applyCallbackValue: value.
 	self valueAccessor candidateValue: '' ]
 		on: LcsSlotDefinitionError
 		do: [ :s | 
 			self addCssClass: self cssErrorClass.
+			self showError: s.   
 			s return: self ]
 ]
 

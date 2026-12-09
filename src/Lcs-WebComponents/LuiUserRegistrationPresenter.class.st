@@ -49,7 +49,7 @@ LuiUserRegistrationPresenter >> buildComponents [
 						[ self registerUser] 
 							on: LcsSigninError 
 							do: [ :s |
-								(self componentNamed: 'registrationError') text: s messageText.
+								(self componentNamed: 'registrationError') showError: s.
 							]. 
 							] 
 					updateComponents: { 
@@ -61,5 +61,5 @@ LuiUserRegistrationPresenter >> buildComponents [
 
 { #category : 'building' }
 LuiUserRegistrationPresenter >> registerUser [
-	self model registerUser ifTrue: [ self rootComponent switchToHomePresenter ]
+	"self model registerUser ifTrue: [ self rootComponent switchToHomePresenter ]"
 ]

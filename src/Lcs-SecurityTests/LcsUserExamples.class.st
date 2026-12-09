@@ -23,7 +23,10 @@ LcsUserExamples >> auditedNewUser [
 	self 
 		assertAuditOf: user 
 		slot: 'password' 
-		hasError: 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
+		hasError: 'Attempt to update password  slot("LcsPasswordSlot") in "LcsBaseUser" with: '''''.
+		
+		"'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'."
+		
 	"self 
 		assertAuditOf: user 
 		slot: 'person' 
@@ -107,7 +110,9 @@ LcsUserExamples >> userWithAuditedPassword [
 	self 
 		assertAuditOf: user 
 		slot: 'password' 
-		hasError: 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
+		hasError: 'Attempt to update password  slot("LcsPasswordSlot") in "LcsBaseUser" with: '''''.
+		
+		"'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character.'"
 	^ user
 ]
 

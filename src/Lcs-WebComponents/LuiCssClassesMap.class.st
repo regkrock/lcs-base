@@ -97,10 +97,20 @@ LuiCssClassesMap >> example [
 	^ 'example'
 ]
 
+{ #category : 'css classes' }
+LuiCssClassesMap >> hideErrorMessage [
+	^ 'hideErrorMessage'
+]
+
 { #category : 'initialize' }
 LuiCssClassesMap >> initialize [
 	super initialize.
 	self cssClassesMap: Dictionary new
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> inputErrorMessage [
+	^ 'inputErrorMessage'
 ]
 
 { #category : 'css classes' }
@@ -211,6 +221,11 @@ LuiCssClassesMap >> radioButtonAndLabel [
 { #category : 'css classes' }
 LuiCssClassesMap >> radioButtons [
 	^ 'radioButtons'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> showErrorMessage [
+	^ 'showErrorMessage'
 ]
 
 { #category : 'css classes' }

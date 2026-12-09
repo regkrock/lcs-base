@@ -205,12 +205,22 @@ body {
 	}
 .errorMessage {
   color: var(--error-color);
-  weight: 700; 
- height: var(--row-height);
+  height: var(--row-height);
   }
+.inputErrorMessage {
+  color: var(--error-color);
+  font-size: 0.8rem;
+}
+.showErrorMessage {
+    display:block;
+}
+.hideErrorMessage {
+    display:none;
+}
 .verticalInputGroup {
-	display: grid;
-	grid-template-columns: 1fr;
+	display: flex;
+	flex-direction: column;
+  gap: 0.2rem;
 	}
 .verticalInputLabel {
 	font-size: 0.8rem;

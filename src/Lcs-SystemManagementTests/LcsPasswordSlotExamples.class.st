@@ -53,7 +53,8 @@ LcsPasswordSlotExamples >> newAuditor [
 LcsPasswordSlotExamples >> newSlot [
 	<gtExample>
 	| aSlot blockString |
-	blockString := [ :value :domainObject :oldValue | LcsPasswordHasher hashPassword: value ] printString.
+	blockString := '[ :value :domainObject :oldValue | 
+		value ifNotEmpty: [ LcsPasswordHasher hashPassword: value ] ]'.
 	aSlot := LcsPasswordSlot new.
 	self assert: aSlot slotName equals: 'password'.
 	self assert: aSlot allowInitialNull.

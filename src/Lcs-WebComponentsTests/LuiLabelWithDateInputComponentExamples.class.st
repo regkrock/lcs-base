@@ -32,6 +32,19 @@ LuiLabelWithDateInputComponentExamples >> dateOfBirthComponent [
 ]
 
 { #category : 'examples' }
+LuiLabelWithDateInputComponentExamples >> dateOfBirthOutOfRange [
+	<gtExample>
+	<after: #clearUnitOfWork>
+	| component inputComponent |
+	component := self dateOfBirthComponent.
+
+	inputComponent := component inputComponent.
+	inputComponent handleCallbackValue: (Date today subtractDays: (200 * 365)) yyyymmdd.
+
+	^ component
+]
+
+{ #category : 'examples' }
 LuiLabelWithDateInputComponentExamples >> newLabelWithInputComponent [
 	<gtExample>
 	| component |
@@ -47,7 +60,7 @@ LuiLabelWithDateInputComponentExamples >> renderedDateOfBirthComponent [
 	maxDate := Date today.
 	minDate := Date newDay: maxDate dayOfMonth month: maxDate monthIndex year: (maxDate year - 120).
 	expectedHtml := 
-	'%<div data-name="dateOfBirthLabelAndInput" data-StClass="LuiLabelWithInputComponent" class="labelAndInputRow">%<label id="202059686" data-name="dateOfBirthLabel" data-StClass="LuiLabel" for="100825630" class="inputFieldLabel">Date of Birth%</label>%<input id="100825630" data-name="dateOfBirth" data-StClass="LuiDateInput" min="<2s>" max="<1s>" class="inputField" onblur="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#100825630&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="2000-01-01" type="date"/>%</div>'
+	'%<div data-name="dateOfBirthLabelAndInput" data-StClass="LuiLabelWithInputComponent" class="labelAndInputRow">%<label id="202059686" data-name="dateOfBirthLabel" data-StClass="LuiLabel" for="100825630" class="inputFieldLabel">Date of Birth%</label>%<input id="100825630" data-name="dateOfBirth" data-StClass="LuiDateInput" min="<2s>" max="<1s>" class="inputField" onblur="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#100825630&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" value="2000-01-01" type="date"/>%<div id="2124921" data-name="errorMessage" data-StClass="LuiInputErrorMessage" class="inputErrorMessage hideErrorMessage">%</div>%</div>'
 	expandMacrosWith: maxDate yyyymmdd with: minDate yyyymmdd.
 	^ self assertRendered: self dateOfBirthComponent equals: expectedHtml
 ]

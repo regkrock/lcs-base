@@ -1,6 +1,6 @@
 Class {
 	#name : 'LuiErrorMessage',
-	#superclass : 'LuiDiv',
+	#superclass : 'LuiBaseErrorMessage',
 	#category : 'Lcs-WebComponents-Core',
 	#package : 'Lcs-WebComponents',
 	#tag : 'Core'
@@ -9,9 +9,4 @@ Class {
 { #category : 'defaults' }
 LuiErrorMessage >> defaultCssClasses [
 	^ OrderedCollection with: LuiCssClassesMap / #errorMessage
-]
-
-{ #category : 'initialize' }
-LuiErrorMessage >> initialize [
-	super initialize
 ]

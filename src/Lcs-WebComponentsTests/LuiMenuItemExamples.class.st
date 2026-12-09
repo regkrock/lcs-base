@@ -10,6 +10,7 @@ Class {
 LuiMenuItemExamples >> homeMenuItemWithButtonWithLabelAndImage [
 	<gtExample>
 	| item expectedHtml |
+	self ensureCurrentSystemIsPrototypeSystem.
 	item := self newMenuItem.
 	item 
 		title: 'Home Menu Item';
@@ -35,6 +36,7 @@ LuiMenuItemExamples >> homeMenuItemWithButtonWithLabelAndImage [
 LuiMenuItemExamples >> homeMenuItemWithimage [
 	<gtExample>
 	| item expectedHtml|
+	self ensureCurrentSystemIsPrototypeSystem.
 	item := self newMenuItem.
 	item title: 'Home'.
 	item buttonComponent leadingImageComponent

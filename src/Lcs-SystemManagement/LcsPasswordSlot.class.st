@@ -40,7 +40,8 @@ LcsPasswordSlot >> initialize [
 
 { #category : 'initialize' }
 LcsPasswordSlot >> passwordHashingBlock [
-	^ [ :value :domainObject :oldValue | LcsPasswordHasher hashPassword: value ]
+	^ [ :value :domainObject :oldValue | 
+		value ifNotEmpty: [ LcsPasswordHasher hashPassword: value ] ]
 ]
 
 { #category : 'initialize' }

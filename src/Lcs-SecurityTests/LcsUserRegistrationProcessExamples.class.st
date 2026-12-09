@@ -12,7 +12,7 @@ LcsUserRegistrationProcessExamples >> newUserRegistrationProcess [
 	| registration |
 	registration := LcsUserRegistrationProcess new.
 	self assert: registration userId isEmpty.
-	self assert: (LcsPasswordHasher verifyPassword: '' againstStoredHash: registration password).
+	self assert: registration password isEmpty.
 	self assert: registration firstName isEmpty.
 	self assert: registration familyName isEmpty.
 	self assert: (registration dateOfBirth equals: Date today).

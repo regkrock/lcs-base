@@ -74,7 +74,8 @@ LuButtonExamples >> okButton [
 LuButtonExamples >> okButtonWithLeadingCheckIcon [
 	<gtExample>
 	| button expectedHtml|
-	expectedHtml := '%<button data-name="button" data-StClass="LuiButton" title="OK Button" type="button" class="pushButton">%<img alt="" id="201314498" data-name="leadingImage" data-StClass="LuiImage" src="/files/<1s>/check24.svg"/>%<span id="190875853" data-name="span" data-StClass="LuiSpan">OK%</span>%</button>' expandMacrosWith: self currentSystem fileLibraryClass name.
+	self ensureCurrentSystemIsPrototypeSystem.
+	expectedHtml := '%<button data-name="button" data-StClass="LuiButton" title="OK Button" type="button" class="pushButton">%<img alt="" id="201314498" data-name="leadingImage" data-StClass="LuiImage" src="/files/<1s>/check24.svg"/>%<span id="190875853" data-name="span" data-StClass="LuiSpan">OK%</span>%</button>' expandMacrosWith: 		self currentSystem fileLibraryClass name.
 	button := self okButtonWithSpan
 				leadingImageUrl: self currentSystem fileLibraryClass / #check24Svg;
 				yourself.
