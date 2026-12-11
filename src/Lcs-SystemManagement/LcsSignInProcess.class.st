@@ -1,6 +1,6 @@
 Class {
 	#name : 'LcsSignInProcess',
-	#superclass : 'LcsSupportDomainObject',
+	#superclass : 'LcsModel',
 	#instVars : [
 		'password',
 		'userId'

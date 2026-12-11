@@ -75,7 +75,7 @@ LcsStringSlotExamples >> lastNameSlotAllowingInitialNullAndRequiring2To10Charact
 	self assert: (slot isSatisfiedBy: '' context: nil oldValue: nil).
 	self 
 		should: [ slot isSatisfiedBy: '' context: nil oldValue: 'abc' ] 
-		raise: LcsInvalidSlotTypeError 
+		raise: LcsRuleValidationError 
 		description: 'Can store a null string only if the old value is nil'.
 	self 
 		should: [ slot isSatisfiedBy: 'a' context: nil oldValue: nil ] 
@@ -102,7 +102,7 @@ LcsStringSlotExamples >> lastNameSlotAllowingInitialNullAndRequiringAtLeast2Char
 		description: 'Two or more characters is allowed'.
 	self 
 		should: [ slot isSatisfiedBy: '' context: nil oldValue: 'abc' ] 
-		raise: LcsInvalidSlotTypeError 
+		raise: LcsRuleValidationError 
 		description: 'Null is not allowed if the old value is not nil'.
 	self 
 		assert: (slot isSatisfiedBy: '' context: nil oldValue: nil ) 

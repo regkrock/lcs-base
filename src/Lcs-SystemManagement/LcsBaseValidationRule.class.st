@@ -12,7 +12,7 @@ LcsBaseValidationRule >> audit: aValue context: aDomainObject [
 			cull: aValue
 			cull: aDomainObject
 			cull: aValue ]
-		on: Error
+		on: LcsError
 		do: [ :signal |
 				^ LcsSlotValidationError new
 					value: aValue;

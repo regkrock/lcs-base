@@ -16,24 +16,54 @@ LcsUserExamples >> auditedNewUser [
 	self assert: user userId equals: ''.
 	self assert: user person isNil.
 	auditor := LcsConditionsValidator newOn: self.
-	"self 
+	self 
 		assertAuditOf: user 
 		slot: 'userId' 
-		hasError: 'userId is required'."
+		hasError: 'userId is required'.
 	self 
 		assertAuditOf: user 
 		slot: 'password' 
-		hasError: 'Attempt to update password  slot("LcsPasswordSlot") in "LcsBaseUser" with: '''''.
-		
-		"'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'."
-		
-	"self 
+		hasError: 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
+
+	"In the Basic System there is no person classes. That is why nil is okay"
+	self assert: user person isNil.
+	self 
 		assertAuditOf: user 
 		slot: 'person' 
-		hasError: 'Nil is not allowed'.
+		hasError: '''person'' slot has value "nil" which is an invalid slot type.'.
 	auditor := user auditSlots.
-	self assert: auditor  errorDescriptions notEmpty.
-	self assert: auditor errorDescriptions size equals: 1."
+	self assert: auditor  errorDescriptions size = 1.
+	^ user
+]
+
+{ #category : 'examples' }
+LcsUserExamples >> auditedNewUserInDemoSystem [
+	<gtExample>
+	<after: #clearUnitOfWork>
+	| user auditor |
+	user := self newUserInDemoSystem.
+	self assert: (user verifyPassword: '').
+	self assert: user userId equals: ''.
+	self assert: (user person isKindOf: LcsPerson).
+	auditor := LcsConditionsValidator newOn: self.
+	self 
+		assertAuditOf: user 
+		slot: 'userId' 
+		hasError: 'userId is required'.
+	self 
+		assertAuditOf: user 
+		slot: 'password' 
+		hasError: 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
+
+	"In the Demo System there is person classes. But the UnknownPerson should not be saved. It must be replaced by a Person"
+	self assert: (user person isKindOf: LcsPerson).
+	self 
+		assertAuditHasNoErrorOf: user 
+		slot: 'person'.
+		
+	auditor := user auditSlots.
+	self assert: auditor  errorDescriptions isEmpty.
+	self assert: auditor errorDescriptions size equals: 0.
 	^ user
 ]
 
@@ -82,8 +112,8 @@ LcsUserExamples >> newUserInDemoSystem [
 	self ensureCurrentSystemIsDemoSystem.
 	self assert: LcsUnknownPerson hasSlotModel.
 	user := self newUser.
-	self assert: user person class equals: LcsUnknownPerson.
-	self assert: user fullName equals: 'Unknown Person'.
+	self assert: user person class equals: LcsPerson.
+	self assert: user fullName equals: ''.
 	^ user
 ]
 
@@ -110,9 +140,8 @@ LcsUserExamples >> userWithAuditedPassword [
 	self 
 		assertAuditOf: user 
 		slot: 'password' 
-		hasError: 'Attempt to update password  slot("LcsPasswordSlot") in "LcsBaseUser" with: '''''.
-		
-		"'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character.'"
+		hasError: 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
+
 	^ user
 ]
 

@@ -15,7 +15,7 @@ LcsGreatBritainPostalCodeExamples >> invalidPostalCode [
 	postalCode := self newPostalCode.
 	codeSlot := postalCode slotDefinitionNamed: 'code'.
 	self should: [ postalCode code: 'a' ] raise: LcsRuleValidationError.
-	self should: [ postalCode code: '' ] raise: LcsInvalidSlotTypeError.
+	self should: [ postalCode code: '' ] raise: LcsRuleValidationError.
 	self should: [ postalCode code: nil ] raise: LcsInvalidSlotTypeError.
 
 ]
@@ -28,6 +28,9 @@ LcsGreatBritainPostalCodeExamples >> newPostalCode [
 	self ensureCurrentSystemIsDemoSystem.
 	postalCode := LcsGreatBritainPostalCode new.
 	codeSlot := postalCode slotDefinitionNamed: 'code'.
+	self assert: codeSlot isInitialNullAllowed.
+	self deny: codeSlot isNullAllowed.
+
 	self assert: codeSlot pattern equals: LcsGreatBritainPostalCode postalCodeRegex.
 	self assert: codeSlot tooltip equals: LcsGreatBritainPostalCode postalCodeTooltip.
 	^ postalCode

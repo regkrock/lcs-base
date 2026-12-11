@@ -37,7 +37,7 @@ LcsAuditorExamples >> auditOfPersonWithInvalidValeInBalanceSlot [
 	self assert: auditor hasErrors.
 	self 
 		assert: auditor errorDescriptions first 
-		equals: 'Attempt to update balance  slot("LcsScaledDecimalSlot") in "LxxPerson" with: ''r'''.
+		equals: '''balance'' slot has value "''r''" which is an invalid slot type.'.
 	^ auditor
 ]
 
@@ -54,6 +54,6 @@ LcsAuditorExamples >> auditOfPersonWithParentSlotWithAnInvalidValue [
 	self assert: auditor hasErrors.
 	self 
 		assert: auditor errorDescriptions first 
-		equals: 'Attempt to update parent  slot("LcsGlobalCollectionReferenceSlot") in "LxxPerson" with: nil'.
+		equals: '''parent'' slot has value "nil" which is an invalid slot type.'.
 	^ auditor
 ]

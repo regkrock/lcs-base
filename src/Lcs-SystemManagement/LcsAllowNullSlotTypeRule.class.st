@@ -1,6 +1,10 @@
 Class {
 	#name : 'LcsAllowNullSlotTypeRule',
 	#superclass : 'LcsBaseSlotTypeRule',
+	#instVars : [
+		'slotType',
+		''
+	],
 	#category : 'Lcs-SystemManagement-Slot',
 	#package : 'Lcs-SystemManagement',
 	#tag : 'Slot'
@@ -43,14 +47,17 @@ LcsAllowNullSlotTypeRule >> isNullObject: value [
 
 { #category : 'defaults' }
 LcsAllowNullSlotTypeRule >> isSatisfiedBy: value domainObject: parentDomainObject oldValue: oldValue [ 
-	(self isNullObject: value) ifFalse: [ ^ false ].
-	self isNullAllowed ifTrue: [ ^ true ].
-	self isInitialNullAllowed ifTrue: [
-		oldValue isNil 
-			ifTrue: [ ^true ]
-			ifFalse: [
-				self signalInvalidSlotTypeError: value for: parentDomainObject .
-				^ false ] ].
-	self signalInvalidSlotTypeError: value for: parentDomainObject .
+	(value isKindOf: self slotType ) ifTrue: [ ^ true ].
+	self signalInvalidSlotTypeError: value for: parentDomainObject.
 	^ false
+]
+
+{ #category : 'accessing' }
+LcsAllowNullSlotTypeRule >> slotType [
+	^ slotType
+]
+
+{ #category : 'accessing' }
+LcsAllowNullSlotTypeRule >> slotType: anObject [
+	slotType := anObject
 ]

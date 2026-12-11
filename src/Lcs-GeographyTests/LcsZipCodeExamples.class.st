@@ -19,7 +19,7 @@ LcsZipCodeExamples >> invalidPostalCode [
 	self should: [ postalCode code: '123456' ] raise: LcsRuleValidationError.
 	self should: [ postalCode code: '12345-' ] raise: LcsRuleValidationError.
 	self should: [ postalCode code: '12345-123' ] raise: LcsRuleValidationError.
-	self should: [ postalCode code: '' ] raise: LcsInvalidSlotTypeError.
+	self should: [ postalCode code: '' ] raise: LcsRuleValidationError.
 	self should: [ postalCode code: nil ] raise: LcsInvalidSlotTypeError.
 ]
 

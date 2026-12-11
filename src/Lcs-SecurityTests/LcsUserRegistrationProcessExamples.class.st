@@ -29,8 +29,8 @@ LcsUserRegistrationProcessExamples >> userRegistrationPasswordAgainValidation [
 
 	self 
 		assert: [ registration passwordAgain: '' ] 
-		error: LcsInvalidSlotTypeError 
-		messageEquals: 'Attempt to update passwordAgain  slot("LcsPasswordAgainSlot") in "LcsUserRegistrationProcess" with: '''''.
+		error: LcsRuleValidationError 
+		messageEquals: 'Confirmation password does not match password'.
 		
 	self 
 		assert: [ registration passwordAgain: 'asdf' ] 
@@ -42,7 +42,7 @@ LcsUserRegistrationProcessExamples >> userRegistrationPasswordAgainValidation [
 	self assert: (LcsPasswordHasher verifyPassword: 'A1$bcdefg' againstStoredHash: registration passwordAgain).
 	self deny: registration passwordAgain equals: 'A1$bcdefg'.
 	
-	"self assert: registration password equals: registration passwordAgain."
+	self deny: registration password equals: registration passwordAgain.
 
 	^ registration
 ]
@@ -52,8 +52,11 @@ LcsUserRegistrationProcessExamples >> userRegistrationPasswordValidation [
 	<gtExample>
 	| registration |
 	registration := self userRegistrationUserIdValidation.
-
-	self assert: [ registration password: '' ] error: LcsInvalidSlotTypeError messageEquals: 'Attempt to update password  slot("LcsPasswordSlot") in "LcsUserRegistrationProcess" with: '''''.
+	
+	self 
+		assert: [ registration password: '' ] 
+		error: LcsRuleValidationError 
+		messageEquals: 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
 	self 
 		assert: [ registration password: 'asdf' ] 
 		error: LcsRuleValidationError 
@@ -84,18 +87,15 @@ LcsUserRegistrationProcessExamples >> userRegistrationUserIdValidation [
 	self assert: registration userId equals: 'foo'.
 	
 	self 
-		assert: [ registration userId: '' ] error: LcsInvalidSlotTypeError 
-		messageEquals: 'Attempt to update userId  slot("LcsStringSlot") in "LcsUserRegistrationProcess" with: '''''.
+		assert: [ registration userId: '' ] 
+		error: LcsRuleValidationError 
+		messageEquals: 'User Id is required'.
 
 	self 
 		assert: [ registration userId: nil ] error: LcsInvalidSlotTypeError 
 		messageEquals: 'Attempt to update userId  slot("LcsStringSlot") in "LcsUserRegistrationProcess" with: nil'.
 
-	self 
-		assert: [ registration userId: '' ] 
-		error: LcsInvalidSlotTypeError 
-		messageEquals: 'Attempt to update userId  slot("LcsStringSlot") in "LcsUserRegistrationProcess" with: '''''. 
-
 	self assert: registration userId equals: 'foo'.
+	self assert: registration password equals: ''.
 	^ registration
 ]

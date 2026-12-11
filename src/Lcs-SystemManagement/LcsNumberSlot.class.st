@@ -8,6 +8,20 @@ Class {
 	#tag : 'Slot'
 }
 
+{ #category : 'as yet unclassified' }
+LcsNumberSlot >> beAllowInitialNull [
+	super beAllowInitialNull.
+	self slotTypeRules first slotType: Number.
+	self validationRules first nullInstance: 0
+]
+
+{ #category : 'as yet unclassified' }
+LcsNumberSlot >> beAllowNull [
+	super beAllowNull.
+	self slotTypeRules first slotType: Number.
+	self validationRules first nullInstance: 0
+]
+
 { #category : 'defaults' }
 LcsNumberSlot >> defaultInitialValueBlock [ 
 	^ [ :parentDomainObject :slot | 0 ]

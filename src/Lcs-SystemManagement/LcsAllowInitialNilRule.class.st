@@ -6,6 +6,11 @@ Class {
 	#tag : 'Slot'
 }
 
+{ #category : 'validation' }
+LcsAllowInitialNilRule >> audit: aValue context: aDomainObject [
+	^ false
+]
+
 { #category : 'defaults' }
 LcsAllowInitialNilRule >> defaultAuditMessage [
 	^ 'Nil is not allowed'

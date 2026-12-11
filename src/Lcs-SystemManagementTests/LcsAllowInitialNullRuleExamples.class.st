@@ -11,9 +11,10 @@ LcsAllowInitialNullRuleExamples >> ruleWithInitialNullAllowed [
 	<gtExample>
 	| rule slot|
 	slot := LcsStringSlot new.
-	slot allowInitialNull: true.
-	rule := LcsAllowInitialNullRule new.
-	slot addValidationRule: rule.
+	slot beAllowInitialNull.
+
+	rule := slot validationRules first.
+	self assert: (rule isKindOf: LcsAllowInitialNullRule).
 	self assert: rule description equals: rule defaultDescription.
 	self assert: rule errorMessage equals: rule defaultErrorMessage.
 	self assert: rule auditMessage equals: rule defaultAuditMessage.
@@ -32,8 +33,11 @@ LcsAllowInitialNullRuleExamples >> ruleWithInitialNullNotAllowed [
 	<gtExample>
 	| rule slot|
 	slot := LcsStringSlot new.
+	self deny: slot allowInitialNull equals: true.
 	slot allowInitialNull: false.
-	rule := LcsAllowInitialNullRule new.
+	rule := (LcsAllowInitialNullRule new
+				nullInstance: '';
+				yourself).
 	slot addValidationRule: rule.
 	self assert: rule description equals: rule defaultDescription.
 	self assert: rule errorMessage equals: rule defaultErrorMessage.

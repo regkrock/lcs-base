@@ -26,7 +26,6 @@ LcsUser class >> personSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsPersonSlot new
 		addSlotType: LcsPerson;
-		addSlotType: LcsUnknownPerson;
 		beAllowInitialNil;
 		initialValueBlock: [ :parentDomainObject :slot | 
 			| personClass |
@@ -34,9 +33,7 @@ LcsUser class >> personSlotDefinition [
 			(personClass isNil or: [ personClass hasSlotModel not ]) 
 				ifTrue: [ nil ]
 				ifFalse: [ 
-					LcsUnknownPerson new 
-						parent: parentDomainObject; 
-						yourself ] ];
+					LcsPerson new ] ];
 		required: true;
 		comment: 'When bootstrapping, the Legal Entitites module is not necessarily loaded. If not loaded or initialized, the person slot is set to nil. Otherwise it set to a new instance of LcsUnknownPerson'
 		yourself

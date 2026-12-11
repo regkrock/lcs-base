@@ -231,7 +231,7 @@ LcsAccessorSlot >> audit: anAuditor currentValue: value context: anObject [
 		true ]
 			on: LcsInvalidSlotTypeError
 			do: [ :signal |
-				anAuditor addErrorDescription: signal messageText.
+				anAuditor addErrorDescription: ('<1s> slot has value "<2s>" which is an invalid slot type.' expandMacrosWith: self slotName printString with: value printString).
 				signal return: false ].
 	result ifFalse: [ ^self ].
 	[ 
@@ -294,6 +294,14 @@ LcsAccessorSlot >> beAllowNull [
 	self removeNillAndNullRules.
 	self allowNull: true.
 	self slotTypeRules addFirstRule: LcsAllowNullSlotTypeRule new.
+	self validationRules addFirstRule: LcsAllowNullRule new
+]
+
+{ #category : 'configuration' }
+LcsAccessorSlot >> beAllowNull: aClass [
+	self removeNillAndNullRules.
+	self allowNull: true.
+	self slotTypeRules addFirstRule: (LcsAllowNullSlotTypeRule new slotType: aClass).
 	self validationRules addFirstRule: LcsAllowNullRule new
 ]
 

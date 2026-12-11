@@ -14,7 +14,7 @@ LcsPasswordSlotExamples >> auditorOnSlotWithNilPassword [
 	auditor := LcsConditionsValidator newOn: self.
 	slot audit: auditor currentValue: nil context: 'xxxx'.
 	self assert: auditor errorDescriptions size = 1.
-	self assert: auditor errorDescriptions first equals: 'Attempt to update password  slot("LcsPasswordSlot") in "nil" with: nil'.
+	self assert: auditor errorDescriptions first equals: '''password'' slot has value "nil" which is an invalid slot type.'.
 	^ auditor
 ]
 
@@ -52,7 +52,7 @@ LcsPasswordSlotExamples >> newAuditor [
 { #category : 'examples' }
 LcsPasswordSlotExamples >> newSlot [
 	<gtExample>
-	| aSlot blockString |
+	| aSlot blockString rule |
 	blockString := '[ :value :domainObject :oldValue | 
 		value ifNotEmpty: [ LcsPasswordHasher hashPassword: value ] ]'.
 	aSlot := LcsPasswordSlot new.
@@ -65,6 +65,15 @@ LcsPasswordSlotExamples >> newSlot [
 		assert: aSlot presaveTransformBlock printString
 		equals: blockString.
 	self assert: aSlot inputComponentClass equals: LuiPasswordInputWrapper.
+	
+	rule := aSlot slotTypeRules first.
+	self assert: (rule isKindOf: LcsAllowNullSlotTypeRule).
+	self assert: rule slotType equals: String.
+	rule := aSlot validationRules first.
+	self assert: (rule isKindOf: LcsAllowInitialNullRule).
+	self assert: rule nullInstance equals: ''.
+	
+	
 	aSlot inputComponentClass.
 	self should: [ aSlot isSatisfiedBy: 'abc' ] raise: LcsRuleValidationError.
 	self shouldnt: [ aSlot isSatisfiedBy: 'A1sdfajs$dd1' ] raise: LcsRuleValidationError.
@@ -86,51 +95,42 @@ LcsPasswordSlotExamples >> passwordSlotWithNoValidation [
 ]
 
 { #category : 'examples' }
-LcsPasswordSlotExamples >> validateSlotTypeRulesForSlot [
+LcsPasswordSlotExamples >> validateAuditOfSlotTypeRulesForSlot [
 	<gtExample>
-	| slot rule |
+	| slot auditor msg |
 	slot := self newSlot.
+	msg := 'Password must be least 8 characters long and include at least one number, one special character (+-/\*~<>=@,%|&?!·÷±×) and one uppercase character'.
+	
+	auditor := LcsConditionsValidator newOn: self.
+	slot audit: auditor currentValue: '' context: 'context'.
+	self assert: auditor errorDescriptions size equals: 1.
+	self assert: auditor errorDescriptions first equals: msg.
 
-	rule := slot slotTypeRules ruleWithDescription: LcsAllowNullSlotTypeRule new description.
-	self assert: (rule isKindOf: LcsAllowNullSlotTypeRule).
-	"self 
-		assert: (rule audit: '' context: 'xxxx') 
-		description: 'Null string is allowed at initialization'."
-	self 
-		deny: (rule audit: 'abc' context: 'xxxx') 
-		description: 'Returns false because this rule is specifically for initializing the value with an empty string'.
-	self 
-		deny: (rule audit: nil context: 'xxxx') 
-		description: 'Nil not allowed'.
-	self 
-		deny: (rule isSatisfiedBy: 'abc' context: 'xxxx' oldValue: '') 
-		description: 'Returns false because this rule is specifically for initializing the value with an empty string'.
-	self assert: (rule isSatisfiedBy: '' context: 'xxxx' oldValue: nil) description: 'Fails as expected'.
+	auditor := LcsConditionsValidator newOn: self.
+	slot audit: auditor currentValue: 'abc' context: 'context'.
+	self assert: auditor errorDescriptions size equals: 1.
+	self assert: auditor errorDescriptions first equals: msg.
 
-	rule := slot slotTypeRules ruleWithDescription: 'Instance''s class not in slot types list'.
-	self assert: (rule isKindOf: LcsInstanceIsKindOfSlotTypesRule).
-	self 
-		assert: (rule audit: 'xxx' context: 'xxxx') 
-		description: 'Value is of the correct type'.
-	self 
-		assert: (rule audit: '' context: 'xxxx' ) 
-		description: 'Value is of the correct type'.
-	self 
-		should: [ rule audit: nil context: 'xxxx' ] 
-		raise: LcsInvalidSlotTypeError 
-		description: 'Nil is not of type String'.
-	self 
-		assert: (rule isSatisfiedBy: 'xxx' context: 'xxxx' oldValue: nil) 
-		description: 'This is the right type'.
-	self 
-		assert: (rule isSatisfiedBy: '' context: 'xxxx' oldValue: nil) 
-		description: 'This is the right type.'.
-	self 
-		should: [ rule isSatisfiedBy: nil context: 'xxxx' oldValue: '' ] 
-		raise: LcsInvalidSlotTypeError 
-		description: 'Fails as expected'.
+	auditor := LcsConditionsValidator newOn: self.
+	slot audit: auditor currentValue: nil context: 'context'.
+	self assert: auditor errorDescriptions size equals: 1.
+	self assert: auditor errorDescriptions first equals: '''password'' slot has value "nil" which is an invalid slot type.'.
+
+	auditor := LcsConditionsValidator newOn: self.
+	slot audit: auditor currentValue: 'A123dcdeeee' context: 'context'.
+	self assert: auditor errorDescriptions size equals: 1.
+	self assert: auditor errorDescriptions first equals: msg.
+	
+	auditor := LcsConditionsValidator newOn: self.
+	slot audit: auditor currentValue: 'A$123d' context: 'context'.
+	self assert: auditor errorDescriptions size equals: 1.
+	self assert: auditor errorDescriptions first equals: msg.
+
+	auditor := LcsConditionsValidator newOn: self.
+	slot audit: auditor currentValue: 'R0bot$123' context: 'context'.
+	self assert: auditor errorDescriptions size equals: 0.
+
 	^ slot
-
 ]
 
 { #category : 'examples' }
@@ -175,10 +175,11 @@ LcsPasswordSlotExamples >> validateValidationRulesForSlot [
 		should: [ rule audit: '' context: 'xxxx' ] 
 		raise: LcsSlotValidationError 
 		description: 'Invalid type for persistence of the domain object'.
+		
 	self 
-		should: [ rule audit: nil context: 'xxxx' ] 
-		raise: LcsSlotValidationError 
-		description: 'Invalid type'.
+		should: [ slot audit: nil context: 'xxxx' ] 
+		raise: LcsInvalidSlotTypeError description: 'Invalid type'.
+		
 	^ slot
 
 ]

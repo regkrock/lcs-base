@@ -1,6 +1,9 @@
 Class {
 	#name : 'LcsAllowNullRule',
 	#superclass : 'LcsBaseValidationRule',
+	#instVars : [
+		'nullInstance'
+	],
 	#category : 'Lcs-SystemManagement-Slot',
 	#package : 'Lcs-SystemManagement',
 	#tag : 'Slot'
@@ -25,14 +28,24 @@ LcsAllowNullRule >> defaultErrorMessage [
 { #category : 'defaults' }
 LcsAllowNullRule >> isSatisfiedBy: aValue domainObject: aDomainObject oldValue: anOldValue [
 	(self slotDefinition isNullObject: aValue) ifFalse: [ ^ false ].
-	self slotDefinition isNullAllowed
-		ifTrue: [ ^ true ]
-		ifFalse: [ 	
-			LcsRuleValidationError
-				signalInvalidValue: aValue
-				rule: self
-				inSlot: self slotDefinition
-				oldValue: anOldValue
-				context: aDomainObject.
-			^ false ]
+	self slotDefinition isNullAllowed ifTrue: [ ^ true ].
+
+	LcsRuleValidationError
+		signalInvalidValue: aValue
+		rule: self
+		inSlot: self slotDefinition
+			oldValue: anOldValue
+		context: aDomainObject.
+		
+	^ false
+]
+
+{ #category : 'accessing' }
+LcsAllowNullRule >> nullInstance [
+	^ nullInstance
+]
+
+{ #category : 'accessing' }
+LcsAllowNullRule >> nullInstance: anObject [
+	nullInstance := anObject
 ]

@@ -6,6 +6,12 @@ Class {
 	#tag : 'Slot'
 }
 
+{ #category : 'validation' }
+LcsAllowNilSlotTypeRule >> audit: aValue context: aDomainObject [
+	"Ignore this rule when auditing as this is a transitory state only applicable to the initial creation of the object. Its state must change for it to be saved" 
+	^ false
+]
+
 { #category : 'defaults' }
 LcsAllowNilSlotTypeRule >> defaultConditionBlock [
 	^ [ :value :parentDomainObject :oldValue | 

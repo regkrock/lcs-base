@@ -305,11 +305,13 @@ LcsAccessorSlotExamples >> accessorSlotWithNullAllowedOnlyAtInitialization [
 
 	"Nil is allowed only on object creation"
 	slot beAllowInitialNull.
+	slot slotTypeRules first slotType: String.
+	slot validationRules first nullInstance: ''.
 	self assert: slot isInitialNullAllowed.
 	self assert: slot slotTypeRules collectionSize = 2.
 	self assert: slot slotTypeRules first class equals: LcsAllowNullSlotTypeRule.
 	self assert: slot validationRules collectionSize = 1.
-	self  assert: (slot isSatisfiedBy: '' context: nil oldValue: LcsApplicationEnvironment undefinedObject).
+	self  assert: (slot isSatisfiedBy: '' context: nil oldValue: nil "LcsApplicationEnvironment undefinedObject").
 	self should: [ slot isSatisfiedBy: nil ] raise: LcsInvalidSlotTypeError.
 	self 
 		shouldnt: [ slot isSatisfiedBy: '' context: nil oldValue: LcsApplicationEnvironment undefinedObject ] 
