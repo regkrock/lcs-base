@@ -14,5 +14,6 @@ LcsDateSlotBuilder class >> slotClass [
 { #category : 'initialize' }
 LcsDateSlotBuilder >> initialize [
 	super initialize.
-	self addSlotType: Date
+	self addSlotType: Date;
+	beAllowInitialNil
 ]

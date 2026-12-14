@@ -9,19 +9,33 @@ Class {
 }
 
 { #category : 'defaults' }
+LcsDateSlot >> convertStringToDate: value [
+	value isString ifTrue: [ 
+		^ [ Date readFrom: value pattern: 'y-m-d' ]
+			on: Error
+			do: [ :s | s return: value ] ].
+	^ value
+]
+
+{ #category : 'defaults' }
 LcsDateSlot >> defaultInitialValueBlock [ 
-	^ [ :parentDomainObject :slot | self typeClass today ]
+	^ [ :parentDomainObject :slot | nil ]
 ]
 
 { #category : 'defaults' }
 LcsDateSlot >> defaultPrevalidationTransformBlock [
-	^ [ :value :slot | 
-		(value isKindOf: Date) 
-			ifTrue: [ value ]
-			ifFalse: [ 
-				[ Date fromString: value ]
-					on: Error
-					do: [ :s | s return: value ] ] ]
+	^ [ :value :slot | self convertStringToDate: value ]
+]
+
+{ #category : 'initialize' }
+LcsDateSlot >> initialize [
+	super initialize.
+	self beAllowInitialNil
+]
+
+{ #category : 'defaults' }
+LcsDateSlot >> todayInitialValueBlock [ 
+	^ [ :parentDomainObject :slot | self typeClass today ]
 ]
 
 { #category : 'configuration' }

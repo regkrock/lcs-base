@@ -12,17 +12,21 @@ LcsDateSlotExamples >> newSlot [
 	| slot |
 	slot := LcsDateSlot new.
 	self assert: slot slotName isNil.
-	self assert: slot initialValue equals: Date today.
-	self assert: slot validationRules isEmpty.
+	self assert: slot initialValue equals: nil.
+	self assert: slot allowInitialNil equals: true.
+	self assert: slot validationRules collectionSize = 1.
+	self assert: slot validationRules collection any class equals: LcsAllowInitialNilRule.
 	^ slot
 ]
 
 { #category : 'tests' }
 LcsDateSlotExamples >> slotWithChangedInitialValueBlock [
 	<gtExample>
-	| initialValue slot |
+	| slot |
 	slot := self newSlot.
-	initialValue := slot initialValue.
+	self assert: slot initialValue equals: nil.
+
+	slot initialValueBlock: slot todayInitialValueBlock.
 	self assert: slot initialValue equals: Date today.
 
 	slot initialValueBlock: [ Date today subtractDays: 10 ].

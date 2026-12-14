@@ -15,7 +15,7 @@ LcsUserRegistrationProcessExamples >> newUserRegistrationProcess [
 	self assert: registration password isEmpty.
 	self assert: registration firstName isEmpty.
 	self assert: registration familyName isEmpty.
-	self assert: (registration dateOfBirth equals: Date today).
+	self assert: registration dateOfBirth isNil.
 	self assert: registration email isEmpty.
 	self assert: registration phoneNumber isEmpty.
 	^ registration

@@ -18,6 +18,11 @@ LcsDemoSystem class >> defaultModuleName [
 ]
 
 { #category : 'configuration' }
+LcsDemoSystem class >> fileLibraryClass [
+	^ LcsPrototypeFileLibrary
+]
+
+{ #category : 'configuration' }
 LcsDemoSystem class >> moduleConfigurationClass [
 	^ LcsDemoSystemConfiguration
 ]

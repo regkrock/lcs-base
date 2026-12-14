@@ -182,14 +182,24 @@ LcsUserRegistrationProcess >> registerUser [
 	user := [ self currentSystem securityModule userWithId: self userId ]
 				on: LcsItemNotFoundError
 				do: [ :s | s return: nil ]. 
+				
 	user ifNotNil: [
 		LcsSigninError signal:  'User id already exists'.
 		^ false ].
+
+	user isNil ifTrue: [
+		LcsSigninError signal:  'A user id must be specified'.
+		^ false].
 	(user verifyPassword: self password) ifFalse: [
 		LcsSigninError signal:  'Invalid User Id and Password combination'.
 		^ false ].
 	self currentSystem currentUser: user.
 	^ true
+]
+
+{ #category : 'as yet unclassified' }
+LcsUserRegistrationProcess >> saveChanges [
+	self halt.
 ]
 
 { #category : 'accessing' }

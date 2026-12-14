@@ -23,7 +23,9 @@ LcsDateOfBirthSlot >> initialize [
 	self slotName: 'dateOfBirth'.
 	self minimumBlock: [ self earliestBirthdate ].
 	self maximumBlock: [ Date today ].
-	self rangeRuleErrorMessage: 'Age must be between 0 and 120 years'
+	self rangeRuleErrorMessage: 'Age must be between 0 and 120 years';
+	beAllowInitialNil;
+	beRequired
 ]
 
 { #category : 'properties' }

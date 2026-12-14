@@ -61,5 +61,7 @@ LuiUserRegistrationPresenter >> buildComponents [
 
 { #category : 'building' }
 LuiUserRegistrationPresenter >> registerUser [
-	"self model registerUser ifTrue: [ self rootComponent switchToHomePresenter ]"
+	[ self model registerUser ifTrue: [ self rootComponent switchToHomePresenter ] ]
+		on: LcsError
+		do: [ :s | s return: nil ].
 ]

@@ -45,6 +45,16 @@ LcsInvalidSlotTypeError >> auditErrorMessage [
 		with: self object
 ]
 
+{ #category : 'accessing' }
+LcsInvalidSlotTypeError >> context [
+	^ self target
+]
+
+{ #category : 'accessing' }
+LcsInvalidSlotTypeError >> context: anObject [
+	^ self target: anObject
+]
+
 { #category : 'signal' }
 LcsInvalidSlotTypeError >> domainClassName [
 	^ self slotDefinition

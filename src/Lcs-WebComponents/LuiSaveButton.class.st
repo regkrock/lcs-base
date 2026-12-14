@@ -17,11 +17,12 @@ LuiSaveButton >> initialize [
 	self componentName: 'saveButton'.
 	self imageUrl: self currentSystem fileLibraryClass / #check24Svg.
 	self spanComponent text: 'Save'.
-	"self callback: [ self saveChanges ]"
+	self serializeForm.
+	self onClickScriptBlockAttribute actionBlock: [ self callback ]
 ]
 
 { #category : 'button action' }
 LuiSaveButton >> saveChanges [
 	Transcript show: 'Saving Changes'; cr.
-	^ LcsApplicationEnvironment currentSystem unitOfWork applyChanges
+	"^ LcsApplicationEnvironment currentSystem unitOfWork applyChanges"
 ]

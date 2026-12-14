@@ -165,7 +165,10 @@ LcsAccessorSlotBuilder >> allowNullDescription [
 
 { #category : 'commands' }
 LcsAccessorSlotBuilder >> beAllowInitialNil [
-	self allowNil: true
+	self removeNillAndNullRules.
+	self allowInitialNil: true.
+	self slotTypeRules addFirstRule: LcsAllowNilSlotTypeRule new.
+	self validationRules addFirstRule: LcsAllowInitialNilRule new
 ]
 
 { #category : 'commands' }

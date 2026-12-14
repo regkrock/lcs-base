@@ -50,7 +50,7 @@ LcsPersonExamples >> jackFreeman [
 			familyName: 'Freeman';
 			firstName: 'John';
 			middleNames: 'Edgar';
-			dateOfBirth: '01-01-1990';
+			dateOfBirth: '1990-01-01';
 			gender: 'male';
 			title: 'mr';
 			yourself.
@@ -192,7 +192,7 @@ LcsPersonExamples >> newPerson [
 	self assert: person familyName isEmpty.
 	self assert: person firstName isEmpty.
 	self assert: person middleNames isEmpty.
-	self assert: person dateOfBirth asString equals: Date today asString.
+	self assert: person dateOfBirth asString equals:'nil'.
 	self assert: person gender code = 'unknownGender'.
 	self assert: person fullName equals: ''.
 	self assert: person entityName equals: ''.
@@ -225,7 +225,7 @@ LcsPersonExamples >> oldDateOfBirthValidationError [
 	<after: #clearUnitOfWork>
 	| person error |
 	person := self johnDoe.
-	error := [ person dateOfBirth: '01-01-1000' ] 
+	error := [ person dateOfBirth: '1000-01-01' ] 
 				on: LcsSlotValidationError
 				do: [ :s | s return: s ].
 	self assert: error class = LcsSlotValidationError.
@@ -260,13 +260,12 @@ LcsPersonExamples >> stringDateOfBirthValidationError [
 	<gtExample>
 	| person error |
 	person := self johnDoe.
-	error := [ person dateOfBirth: '01-01-1000xxxxxx' ] 
-				on: LcsSlotValidationError
+	error := [ person dateOfBirth: '1000-01-01xxxxxx' ] 
+				on: LcsInvalidSlotTypeError
 				do: [ :s | s return: s ].
-	self assert: error class = LcsSlotValidationError.
-	self assert: error context equals: person.
-	self assert: error value equals: (Date fromString: '01-01-1000xxxxxx').
-	self assert: error oldValue equals: person dateOfBirth.
-	self assert: (error isKindOf: LcsSlotValidationError).
+	self assert: error class = LcsInvalidSlotTypeError.
+	self assert: error target equals: person.
+	self assert: error value messageText equals: 'Attempt to update dateOfBirth  slot("LcsDateOfBirthSlot") in "LcsBasePerson" with: ''1000-01-01xxxxxx'''.
+	self assert: (error isKindOf: LcsInvalidSlotTypeError).
 	^ error
 ]

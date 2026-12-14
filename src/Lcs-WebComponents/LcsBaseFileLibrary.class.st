@@ -200,7 +200,7 @@ body {
 .applicationArea{
   display: flex;
   align-items: center;
-  min-height: 100vh;
+  /* min-height: 100vh; */
   justify-content: center;
 	}
 .errorMessage {
@@ -279,7 +279,7 @@ input::placeholder {
 	gap: 1rem;
 	}
 .signInButton {
-	background-color: green;
+	background-color: #0284c7;
 	padding-left: 10px;
 	height: 60px;
 	font-size: 1.25rem;
@@ -289,6 +289,23 @@ input::placeholder {
 	display: block;
 	color: white;
 	border-radius: 1rem;
+  }
+.signInButton:hover {
+  background-color: #0ea5e9;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.signInButton::active {
+  background-color: #075985;
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.04s ease-out, box-shadow 0.04s ease-out;
+}
+.signInButton:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+    }
 	}
 .newToSeasMessageGroup {
 	display: flex;

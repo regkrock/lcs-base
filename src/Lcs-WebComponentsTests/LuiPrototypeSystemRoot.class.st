@@ -11,13 +11,6 @@ LuiPrototypeSystemRoot class >> initialize [
 	self registerApplication: 'prototypeSystem'
 ]
 
-{ #category : 'instance creation' }
-LuiPrototypeSystemRoot class >> new [
-	| systemApplicationRoot |
-	systemApplicationRoot := super new.
-	^ systemApplicationRoot
-]
-
 { #category : 'defaults' }
 LuiPrototypeSystemRoot >> applicationTitle [
 	^ 'Prototype System'

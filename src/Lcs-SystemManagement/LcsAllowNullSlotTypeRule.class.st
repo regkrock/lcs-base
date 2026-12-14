@@ -2,8 +2,7 @@ Class {
 	#name : 'LcsAllowNullSlotTypeRule',
 	#superclass : 'LcsBaseSlotTypeRule',
 	#instVars : [
-		'slotType',
-		''
+		'slotType'
 	],
 	#category : 'Lcs-SystemManagement-Slot',
 	#package : 'Lcs-SystemManagement',

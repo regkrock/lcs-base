@@ -134,6 +134,23 @@ LuiModelWidget >> displayValue [
 ]
 
 { #category : 'rendering' }
+LuiModelWidget >> errorMessageComponent [
+	^ (self parentComponent respondsTo: #errorMessageComponent)
+		ifTrue: [ self parentComponent errorMessageComponent ]
+		ifFalse: [ nil ]
+]
+
+{ #category : 'rendering' }
+LuiModelWidget >> errorMessageId [
+	^ self errorMessageComponent componentId
+]
+
+{ #category : 'rendering' }
+LuiModelWidget >> errorMessageIdSelector [
+	^ (self errorMessageComponent ifNil: [ ^ nil ]) componentIdSelector
+]
+
+{ #category : 'rendering' }
 LuiModelWidget >> handleCallbackAndRenderDependents: html [
 	^ html jQuery ajax
 		callback: [ :value | self handleCallbackValue: value ]

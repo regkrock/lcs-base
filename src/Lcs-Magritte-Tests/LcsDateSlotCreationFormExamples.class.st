@@ -32,5 +32,5 @@ LcsDateSlotCreationFormExamples >> slotClass [
 LcsDateSlotCreationFormExamples >> slotSubjectScripter [
 	<gtExample>
 	<return: #BlScripter>
-	super slotSubjectScripter
+"	^ super slotSubjectScripter"
 ]

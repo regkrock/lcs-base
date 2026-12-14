@@ -9,6 +9,11 @@ Class {
 	#tag : 'Widgets'
 }
 
+{ #category : 'rendering' }
+LuiDateInput >> checkValidityFunction [
+	^ JSStream on: 'document.getElementById(' , self componentId , ').checkValidity()'
+]
+
 { #category : 'converting' }
 LuiDateInput >> contentsAsString [
 	^ self codec encode: self valueAccessor contents
@@ -17,6 +22,20 @@ LuiDateInput >> contentsAsString [
 { #category : 'gt views' }
 LuiDateInput >> gtViewBaseTagName [
 	^ super gtViewBaseTagName , ' type=''date'''
+]
+
+{ #category : 'rendering' }
+LuiDateInput >> handleCallbackAndRenderDependents: html [
+	^ html jQuery ajax
+		script: [ :s | 
+			s << (s jQuery id: self errorMessageId) 
+					html: '';
+					removeClass: LuiCssClassesMap /#showErrorMessage;
+					addClass: LuiCssClassesMap /#hideErrorMessage ];
+		callback: [ :value | self handleCallbackValue: value ]
+			value: (html jQuery id: self componentId) value;
+		lcsOnSuccess: (self renderDependentComponentsOn: html);
+		condition: self checkValidityFunction
 ]
 
 { #category : 'initialize' }
@@ -38,9 +57,34 @@ LuiDateInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 ]
 
 { #category : 'rendering' }
+LuiDateInput >> preventSubmitAndShowError [
+	self errorMessageIdSelector isNil ifTrue: [ ^ JSStream on: ''].
+	^ JSStream
+		on: (
+'event.preventDefault();$("<1s>").text("<2s>").removeClass("<3s>").addClass("<4s>");'
+			expandMacrosWith: self errorMessageIdSelector
+			with: self rangeErrorMessage
+			with: LuiCssClassesMap /#hideErrorMessage
+			with: LuiCssClassesMap /#showErrorMessage)
+]
+
+{ #category : 'rendering' }
+LuiDateInput >> rangeErrorMessage [
+	^ 'Please enter a date between <1s> and <2s>.'
+		expandMacrosWith: self slotDefinition minimum yyyymmdd
+		with: self slotDefinition maximum yyyymmdd
+]
+
+{ #category : 'rendering' }
 LuiDateInput >> renderComponentOn: html [
 	html dateInput5
 		addCommonAttributes: self;
 		onBlur: (self handleCallbackAndRenderDependents: html);
+		onInvalid: self preventSubmitAndShowError;
 		value: self displayValue
+]
+
+{ #category : 'rendering' }
+LuiDateInput >> slotDefinition [
+	^ self valueAccessor slotDefinition
 ]

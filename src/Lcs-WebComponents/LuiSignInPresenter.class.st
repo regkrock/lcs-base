@@ -23,8 +23,8 @@ LuiSignInPresenter >> buildComponents [
 				beCurrentPasswordAutocomplete;
 				yourself);
 		addComponent: (LuiErrorMessage named: 'signinError');
-		addComponent: ((LuiSignInButton new)
-				"beDisabled;"
+		addComponent: (
+			(LuiSignInButton new)
 				serializeForm;
 				onClick: [
 						[ self signInUser] 

@@ -40,6 +40,11 @@ LuiApplicationRoot >> initialize [
 ]
 
 { #category : 'components - querying' }
+LuiApplicationRoot >> mainForm [
+	^ self componentNamed: 'mainForm'
+]
+
+{ #category : 'components - querying' }
 LuiApplicationRoot >> navigationBar [
 	^ self pageHeader navigationBar
 ]

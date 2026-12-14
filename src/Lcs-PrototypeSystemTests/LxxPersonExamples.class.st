@@ -162,7 +162,7 @@ LxxPersonExamples >> personWithSwappedDatesOfBirth [
 	| person firstChangedDateOfBirth secondChangedDateOfBirth initialDateOfBirth |
 
 	self ensureCurrentSystemIsPrototypeSystem.
-	initialDateOfBirth := Date today.
+	initialDateOfBirth := nil.
 	firstChangedDateOfBirth := Date newDay: 1 month: 1 year: 2000.
 	secondChangedDateOfBirth := Date newDay: 1 month: 1 year: 2010.
 

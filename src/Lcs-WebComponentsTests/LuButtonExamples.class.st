@@ -40,6 +40,12 @@ LuButtonExamples >> cancelButton [
 ]
 
 { #category : 'examples' }
+LuButtonExamples >> expectedHtml [
+	^ '%<button id="202634018" data-name="saveButton" data-StClass="LuiSaveButton" onclick="$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:&quot;1&quot;});$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,$(this).closest(&quot;form&quot;).find(&quot;:input&quot;).serialize()].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" type="button" class="pushButton">%<img alt="" id="73229204" data-name="leadingImage" data-StClass="LuiImage" src="/files/<1s>/check24.svg"/>%<span id="137103711" data-name="span" data-StClass="LuiSpan">Save%</span>%</button>'
+		 expandMacrosWith:self currentSystem fileLibraryClass name.
+]
+
+{ #category : 'examples' }
 LuButtonExamples >> newButton [
 	<gtExample>
 	| button |
@@ -75,7 +81,7 @@ LuButtonExamples >> okButtonWithLeadingCheckIcon [
 	<gtExample>
 	| button expectedHtml|
 	self ensureCurrentSystemIsPrototypeSystem.
-	expectedHtml := '%<button data-name="button" data-StClass="LuiButton" title="OK Button" type="button" class="pushButton">%<img alt="" id="201314498" data-name="leadingImage" data-StClass="LuiImage" src="/files/<1s>/check24.svg"/>%<span id="190875853" data-name="span" data-StClass="LuiSpan">OK%</span>%</button>' expandMacrosWith: 		self currentSystem fileLibraryClass name.
+	expectedHtml := '%<button data-name="button" data-StClass="LuiButton" title="OK Button" type="button" class="pushButton">%<img alt="" id="201314498" data-name="leadingImage" data-StClass="LuiImage" src="/files/<1s>/check24.svg"/>%<span id="190875853" data-name="span" data-StClass="LuiSpan">OK%</span>%</button>' expandMacrosWith:self currentSystem fileLibraryClass name.
 	button := self okButtonWithSpan
 				leadingImageUrl: self currentSystem fileLibraryClass / #check24Svg;
 				yourself.
@@ -170,7 +176,6 @@ LuButtonExamples >> saveButton [
 	self assert: button buttonTypeAttribute attributeValue equals: 'button'.
 	self assert: button leadingImageComponent notNil.
 	self assert: button spanComponent text = 'Save'.
-	expectedHtml := '%<button id="202634018" data-name="saveButton" data-StClass="LuiSaveButton" type="button" class="pushButton" onclick="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,$(this).closest(&quot;form&quot;).find(&quot;:input&quot;).serialize()].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;2&quot;)}})">%<img alt="" id="73229204" data-name="leadingImage" data-StClass="LuiImage" src="/files/<1s>/check24.svg"/>%<span id="137103711" data-name="span" data-StClass="LuiSpan">Save%</span>%</button>' expandMacrosWith: self currentSystem fileLibraryClass name.
-	self assertRendered: button equals: expectedHtml.
-	^ button 
+	self assertRendered: button equals: self expectedHtml.
+	^ button
 ]
