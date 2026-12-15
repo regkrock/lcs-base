@@ -46,3 +46,14 @@ LuiRadioButton >> renderComponentOn: html [
 		checked: self isSelected;
 		value: self text
 ]
+
+{ #category : 'attributes - accessing' }
+LuiRadioButton >> required [
+	"do nothing - this attribute does not make sense here"
+	^ false
+]
+
+{ #category : 'attributes - accessing' }
+LuiRadioButton >> required: aBoolean [
+	"do nothing - this attribute does not make sense here"
+]

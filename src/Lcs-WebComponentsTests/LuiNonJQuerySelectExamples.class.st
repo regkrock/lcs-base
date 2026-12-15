@@ -29,7 +29,7 @@ LuiNonJQuerySelectExamples >> selectForMainSkill [
 	LcsApplicationEnvironment ensureCurrentSystemIsPrototypeSystem.
 	person := LxxPersonExamples new johnFreeman.
 	component := LuiNonJQuerySelect onSlot: (person slotDefinitionNamed: 'mainSkill') model: person.
-	expectedHtml := '<select id="" data-name="mainSkill" data-StClass="LuiNonJQuerySelect" class="inputField" name="2"><option id="156857547" data-name="mainSkill_1" data-StClass="LuiNonJQuerySelect" label="Skill 1">1</option><option id="158522072" data-name="mainSkill_2" data-StClass="LuiNonJQuerySelect" label="Skill 2">2</option><option id="160186597" data-name="mainSkill_3" data-StClass="LuiNonJQuerySelect" label="Skill 3">3</option><option id="161851122" data-name="mainSkill_4" data-StClass="LuiNonJQuerySelect" label="unknown" selected>unknown</option></select>'.
+	expectedHtml := '<select id="" data-name="mainSkill" data-StClass="LuiNonJQuerySelect" required class="inputField" name="2"><option id="156857547" data-name="mainSkill_1" data-StClass="LuiNonJQuerySelect" label="Skill 1">1</option><option id="158522072" data-name="mainSkill_2" data-StClass="LuiNonJQuerySelect" label="Skill 2">2</option><option id="160186597" data-name="mainSkill_3" data-StClass="LuiNonJQuerySelect" label="Skill 3">3</option><option id="161851122" data-name="mainSkill_4" data-StClass="LuiNonJQuerySelect" label="unknown" selected>unknown</option></select>'.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]

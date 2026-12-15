@@ -11,12 +11,12 @@ LuiRequiredAttribute class >> attributeName [
 	^ 'required'
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'command' }
 LuiRequiredAttribute >> beOptional [
 	self valueBlock: [ false ]
 ]
 
-{ #category : 'api' }
+{ #category : 'command' }
 LuiRequiredAttribute >> beRequired [
 	self valueBlock: [ true ]
 ]
@@ -35,4 +35,14 @@ LuiRequiredAttribute >> isOptional [
 { #category : 'testing' }
 LuiRequiredAttribute >> isRequired [
 	^ self attributeValue == true
+]
+
+{ #category : 'api' }
+LuiRequiredAttribute >> required [
+	^ self cachedValue
+]
+
+{ #category : 'api' }
+LuiRequiredAttribute >> required: aBoolean [
+	self valueBlock: [ aBoolean ]
 ]

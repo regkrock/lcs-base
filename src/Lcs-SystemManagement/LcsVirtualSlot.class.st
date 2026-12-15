@@ -72,6 +72,18 @@ LcsVirtualSlot >> initialize [
 	self computedValueAccessor: ''
 ]
 
+{ #category : 'attributes - accessing' }
+LcsVirtualSlot >> isRequired [
+	"This is a read only slot"
+	^ false
+]
+
+{ #category : 'attributes - accessing' }
+LcsVirtualSlot >> required [
+	"This is a read only slot"
+	^ false
+]
+
 { #category : 'slot model' }
 LcsVirtualSlot >> slotVarNamed: anObject in: aDomainObject [
 	LcsSlotUpdateNotAllowedError signal:  'This is a read only slot'

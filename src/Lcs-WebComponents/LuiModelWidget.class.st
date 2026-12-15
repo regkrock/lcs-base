@@ -82,7 +82,7 @@ LuiModelWidget >> addRenderingOfComponent: aComponent to: aScript [
 	aScript << (aScript jQuery id: aComponent parentComponentId) load html: [ :ajaxHtml | aComponent parentComponent renderDetailsOn: ajaxHtml ]
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'commands' }
 LuiModelWidget >> beDisabled [
 	self attributes beDisabled
 ]
@@ -95,6 +95,21 @@ LuiModelWidget >> beEnabled [
 { #category : 'initialize' }
 LuiModelWidget >> beNotRerendered [
 	self removeDependentComponent: self
+]
+
+{ #category : 'commands' }
+LuiModelWidget >> beOptional [
+	self attributes beOptional
+]
+
+{ #category : 'commands' }
+LuiModelWidget >> beReadOnly [
+	self attributes beReadOnly
+]
+
+{ #category : 'commands' }
+LuiModelWidget >> beRequired [
+	self attributes beRequired
 ]
 
 { #category : 'initialize' }
@@ -170,16 +185,8 @@ LuiModelWidget >> hasDependentComponents [
 
 { #category : 'callbacks' }
 LuiModelWidget >> hideError [
-	self parentComponent ifNil: [ ^ self ].
-	(self parentComponent isKindOf: LuiLabelWithInputComponent)
-		ifFalse: [ ^ self ].
+	self parentComponentCanHandleError ifFalse: [ ^ self ].
 	self parentComponent hideError
-]
-
-{ #category : 'initialize' }
-LuiModelWidget >> initialize [
-	super initialize.
-	"self beRerendered"
 ]
 
 { #category : 'initialize' }
@@ -210,7 +217,13 @@ LuiModelWidget >> initializeOnSlot: aSlotDefinition model: aModel componentName:
 		_initializeOnSlot: aSlotDefinition
 		model: aModel
 		componentName: aString.
-	aSlotDefinition configureWidgetComponent: self model: aModel
+	aSlotDefinition configureWidgetComponent: self model: aModel.
+	self required: aSlotDefinition isRequired
+]
+
+{ #category : 'attributes - accessing' }
+LuiModelWidget >> isRequired [
+	^ self attributes isRequired
 ]
 
 { #category : 'model' }
@@ -222,6 +235,13 @@ LuiModelWidget >> model [
 { #category : 'model' }
 LuiModelWidget >> model: aModel [
 	self valueAccessor model: aModel.
+]
+
+{ #category : 'testing' }
+LuiModelWidget >> parentComponentCanHandleError [
+	self parentComponent ifNil: [ ^ false ].
+	^ (self parentComponent isKindOf: LuiLabelWithInputComponent)
+
 ]
 
 { #category : 'visiting' }
@@ -256,11 +276,19 @@ LuiModelWidget >> renderDependentComponentsOn: html [
 			self addRenderingOfComponent: eachComponent to: script ] ]
 ]
 
+{ #category : 'attributes - accessing' }
+LuiModelWidget >> required [
+	^ self attributes required
+]
+
+{ #category : 'attributes - accessing' }
+LuiModelWidget >> required: aBoolean [
+	self attributes required: (aBoolean == true)
+]
+
 { #category : 'callbacks' }
 LuiModelWidget >> showError: aStringOrSignal [
-	self parentComponent ifNil: [ ^ self ].
-	(self parentComponent isKindOf: LuiLabelWithInputComponent)
-		ifFalse: [ ^ self ].
+	self parentComponentCanHandleError ifFalse: [ ^ self ].
 	self parentComponent showError: aStringOrSignal
 ]
 

@@ -8,7 +8,7 @@ Class {
 
 { #category : 'private' }
 LuiRadioButtonsExamples >> expectedHtmlForMainSkills [
-	^ '<div id="196216916" data-name="mainSkill" data-StClass="LuiRadioButtons" class="radioButtons"><input name="1" id="196216916_1" value="1" type="radio"/><label id="196216916_1_Label" for="196216916_1">Skill 1</label><input name="1" id="196216916_2" value="2" type="radio"/><label id="196216916_2_Label" for="196216916_2">Skill 2</label><input name="1" id="196216916_3" value="3" type="radio"/><label id="196216916_3_Label" for="196216916_3">Skill 3</label><input name="1" id="196216916_4" checked value="4" type="radio"/><label id="196216916_4_Label" for="196216916_4">unknown</label></div>'
+	^ '<div id="196216916" data-name="mainSkill" data-StClass="LuiRadioButtons" required class="radioButtons"><input name="1" id="196216916_1" value="1" type="radio"/><label id="196216916_1_Label" for="196216916_1">Skill 1</label><input name="1" id="196216916_2" value="2" type="radio"/><label id="196216916_2_Label" for="196216916_2">Skill 2</label><input name="1" id="196216916_3" value="3" type="radio"/><label id="196216916_3_Label" for="196216916_3">Skill 3</label><input name="1" id="196216916_4" checked value="4" type="radio"/><label id="196216916_4_Label" for="196216916_4">unknown</label></div>'
 ]
 
 { #category : 'examples' }

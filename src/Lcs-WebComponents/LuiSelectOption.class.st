@@ -58,3 +58,14 @@ LuiSelectOption >> renderComponentOn: html [
 		selected: self isSelected;
 		with: [ html text: self text ]
 ]
+
+{ #category : 'attributes - accessing' }
+LuiSelectOption >> required [
+	"never required"
+	^ false
+]
+
+{ #category : 'attributes - accessing' }
+LuiSelectOption >> required: aBoolean [
+	"do nothing - this does not apply to this widget"
+]

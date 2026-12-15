@@ -46,6 +46,12 @@ LuButtonExamples >> expectedHtml [
 ]
 
 { #category : 'examples' }
+LuButtonExamples >> expectedRequiredHtml [
+	^ '%<button id="202634018" data-name="saveButton" data-StClass="LuiSaveButton" onclick="$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:&quot;1&quot;});$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,$(this).closest(&quot;form&quot;).find(&quot;:input&quot;).serialize()].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" type="button" class="pushButton">%<img alt="" id="73229204" data-name="leadingImage" data-StClass="LuiImage" src="/files/<1s>/check24.svg"/>%<span id="137103711" data-name="span" data-StClass="LuiSpan">Save%</span>%</button>'
+		 expandMacrosWith:self currentSystem fileLibraryClass name.
+]
+
+{ #category : 'examples' }
 LuButtonExamples >> newButton [
 	<gtExample>
 	| button |

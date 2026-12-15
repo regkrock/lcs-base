@@ -11,3 +11,9 @@ LuiClosedRangeInputAttributes >> isReadOnly [
 	self hasReadOnlyAttribute ifFalse: [ ^ false ].
 	^ self readOnlyAttribute readOnly
 ]
+
+{ #category : 'testing' }
+LuiClosedRangeInputAttributes >> isRequired [
+	self hasRequiredAttribute ifFalse: [ ^ false ].
+	^ self requiredAttribute isRequired
+]

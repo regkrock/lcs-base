@@ -14,6 +14,14 @@ LuiDateInput >> checkValidityFunction [
 	^ JSStream on: 'document.getElementById(' , self componentId , ').checkValidity()'
 ]
 
+{ #category : 'rendering' }
+LuiDateInput >> clearAndHideErrorMessage: aJSScript [
+	^ (aJSScript jQuery id: self errorMessageId)
+		html: '';
+		removeClass: LuiCssClassesMap / #showErrorMessage;
+		addClass: LuiCssClassesMap / #hideErrorMessage
+]
+
 { #category : 'converting' }
 LuiDateInput >> contentsAsString [
 	^ self codec encode: self valueAccessor contents
@@ -27,15 +35,11 @@ LuiDateInput >> gtViewBaseTagName [
 { #category : 'rendering' }
 LuiDateInput >> handleCallbackAndRenderDependents: html [
 	^ html jQuery ajax
-		script: [ :s | 
-			s << (s jQuery id: self errorMessageId) 
-					html: '';
-					removeClass: LuiCssClassesMap /#showErrorMessage;
-					addClass: LuiCssClassesMap /#hideErrorMessage ];
+		script: [ :s | s << self clearAndHideErrorMessage: s ];
 		callback: [ :value | self handleCallbackValue: value ]
 			value: (html jQuery id: self componentId) value;
 		lcsOnSuccess: (self renderDependentComponentsOn: html);
-		condition: self checkValidityFunction
+		lcsCondition: self checkValidityFunction
 ]
 
 { #category : 'initialize' }
@@ -58,7 +62,7 @@ LuiDateInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 
 { #category : 'rendering' }
 LuiDateInput >> preventSubmitAndShowError [
-	self errorMessageIdSelector isNil ifTrue: [ ^ JSStream on: ''].
+	self errorMessageIdSelector ifNil: [ ^ nil ].
 	^ JSStream
 		on: (
 'event.preventDefault();$("<1s>").text("<2s>").removeClass("<3s>").addClass("<4s>");'
@@ -79,8 +83,8 @@ LuiDateInput >> rangeErrorMessage [
 LuiDateInput >> renderComponentOn: html [
 	html dateInput5
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
-		onInvalid: self preventSubmitAndShowError;
+		lcsOnBlur: (self handleCallbackAndRenderDependents: html);
+		lcsOnInvalid: self preventSubmitAndShowError;
 		value: self displayValue
 ]
 

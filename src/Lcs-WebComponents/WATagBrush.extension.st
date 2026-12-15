@@ -32,6 +32,18 @@ WATagBrush >> direction: aString [
 ]
 
 { #category : '*Lcs-WebComponents' }
+WATagBrush >> lcsOnBlur: anObject [
+	anObject ifNil: [ ^ self ].
+	self onBlur: anObject
+]
+
+{ #category : '*Lcs-WebComponents' }
+WATagBrush >> lcsOnInvalid: anObject [
+	anObject ifNil: [ ^ self ].
+	self onInvalid: anObject
+]
+
+{ #category : '*Lcs-WebComponents' }
 WATagBrush >> required [
 	"supported on:
 	- Opera 9"

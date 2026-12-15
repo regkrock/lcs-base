@@ -8,7 +8,7 @@ Class {
 
 { #category : 'private' }
 LuiSelectExamples >> expectedHtmlWithFourSkills [
-	^ '<select id="196216916" data-name="mainSkill" data-StClass="LuiSelect" class="inputField" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#196216916&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})"><option id="214572771" data-name="mainSkill_1" data-StClass="LuiSelectOption" value="1">Skill 1</option><option id="216237296" data-name="mainSkill_2" data-StClass="LuiSelectOption" value="2">Skill 2</option><option id="217901821" data-name="mainSkill_3" data-StClass="LuiSelectOption" value="3">Skill 3</option><option id="219566346" data-name="mainSkill_4" data-StClass="LuiSelectOption" value="unknown" selected>unknown</option></select>'
+	^ '<select id="196216916" data-name="mainSkill" data-StClass="LuiSelect" required class="inputField" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#196216916&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})"><option id="214572771" data-name="mainSkill_1" data-StClass="LuiSelectOption" value="1">Skill 1</option><option id="216237296" data-name="mainSkill_2" data-StClass="LuiSelectOption" value="2">Skill 2</option><option id="217901821" data-name="mainSkill_3" data-StClass="LuiSelectOption" value="3">Skill 3</option><option id="219566346" data-name="mainSkill_4" data-StClass="LuiSelectOption" value="unknown" selected>unknown</option></select>'
 ]
 
 { #category : 'examples' }
