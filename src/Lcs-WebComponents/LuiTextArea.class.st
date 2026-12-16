@@ -33,6 +33,26 @@ LuiTextArea >> gtViewTagName [
 	^ '<textArea>'
 ]
 
+{ #category : 'accessing - attribute' }
+LuiTextArea >> maxLength [
+	^ self attributes maxLength
+]
+
+{ #category : 'accessing - attribute' }
+LuiTextArea >> maxLength: anObject [
+	^ self attributes maxLength: anObject
+]
+
+{ #category : 'accessing - attribute' }
+LuiTextArea >> minLength [
+	^ self attributes minLength
+]
+
+{ #category : 'accessing - attribute' }
+LuiTextArea >> minLength: anObject [
+	^ self attributes minLength: anObject
+]
+
 { #category : 'rendering' }
 LuiTextArea >> renderComponentOn: html [
 	html textArea

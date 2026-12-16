@@ -41,10 +41,31 @@ LuiTextInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 	self placeholder: aSlotDefinition label
 ]
 
+{ #category : 'accessing - attribute' }
+LuiTextInput >> maxLength [
+	^ self attributes maxLength
+]
+
+{ #category : 'accessing - attribute' }
+LuiTextInput >> maxLength: anObject [
+	^ self attributes maxLength: anObject
+]
+
+{ #category : 'accessing - attribute' }
+LuiTextInput >> minLength [
+	^ self attributes minLength
+]
+
+{ #category : 'accessing - attribute' }
+LuiTextInput >> minLength: anObject [
+	^ self attributes minLength: anObject
+]
+
 { #category : 'rendering' }
 LuiTextInput >> renderComponentOn: html [
 	html textInput
 		addCommonAttributes: self;
-		onChange: (self handleCallbackAndRenderDependents: html);
+		lcsOnBlur: (self handleCallbackAndRenderDependents: html);
+		lcsOnInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

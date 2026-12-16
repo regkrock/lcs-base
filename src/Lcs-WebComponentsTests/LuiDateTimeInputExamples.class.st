@@ -15,7 +15,7 @@ LuiDateTimeInputExamples >> componentWithMinMaxAndDefaultStep [
 	component := self newComponent.
 	component min: begin.
 	component max: end.
-	expectedHtml := '%<input id="115465867" data-name="dateTimePicker" data-StClass="LuiDateTimeInput" min="<1s>" max="<2s>" class="inputField" name="1" onblur="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#115465867&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="<3s>" type="datetime"/>' expandMacrosWith: begin printString with: end printString with: component model printString.
+	expectedHtml := '%<input id="115465867" data-name="dateTimePicker" data-StClass="LuiDateTimeInput" min="<1s>" max="<2s>" class="inputField" name="1" onblur="if(document.getElementById(115465867).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#115465867&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<3s>" type="datetime"/>' expandMacrosWith: begin printString with: end printString with: component model printString.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]
@@ -30,7 +30,7 @@ LuiDateTimeInputExamples >> componentWithMinMaxAndStep [
 	component min: begin.
 	component max: end.
 	component step: 1.
-	expectedHtml := '%<input id="115465867" data-name="dateTimePicker" data-StClass="LuiDateTimeInput" step="1" class="inputField" name="1" max="<1s>" min="<2s>" onblur="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#115465867&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="<3s>" type="datetime"/>' expandMacrosWith: end printString with: begin printString with: component model printString.
+	expectedHtml := '%<input id="115465867" data-name="dateTimePicker" data-StClass="LuiDateTimeInput" step="1" class="inputField" name="1" max="<1s>" min="<2s>" onblur="if(document.getElementById(115465867).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#115465867&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<3s>" type="datetime"/>' expandMacrosWith: end printString with: begin printString with: component model printString.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]
@@ -46,7 +46,7 @@ LuiDateTimeInputExamples >> newComponent [
 	self assert: component max isNil.
 	self assert: component step isNil.
 
-	expectedHtml := '%<input id="115465867" data-name="dateTimePicker" data-StClass="LuiDateTimeInput" class="inputField" name="1" onblur="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#115465867&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})" value="<1s>" type="datetime"/>' expandMacrosWith: timestamp asString.
+	expectedHtml := '%<input id="115465867" data-name="dateTimePicker" data-StClass="LuiDateTimeInput" class="inputField" name="1" onblur="if(document.getElementById(115465867).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#115465867&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="datetime"/>' expandMacrosWith: timestamp asString.
 	self assertRendered: component equals: expectedHtml.
 
 	^ component

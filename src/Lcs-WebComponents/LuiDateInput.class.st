@@ -9,14 +9,6 @@ Class {
 	#tag : 'Widgets'
 }
 
-{ #category : 'rendering' }
-LuiDateInput >> clearAndHideErrorMessage: aJSScript [
-	^ (aJSScript jQuery id: self errorMessageId)
-		html: '';
-		removeClass: LuiCssClassesMap / #showErrorMessage;
-		addClass: LuiCssClassesMap / #hideErrorMessage
-]
-
 { #category : 'converting' }
 LuiDateInput >> contentsAsString [
 	^ self codec encode: self valueAccessor contents

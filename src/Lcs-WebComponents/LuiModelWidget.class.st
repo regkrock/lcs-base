@@ -127,6 +127,19 @@ LuiModelWidget >> callback: aBlock [
 	self attributes callback: aBlock 
 ]
 
+{ #category : 'rendering' }
+LuiModelWidget >> checkValidityFunction [
+	^ JSStream on: 'document.getElementById(' , self componentId , ').checkValidity()'
+]
+
+{ #category : 'rendering' }
+LuiModelWidget >> clearAndHideErrorMessage: aJSScript [
+	^ (aJSScript jQuery id: self errorMessageId)
+		html: '';
+		removeClass: LuiCssClassesMap / #showErrorMessage;
+		addClass: LuiCssClassesMap / #hideErrorMessage
+]
+
 { #category : 'initialize' }
 LuiModelWidget >> componentAttributesClass [
 	^ LuiModelWidgetAttributes
@@ -168,9 +181,11 @@ LuiModelWidget >> errorMessageIdSelector [
 { #category : 'rendering' }
 LuiModelWidget >> handleCallbackAndRenderDependents: html [
 	^ html jQuery ajax
+		script: [ :s | s << (self clearAndHideErrorMessage: s) ];
 		callback: [ :value | self handleCallbackValue: value ]
 			value: (html jQuery id: self componentId) value;
-		lcsOnSuccess: (self renderDependentComponentsOn: html)
+		lcsOnSuccess: (self renderDependentComponentsOn: html);
+		lcsCondition: self checkValidityFunction
 ]
 
 { #category : 'callbacks' }

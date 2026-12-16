@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-07T12:40:31.037454-05:00"
+						"dateAndTimeString" : "2026-12-07T12:41:06.214026-05:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "{{gtExample:name=LcsUml>>#componentAndComponentAttributesRelationships|expanded}}"
+				"string" : "{{gtExample:name=LcsUml>>#componentAndComponentAttributesRelationships|noCode}}"
 			},
 			{
 				"__type" : "exampleSnippet",
@@ -443,14 +443,14 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2026-12-07T09:01:13.204847-05:00"
+												"dateAndTimeString" : "2026-12-15T21:46:49.862543-05:00"
 											}
 										},
 										"uid" : {
 											"__type" : "uid",
 											"uidString" : "2l/SgUimT22JMzox4+iLzA=="
 										},
-										"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'Autocomplete';\r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiLabelWithInputComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiAbstractTextAreaAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
+										"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'Maxlength';\r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiLabelWithInputComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiAbstractTextAreaAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
 									},
 									{
 										"__type" : "textSnippet",
@@ -514,14 +514,14 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2026-12-04T15:02:16.97947-05:00"
+												"dateAndTimeString" : "2026-12-15T21:30:11.146658-05:00"
 											}
 										},
 										"uid" : {
 											"__type" : "uid",
 											"uidString" : "wydYA6u1SSOJW3CMPIJEgw=="
 										},
-										"code" : "builderJob installCode. LuiAutocompleteAttribute"
+										"code" : "builderJob installCode. "
 									}
 								]
 							},

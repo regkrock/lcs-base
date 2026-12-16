@@ -35,11 +35,6 @@ LuiFormInputComponent >> callback: aBlock [
 	self attributes callback: aBlock 
 ]
 
-{ #category : 'rendering' }
-LuiFormInputComponent >> checkValidityFunction [
-	^ JSStream on: 'document.getElementById(' , self componentId , ').checkValidity()'
-]
-
 { #category : 'accessing' }
 LuiFormInputComponent >> codec [
 	^ codec
@@ -125,6 +120,11 @@ LuiFormInputComponent >> initialize [
 LuiFormInputComponent >> initializeNamed: aName [
 	super initializeNamed: aName.
 	self callback: [ :value | self handleCallbackValue: value ]
+]
+
+{ #category : 'rendering' }
+LuiFormInputComponent >> inputErrorMessage [
+	^ 'In error - needs to be implemented in more detail'
 ]
 
 { #category : 'attributes' }

@@ -24,7 +24,9 @@ LuiDateInputWithSlotFunctionalExample >> applyButtonAction [
 { #category : 'as yet unclassified' }
 LuiDateInputWithSlotFunctionalExample >> buildComponents [
 	self model ifNil: [ model := LcsUserRegistrationProcess new ].
-	self addComponent: (LuiForm named: 'mainForm').
+	self addComponent: ((LuiForm named: 'mainForm')
+								styleString: 'width: 500px;';
+								yourself).
 	self mainForm
 		addComponent: ((LuiLabelWithInputComponent onSlotNamed: 'dateOfBirth' model: self model)
 				beVerticalDisplay;
