@@ -22,6 +22,15 @@ LcsComponentDecorationsExamples >> componentDecorationsWithDependentComponentsDe
 ]
 
 { #category : 'examples' }
+LcsComponentDecorationsExamples >> componentDecorationsWithErrorMessage1Decoration [
+	<gtExample>
+	| componentDecorations textDecoration|
+	componentDecorations := self newComponentDecorations.
+	componentDecorations addMessageNamed: 'greaterThanMaximumErrorMessage' text: 'Please enter a date on or after <1s>'.
+	^ componentDecorations
+]
+
+{ #category : 'examples' }
 LcsComponentDecorationsExamples >> componentDecorationsWithTextDecoration [
 	<gtExample>
 	| componentDecorations textDecoration|

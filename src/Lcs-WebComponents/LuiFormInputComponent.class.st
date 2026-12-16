@@ -35,6 +35,11 @@ LuiFormInputComponent >> callback: aBlock [
 	self attributes callback: aBlock 
 ]
 
+{ #category : 'rendering' }
+LuiFormInputComponent >> checkValidityFunction [
+	^ JSStream on: 'document.getElementById(' , self componentId , ').checkValidity()'
+]
+
 { #category : 'accessing' }
 LuiFormInputComponent >> codec [
 	^ codec
@@ -45,7 +50,7 @@ LuiFormInputComponent >> codec: anObject [
 	codec := anObject
 ]
 
-{ #category : 'initialize' }
+{ #category : 'defaults' }
 LuiFormInputComponent >> componentAttributesClass [
 	^ LuiFormInputAttributes
 ]
@@ -122,12 +127,6 @@ LuiFormInputComponent >> initializeNamed: aName [
 	self callback: [ :value | self handleCallbackValue: value ]
 ]
 
-{ #category : 'initialize' }
-LuiFormInputComponent >> initializeOnSlot: aSlotDefinition model: aModel componentName: aString [
-	super initializeOnSlot: aSlotDefinition model: aModel componentName: aString.
-	"self callback: [ :value | self handleCallbackValue: value ]"
-]
-
 { #category : 'attributes' }
 LuiFormInputComponent >> name [
 	^ self attributes name
@@ -143,13 +142,14 @@ LuiFormInputComponent >> placeholderAttribute [
 	^ self attributes placeholderAttribute
 ]
 
-{ #category : 'commands' }
-LuiFormInputComponent >> removeCssErrorClass [
-	self removeCssClass: self cssErrorClass.
-	self cssErrorClass: ''
-]
-
-{ #category : 'commands' }
-LuiFormInputComponent >> restoreCssErrorClass [
-	self cssErrorClass: self defaultCssErrorClass
+{ #category : 'rendering' }
+LuiFormInputComponent >> preventDefaultAndShowError [
+	self errorMessageIdSelector ifNil: [ ^ nil ].
+	^ JSStream
+		on: (
+'event.preventDefault();$("<1s>").text("<2s>").removeClass("<3s>").addClass("<4s>");'
+			expandMacrosWith: self errorMessageIdSelector
+			with: self inputErrorMessage
+			with: LuiCssClassesMap /#hideErrorMessage
+			with: LuiCssClassesMap /#showErrorMessage)
 ]

@@ -310,8 +310,8 @@ LuiComponentAttributes >> gtViewAttributesOn: aView [
 			text: [ :a | a key ]
 			width: 75;
 		column: 'Attribute' text: [ :anAssociation | anAssociation value class name displayString ];
-		column: 'Cached' text: [ :anAssociation | anAssociation value cachedValue displayString ];
-		column: 'Basic Value' text: [ :anAssociation | anAssociation value _attributeValue displayString ];
+		column: 'Cached' text: [ :anAssociation | anAssociation value cachedValueString ];
+		column: 'Basic Value' text: [ :anAssociation | anAssociation value _attributeValueString ];
 		column: 'Block' text: [ :anAssociation | anAssociation value  valueBlock displayString];
 		send: [ :e | e value ];
 		actionUpdateButton

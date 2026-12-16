@@ -10,11 +10,6 @@ Class {
 }
 
 { #category : 'rendering' }
-LuiDateInput >> checkValidityFunction [
-	^ JSStream on: 'document.getElementById(' , self componentId , ').checkValidity()'
-]
-
-{ #category : 'rendering' }
 LuiDateInput >> clearAndHideErrorMessage: aJSScript [
 	^ (aJSScript jQuery id: self errorMessageId)
 		html: '';
@@ -35,7 +30,7 @@ LuiDateInput >> gtViewBaseTagName [
 { #category : 'rendering' }
 LuiDateInput >> handleCallbackAndRenderDependents: html [
 	^ html jQuery ajax
-		script: [ :s | s << self clearAndHideErrorMessage: s ];
+		script: [ :s | s << (self clearAndHideErrorMessage: s) ];
 		callback: [ :value | self handleCallbackValue: value ]
 			value: (html jQuery id: self componentId) value;
 		lcsOnSuccess: (self renderDependentComponentsOn: html);
@@ -46,6 +41,10 @@ LuiDateInput >> handleCallbackAndRenderDependents: html [
 LuiDateInput >> initialize [
 	super initialize.
 	self codec: LuiDateCodec new.
+	self componentDecorations 
+		addMessageNamed: 'outsideOfRangeErrorMessage' text: 'Please enter a date between <1s> and <2s>.';
+		addMessageNamed: 'lessThanMinimumErrorMessage' text: 'Please enter a date on or before <1s>.';
+		addMessageNamed: 'greaterThanMaximumErrorMessage' text: 'Please enter a date on or after <1s>.'
 ]
 
 { #category : 'initialize' }
@@ -56,27 +55,8 @@ LuiDateInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 		componentName: aString.
 	self
 		step: aSlotDefinition stepValue;
-		min: (aSlotDefinition minimum ifNotNil: [ :minDate | minDate yyyymmdd ]);
-		max: (aSlotDefinition maximum ifNotNil: [ :maxDate | maxDate yyyymmdd ])
-]
-
-{ #category : 'rendering' }
-LuiDateInput >> preventSubmitAndShowError [
-	self errorMessageIdSelector ifNil: [ ^ nil ].
-	^ JSStream
-		on: (
-'event.preventDefault();$("<1s>").text("<2s>").removeClass("<3s>").addClass("<4s>");'
-			expandMacrosWith: self errorMessageIdSelector
-			with: self rangeErrorMessage
-			with: LuiCssClassesMap /#hideErrorMessage
-			with: LuiCssClassesMap /#showErrorMessage)
-]
-
-{ #category : 'rendering' }
-LuiDateInput >> rangeErrorMessage [
-	^ 'Please enter a date between <1s> and <2s>.'
-		expandMacrosWith: self slotDefinition minimum yyyymmdd
-		with: self slotDefinition maximum yyyymmdd
+		min: aSlotDefinition minimum;
+		max: aSlotDefinition maximum
 ]
 
 { #category : 'rendering' }
@@ -84,11 +64,6 @@ LuiDateInput >> renderComponentOn: html [
 	html dateInput5
 		addCommonAttributes: self;
 		lcsOnBlur: (self handleCallbackAndRenderDependents: html);
-		lcsOnInvalid: self preventSubmitAndShowError;
+		lcsOnInvalid: self preventDefaultAndShowError;
 		value: self displayValue
-]
-
-{ #category : 'rendering' }
-LuiDateInput >> slotDefinition [
-	^ self valueAccessor slotDefinition
 ]

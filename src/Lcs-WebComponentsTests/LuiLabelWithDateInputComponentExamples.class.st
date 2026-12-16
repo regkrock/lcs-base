@@ -73,6 +73,6 @@ LuiLabelWithDateInputComponentExamples >> renderedDateOfBirthComponent [
 			month: maxDate monthIndex
 			year: maxDate year - 120.
 	expectedHtml := self expectedHtml: maxDate minDate: minDate.
-	self assertRendered: self dateOfBirthComponent equals: expectedHtml.
+	self assertRendered: component equals: expectedHtml.
 	^ component
 ]

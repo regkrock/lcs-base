@@ -41,6 +41,24 @@ LuiDateInputExamples >> birthdayOfPerson [
 ]
 
 { #category : 'examples' }
+LuiDateInputExamples >> errorMessage [
+	<gtExample>
+	| component today |
+	today := Date today yyyymmdd.
+	component := self newComponent.
+	component beRequired.
+	self wrapComponent: component.
+	component min: Date today.
+	self assert: component inputErrorMessage equals: ('Please enter a date on or after <1s>.' expandMacrosWith: today).
+	component max: Date today.
+	component min: nil.
+	self assert: component inputErrorMessage equals: ('Please enter a date on or before <1s>.' expandMacrosWith: today).
+	component min: Date today.
+	self assert: component inputErrorMessage equals: ('Please enter a date between <1s> and <2s>.' expandMacrosWith: today with: today).
+	^ component
+]
+
+{ #category : 'examples' }
 LuiDateInputExamples >> expectedHtmlForNewComponent: today [
 	^ '%<input id="52549980" data-name="datePicker" data-StClass="LuiDateInput" class="inputField" name="1" onblur="if(document.getElementById(52549980).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#52549980&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="date"/>'
 		expandMacrosWith: today
@@ -61,10 +79,11 @@ LuiDateInputExamples >> newComponent [
 	self assert: component required equals: false.
 	self assert: component min isNil.
 	self assert: component max isNil.
+	self assert: component model yyyymmdd equals: today.
 	self wrapComponent: component.
 	expectedHtml := self expectedHtmlForNewComponent: today.
 	self assertRendered: component equals: expectedHtml.
-
+	self assert: component inputErrorMessage equals: ''.
 	^ component
 ]
 
@@ -73,7 +92,7 @@ LuiDateInputExamples >> requiredComponent [
 	<gtExample>
 	| component expectedHtml today |
 	today := Date today yyyymmdd.
-	component := LuiDateInput named: 'datePicker' model: Date today.
+	component := self newComponent.
 	component beRequired.
 	self wrapComponent: component.
 	expectedHtml := self expectedHtmlForRequiredComponent: today.

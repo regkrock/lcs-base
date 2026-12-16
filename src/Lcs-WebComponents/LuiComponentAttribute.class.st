@@ -29,6 +29,11 @@ LuiComponentAttribute >> _attributeValue [
 	^ self valueBlock cull: self component
 ]
 
+{ #category : 'private' }
+LuiComponentAttribute >> _attributeValueString [
+	^ self _attributeValue displayString
+]
+
 { #category : 'asking' }
 LuiComponentAttribute >> attributeName [
 	^ self class attributeName
@@ -57,6 +62,11 @@ LuiComponentAttribute >> cachedValue [
 { #category : 'accessing' }
 LuiComponentAttribute >> cachedValue: anObject [
 	cachedValue := anObject
+]
+
+{ #category : 'accessing' }
+LuiComponentAttribute >> cachedValueString [
+	^ self cachedValue displayString
 ]
 
 { #category : 'accessing' }

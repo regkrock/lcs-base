@@ -12,6 +12,24 @@ LuiMaxAttribute class >> attributeName [
 ]
 
 { #category : 'generated method' }
+LuiMaxAttribute >> _attributeValueString [
+	(self _attributeValue isKindOf: Date) ifTrue: [ ^ self _attributeValue yyyymmdd ].
+	^ super cachedValueString
+]
+
+{ #category : 'generated method' }
+LuiMaxAttribute >> attributeObjectForTag: aTagBrush [ 
+	(self cachedValue isKindOf: Date) ifTrue: [ ^ self cachedValue yyyymmdd ].
+	^ super  attributeObjectForTag: aTagBrush 
+]
+
+{ #category : 'generated method' }
+LuiMaxAttribute >> cachedValueString [
+	(self cachedValue isKindOf: Date) ifTrue: [ ^ self cachedValue yyyymmdd ].
+	^ super cachedValueString
+]
+
+{ #category : 'generated method' }
 LuiMaxAttribute >> max [
 	^ self cachedValue
 ]

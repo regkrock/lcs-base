@@ -6,7 +6,8 @@ Class {
 		'valueBlock',
 		'cachedValue',
 		'tagDecorationSetSelector',
-		'cacheDisabled'
+		'cacheDisabled',
+		'decorationName'
 	],
 	#category : 'Lcs-WebComponents-Decorations',
 	#package : 'Lcs-WebComponents',
@@ -87,7 +88,12 @@ LuiComponentDecoration >> componentName [
 
 { #category : 'asking' }
 LuiComponentDecoration >> decorationName [
-	^ self class decorationName
+	^ decorationName ifNil: [ decorationName := self class decorationName ]
+]
+
+{ #category : 'accessing' }
+LuiComponentDecoration >> decorationName: anObject [
+	decorationName := anObject
 ]
 
 { #category : 'asking' }

@@ -292,6 +292,11 @@ LuiModelWidget >> showError: aStringOrSignal [
 	self parentComponent showError: aStringOrSignal
 ]
 
+{ #category : 'slot definition' }
+LuiModelWidget >> slotDefinition [
+	^ self valueAccessor slotDefinition
+]
+
 { #category : 'accessing' }
 LuiModelWidget >> valueAccessor [
 	^ valueAccessor

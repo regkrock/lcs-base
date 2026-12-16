@@ -22,6 +22,36 @@ LuiComponentDecorations >> addDependentComponent: aLuiComponent [
 	self dependentComponentsDecoration addDependentComponent: aLuiComponent
 ]
 
+{ #category : 'code generation' }
+LuiComponentDecorations >> addMessageDecorationGetterSourceNamed: aName [
+	^ '<1s>Decoration
+	^ self decorationAt: ''<1s>'' ifAbsentPut: [
+			(LuiMessageDecoration newNamed: ''<1s>'') ]' expandMacrosWith: aName
+]
+
+{ #category : 'code generation' }
+LuiComponentDecorations >> addMessageGetterSourceNamed: aName [
+	^ '<1s>
+	^ self <1s>Decoration text' expandMacrosWith: aName
+]
+
+{ #category : 'code generation' }
+LuiComponentDecorations >> addMessageNamed: aName text: aText [
+	(self decorationNamed: aName)
+		ifNil: [ 
+			self compileMessageMethod:(self addMessageDecorationGetterSourceNamed: aName).
+			self compileMessageMethod:(self addMessageSetterSourceNamed: aName).
+			self compileMessageMethod:(self addMessageGetterSourceNamed: aName)].
+	self perform: (aName , ':') asSymbol with: aText.
+	self assert: (self perform: aName asSymbol) equals: aText
+]
+
+{ #category : 'code generation' }
+LuiComponentDecorations >> addMessageSetterSourceNamed: aName [
+	^ '<1s>: aText
+	^ self <1s>Decoration text: aText' expandMacrosWith: aName
+]
+
 { #category : 'accessing' }
 LuiComponentDecorations >> collection [
 	^ collection
@@ -30,6 +60,15 @@ LuiComponentDecorations >> collection [
 { #category : 'accessing' }
 LuiComponentDecorations >> collection: anObject [
 	collection := anObject
+]
+
+{ #category : 'code generation' }
+LuiComponentDecorations >> compileMessageMethod: sourceString [ 
+	^ (RBAddMethodChange
+		compile: sourceString
+		in: self class
+		classified: 'decoration - accessing')
+			executeNotifying: nil
 ]
 
 { #category : 'gt view' }
@@ -150,6 +189,22 @@ LuiComponentDecorations >> errorDecorationNotFound: aSelector [
 	LuiComponentAttributeNotFound signal: 'Decoration ' , aSelector , ' not found.'
 ]
 
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> greaterThanMaximumErrorMessage [
+	^ self greaterThanMaximumErrorMessageDecoration text
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> greaterThanMaximumErrorMessage: aText [
+	^ self greaterThanMaximumErrorMessageDecoration text: aText
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> greaterThanMaximumErrorMessageDecoration [
+	^ self decorationAt: 'greaterThanMaximumErrorMessage' ifAbsentPut: [
+			(LuiMessageDecoration newNamed: 'greaterThanMaximumErrorMessage') ]
+]
+
 { #category : 'gt view' }
 LuiComponentDecorations >> gtViewDecorationsOn: aView [
 	<gtView>
@@ -238,6 +293,38 @@ LuiComponentDecorations >> isNotRenderable [
 { #category : 'properties - accessing' }
 LuiComponentDecorations >> lazyInitializedDecoration: aDecorationClass [
 	^ self decorationAt: aDecorationClass decorationName ifAbsentPut: [ aDecorationClass on: self ]
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> lessThanMinimumErrorMessage [
+	^ self lessThanMinimumErrorMessageDecoration text
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> lessThanMinimumErrorMessage: aText [
+	^ self lessThanMinimumErrorMessageDecoration text: aText
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> lessThanMinimumErrorMessageDecoration [
+	^ self decorationAt: 'lessThanMinimumErrorMessage' ifAbsentPut: [
+			(LuiMessageDecoration newNamed: 'lessThanMinimumErrorMessage') ]
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> outsideOfRangeErrorMessage [
+	^ self outsideOfRangeErrorMessageDecoration text
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> outsideOfRangeErrorMessage: aText [
+	^ self outsideOfRangeErrorMessageDecoration text: aText
+]
+
+{ #category : 'decoration - accessing' }
+LuiComponentDecorations >> outsideOfRangeErrorMessageDecoration [
+	^ self decorationAt: 'outsideOfRangeErrorMessage' ifAbsentPut: [
+			(LuiMessageDecoration newNamed: 'outsideOfRangeErrorMessage') ]
 ]
 
 { #category : 'accessing' }
