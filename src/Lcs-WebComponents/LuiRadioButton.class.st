@@ -50,7 +50,7 @@ LuiRadioButton >> postAddToParent [
 LuiRadioButton >> renderComponentOn: html [
 	html radioButton
 		addCommonAttributes: self;
-		onChange: (self handleCallbackAndRenderDependents: html);
+		onBlur: (self handleCallbackAndRenderDependents: html);
 		checked: self isSelected;
 		value: self text
 ]

@@ -9,7 +9,6 @@ Class {
 { #category : 'initialize' }
 LcsSignInPasswordSlot >> initialize [
 	super initialize.
-	self
-		beNoPasswordHashing;
-		removeValidationRuleWithDescription: 'Password is required'
+	self beNoPasswordHashing.
+	"self removeValidationRuleWithDescription: 'Password is required';"
 ]

@@ -17,6 +17,7 @@ LuiFormInputComponent class >> isAbstract [
 
 { #category : 'callbacks' }
 LuiFormInputComponent >> applyCallbackValue: value [
+	self logApplyCallbackValue: value.
 	self valueAccessor write: (self codec decode: value)
 ]
 
@@ -125,6 +126,16 @@ LuiFormInputComponent >> initializeNamed: aName [
 { #category : 'rendering' }
 LuiFormInputComponent >> inputErrorMessage [
 	^ 'In error - needs to be implemented in more detail'
+]
+
+{ #category : 'callbacks' }
+LuiFormInputComponent >> logApplyCallbackValue: value [
+	Transcript
+		cr;
+		show: 'applyCallbackValue: ' , value printString , ' in component: '
+				, self componentName , '(' , self class name , ') to slot: '
+				, self slotDefinition slotName asString;
+		cr
 ]
 
 { #category : 'attributes' }

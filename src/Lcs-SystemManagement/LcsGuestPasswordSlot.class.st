@@ -6,6 +6,11 @@ Class {
 	#tag : 'Slot'
 }
 
+{ #category : 'defaults' }
+LcsGuestPasswordSlot >> defaultMinLength [
+	^ 0
+]
+
 { #category : 'initialize' }
 LcsGuestPasswordSlot >> initialize [
 	super initialize.

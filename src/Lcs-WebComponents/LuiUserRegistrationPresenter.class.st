@@ -22,7 +22,7 @@ LuiUserRegistrationPresenter >> buildComponents [
 				beVerticalDisplay;
 				beNewPasswordAutocomplete;
 				yourself);
-		addComponent: ((LuiLabelWithInputComponent onSlotNamed: 'passwordAgain' model: self model)
+		addComponent: ((LuiLabelWithInputComponent onSlotNamed: 'confirmPassword' model: self model)
 				beVerticalDisplay;
 				beNewPasswordAutocomplete;
 				yourself);

@@ -4,7 +4,7 @@ Class {
 	#instVars : [
 		'password',
 		'userId',
-		'passwordAgain',
+		'confirmPassword',
 		'firstName',
 		'familyName',
 		'email',
@@ -15,6 +15,17 @@ Class {
 	#package : 'Lcs-SystemManagement',
 	#tag : 'Domain'
 }
+
+{ #category : 'slot definitions' }
+LcsUserRegistrationProcess class >> confirmPasswordSlotDefinition [
+	<accessorSlotDefinition>
+	| tmp2 |
+	tmp2 := LcsConfirmaPsswordSlot new.
+	tmp2
+		slotName: 'confirmPassword';
+		makeDirectUpdateOfVariable.
+	^ tmp2 yourself
+]
 
 { #category : 'slot definitions' }
 LcsUserRegistrationProcess class >> dateOfBirthSlotDefinition [
@@ -57,15 +68,6 @@ LcsUserRegistrationProcess class >> firstNameSlotDefinition [
 ]
 
 { #category : 'slot definitions' }
-LcsUserRegistrationProcess class >> passwordAgainSlotDefinition [
-	<accessorSlotDefinition>
-	^ LcsPasswordAgainSlot new
-		slotName: 'passwordAgain';
-		makeDirectUpdateOfVariable;
-		yourself
-]
-
-{ #category : 'slot definitions' }
 LcsUserRegistrationProcess class >> passwordSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsPasswordSlot new
@@ -98,6 +100,16 @@ LcsUserRegistrationProcess class >> userIdSlotDefinition [
 				yourself);
 		makeDirectUpdateOfVariable;
 		yourself
+]
+
+{ #category : 'accessing' }
+LcsUserRegistrationProcess >> confirmPassword [
+	^ self slotVarNamed: 'confirmPassword'
+]
+
+{ #category : 'accessing' }
+LcsUserRegistrationProcess >> confirmPassword: anObject [
+	self slotVarNamed: 'confirmPassword' put: anObject
 ]
 
 { #category : 'accessing' }
@@ -154,16 +166,6 @@ LcsUserRegistrationProcess >> password [
 { #category : 'accessing' }
 LcsUserRegistrationProcess >> password: anObject [
 	self slotVarNamed: 'password' put: anObject
-]
-
-{ #category : 'accessing' }
-LcsUserRegistrationProcess >> passwordAgain [
-	^ self slotVarNamed: 'passwordAgain'
-]
-
-{ #category : 'accessing' }
-LcsUserRegistrationProcess >> passwordAgain: anObject [
-	self slotVarNamed: 'passwordAgain' put: anObject
 ]
 
 { #category : 'accessing' }

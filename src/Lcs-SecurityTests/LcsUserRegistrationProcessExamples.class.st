@@ -28,21 +28,21 @@ LcsUserRegistrationProcessExamples >> userRegistrationPasswordAgainValidation [
 	registration := self userRegistrationPasswordValidation.
 
 	self 
-		assert: [ registration passwordAgain: '' ] 
+		assert: [ registration confirmPassword: '' ] 
 		error: LcsRuleValidationError 
 		messageEquals: 'Confirmation password does not match password'.
 		
 	self 
-		assert: [ registration passwordAgain: 'asdf' ] 
+		assert: [ registration confirmPassword: 'asdf' ] 
 		error: LcsRuleValidationError 
 		messageEquals: 'Confirmation password does not match password'.
 
 	
-	registration passwordAgain: 'A1$bcdefg'.
-	self assert: (LcsPasswordHasher verifyPassword: 'A1$bcdefg' againstStoredHash: registration passwordAgain).
-	self deny: registration passwordAgain equals: 'A1$bcdefg'.
+	registration confirmPassword: 'A1$bcdefg'.
+	self assert: (LcsPasswordHasher verifyPassword: 'A1$bcdefg' againstStoredHash: registration confirmPassword).
+	self deny: registration confirmPassword equals: 'A1$bcdefg'.
 	
-	self deny: registration password equals: registration passwordAgain.
+	self deny: registration password equals: registration confirmPassword.
 
 	^ registration
 ]

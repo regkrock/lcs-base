@@ -1,5 +1,5 @@
 Class {
-	#name : 'LcsPasswordAgainSlot',
+	#name : 'LcsConfirmaPsswordSlot',
 	#superclass : 'LcsPasswordSlot',
 	#category : 'Lcs-SystemManagement-Slot',
 	#package : 'Lcs-SystemManagement',
@@ -7,12 +7,12 @@ Class {
 }
 
 { #category : 'defaults' }
-LcsPasswordAgainSlot >> defaultSlotName [
+LcsConfirmaPsswordSlot >> defaultSlotName [
 	^ 'passwordAgain'
 ]
 
 { #category : 'initialize' }
-LcsPasswordAgainSlot >> passwordValidationRule [
+LcsConfirmaPsswordSlot >> passwordValidationRule [
 	^ LcsValidationRule new
 		conditionBlock: [ :value :domainObject :oldValue | 
 			LcsPasswordHasher verifyPassword: value againstStoredHash: domainObject password  ];

@@ -42,6 +42,6 @@ LuiCheckbox >> isChecked [
 LuiCheckbox >> renderComponentOn: html [
 	html checkbox
 		addCommonAttributes: self;
-		onChange: (self handleCallbackAndRenderDependents: html);
+		onBlur: (self handleCallbackAndRenderDependents: html);
 		value: self valueAccessor contents == true
 ]

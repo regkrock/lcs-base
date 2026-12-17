@@ -38,7 +38,13 @@ LuiTextInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 	super initializeOnSlot: aSlotDefinition model: aModel componentName: aString.
 	aSlotDefinition propertyAt: 'title' ifPresent: [ :property | self title: property ]. 
 	aSlotDefinition propertyAt: 'pattern' ifPresent: [ :property | self pattern: property ]. 
-	self placeholder: aSlotDefinition label
+	self placeholder: aSlotDefinition label.
+	(aSlotDefinition hasProperty: #minLength) ifTrue: [
+		self minLength: aSlotDefinition minLength ].
+	(aSlotDefinition hasProperty: #maxLength) ifTrue: [
+		self maxLength: aSlotDefinition maxLength ].
+	(aSlotDefinition hasProperty: #pattern) ifTrue: [
+		self pattern: aSlotDefinition pattern ]
 ]
 
 { #category : 'accessing - attribute' }

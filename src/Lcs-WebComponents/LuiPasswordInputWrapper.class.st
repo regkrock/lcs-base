@@ -18,10 +18,15 @@ LuiPasswordInputWrapper >> defaultCssClasses [
 	^ OrderedCollection with: LuiCssClassesMap / #passwordWrapper
 ]
 
+{ #category : 'components - querying' }
+LuiPasswordInputWrapper >> errorMessageComponent [
+	^ self parentComponent errorMessageComponent
+]
+
 { #category : 'initialize' }
 LuiPasswordInputWrapper >> initializeOnSlot: aSlotDefinition model: aModel componentName: aString [ 
 	self componentName: aString , 'InputWrapper'.
-	self addComponent: (LuiPasswordInput onSlot: aSlotDefinition model: aModel componentName: aString).
+	self addComponent: (aSlotDefinition defaultActualInputClass onSlot: aSlotDefinition model: aModel componentName: aString).
 	self addComponent: (
 		(LuiVisibilityButton new)
 			parentComponent: self;
@@ -31,4 +36,11 @@ LuiPasswordInputWrapper >> initializeOnSlot: aSlotDefinition model: aModel compo
 { #category : 'components - querying' }
 LuiPasswordInputWrapper >> inputComponent [
 	^ self componentNamed: self parentComponent inputComponentName
+]
+
+{ #category : 'components - querying' }
+LuiPasswordInputWrapper >> passwordInputComponent [
+	^ ((self parentComponent parentComponent componentNamed: 'passwordLabelAndInput')
+		componentNamed: 'passwordInputWrapper')
+			componentNamed: 'password'
 ]

@@ -21,10 +21,17 @@ LuiPasswordInput >> gtViewBaseTagName [
 	^ super gtViewBaseTagName , ' type=''password'''
 ]
 
+{ #category : 'initialize' }
+LuiPasswordInput >> initialize [
+	super initialize.
+	self removeDependentComponent: self
+]
+
 { #category : 'rendering' }
 LuiPasswordInput >> renderComponentOn: html [
 	html passwordInput
 		addCommonAttributes: self;
-		onChange: (self handleCallbackAndRenderDependents: html);
+		onBlur: (self handleCallbackAndRenderDependents: html);
+		lcsOnInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

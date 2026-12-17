@@ -31,6 +31,26 @@ LcsStringSlot >> isNullObject: anObject [
 ]
 
 { #category : 'properties' }
+LcsStringSlot >> maxLength [
+	^ self propertyAt: #'maxLength' ifAbsent: [ nil ]
+]
+
+{ #category : 'properties' }
+LcsStringSlot >> maxLength: anInteger [
+	self propertyAt: #'maxLength' put: anInteger
+]
+
+{ #category : 'properties' }
+LcsStringSlot >> minLength [
+	^ self propertyAt: #'minLength' ifAbsent: [ nil ]
+]
+
+{ #category : 'properties' }
+LcsStringSlot >> minLength: anInteger [
+	self propertyAt: #'minLength' put: anInteger
+]
+
+{ #category : 'properties' }
 LcsStringSlot >> pattern [
 	^ self propertyAt: #'pattern' ifAbsent: [ nil ]
 ]

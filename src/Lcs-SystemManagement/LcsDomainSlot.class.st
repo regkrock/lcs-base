@@ -395,6 +395,11 @@ LcsDomainSlot >> gtUMLFor: aView [
 		actionUpdateButton
 ]
 
+{ #category : 'properties' }
+LcsDomainSlot >> hasProperty: aSymbol [
+	^ (self propertyAt: aSymbol ifAbsent: [ nil ]) notNil
+]
+
 { #category : 'initialize' }
 LcsDomainSlot >> initialize [
 	super initialize.

@@ -136,7 +136,7 @@ LuiSelect >> renderComponentOn: html [
 	html select
 		id: self componentId asString;
 		addCommonAttributes: self;
-		onChange: (self handleCallbackAndRenderDependents: html);
+		onBlur: (self handleCallbackAndRenderDependents: html);
 		with: [ self renderDetailsOn: html ]
 ]
 

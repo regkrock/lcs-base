@@ -257,6 +257,11 @@ LuiComponentDecorations >> hasNoDecorations [
 	^ self collection isEmpty
 ]
 
+{ #category : 'testing' }
+LuiComponentDecorations >> hasNoDependentComponent [
+	^ self hasDependentComponents not
+]
+
 { #category : 'decoration' }
 LuiComponentDecorations >> hasNoTextDecoration [
 	^ self hasTextDecoration not

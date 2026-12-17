@@ -95,6 +95,20 @@ LcsPasswordSlotExamples >> passwordSlotWithNoValidation [
 ]
 
 { #category : 'examples' }
+LcsPasswordSlotExamples >> signInPasswordSlot [
+	<gtExample>
+	| slot |
+	slot := LcsSignInPasswordSlot new.
+	self assert: slot minLength equals: 8.
+	self assert: slot maxLength isNil.
+	slot maxLength: 12.
+	self assert: slot maxLength equals: 12.
+	self should: [ slot isSatisfiedBy: 'abc' ] raise: LcsRuleValidationError.
+	self shouldnt: [ slot isSatisfiedBy: 'A1bcdfghijw$' ] raise: LcsRuleValidationError.
+	slot 
+]
+
+{ #category : 'examples' }
 LcsPasswordSlotExamples >> validateAuditOfSlotTypeRulesForSlot [
 	<gtExample>
 	| slot auditor msg |
