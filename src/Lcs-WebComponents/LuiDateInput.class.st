@@ -56,6 +56,6 @@ LuiDateInput >> renderComponentOn: html [
 	html dateInput5
 		addCommonAttributes: self;
 		onChange: (self handleCallbackAndRenderDependents: html);
-		lcsOnInvalid: self preventDefaultAndShowError;
+		onInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

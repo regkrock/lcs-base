@@ -6,6 +6,11 @@ Class {
 	#tag : 'Widgets'
 }
 
+{ #category : 'error messages' }
+LuiConfirmPasswordInput >> inputErrorMessage [
+	^ 'The passwords do not match'
+]
+
 { #category : 'rendering' }
 LuiConfirmPasswordInput >> passwordInputComponentId [
 	^ self parentComponent passwordInputComponent componentId
@@ -13,11 +18,20 @@ LuiConfirmPasswordInput >> passwordInputComponentId [
 
 { #category : 'rendering' }
 LuiConfirmPasswordInput >> renderComponentOn: html [
-	self setCustomValidity.
+    | validateScript |
+    validateScript := LuiMatchInputsScript new
+        firstId: self passwordInputComponentId;
+        secondId: self componentId;
+        errorId: self errorMessageComponent componentId;
+        errorMessage: 'Passwords do not match.';
+        html: html;
+        yourself.
 	html passwordInput
 		addCommonAttributes: self;
-		onChange: (self handleCallbackAndRenderDependents: html);
-		lcsOnInvalid: self preventDefaultAndShowError;
+		"onChange: (self handleCallbackAndRenderDependents: html);"
+		onChange: validateScript;
+		callback: [ :value | self handleCallbackValue: value ];
+		onInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]
 

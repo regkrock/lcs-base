@@ -48,7 +48,8 @@ LcsBaseFileLibrary >> hamburgerMenu24Svg [
 
 { #category : 'uploaded' }
 LcsBaseFileLibrary >> mainCss [
-	^ ':root {
+	^ '
+:root {
   /* Coolors: Ocean Blue Serenity Scale (Deepest to Lightest) */
   --ocean-900: #03045e; /* Deep Twilight */
   --ocean-800: #023e8a; /* French Blue */
@@ -169,7 +170,7 @@ body {
       text-decoration: none;
       cursor: pointer;
     }
-    .nav-item a:hover, .nav-item label:hover, .nav-item button: hover {
+    .nav-item a:hover, .nav-item label:hover, .nav-item button:hover {
       background-color: #444;
     }
 
@@ -200,7 +201,7 @@ body {
 .applicationArea{
   display: flex;
   align-items: center;
-  /* min-height: 100vh; */
+  min-height: 100vh;
   justify-content: center;
 	}
 .errorMessage {
@@ -219,7 +220,7 @@ body {
 }
 .verticalInputGroup {
 	display: flex;
-	flex-direction: column;
+  flex-direction: column;
   gap: 0.2rem;
 	}
 .verticalInputLabel {
@@ -289,14 +290,14 @@ input::placeholder {
 	display: block;
 	color: white;
 	border-radius: 1rem;
-  }
+	}
 .signInButton:hover {
   background-color: #0ea5e9;
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
   cursor: pointer;
 }
-.signInButton::active {
+.signInButton:active {
   background-color: #075985;
   transform: translateY(2px) scale(0.98);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
@@ -305,7 +306,6 @@ input::placeholder {
 .signInButton:focus-visible {
     outline: 3px solid #38bdf8;
     outline-offset: 2px;
-    }
 	}
 .newToSeasMessageGroup {
 	display: flex;
@@ -319,10 +319,6 @@ input::placeholder {
   align-items: center;
   width: 100%;
   }
-.passwordWrapper input::-ms-reveal,
-.passwordWrapper input::-ms-clear {
-  display: none;
-}
 .togglePassword {
   position: absolute;
   right: 12px;
@@ -366,7 +362,7 @@ input::placeholder {
         gap: 12px; 
       }
       .arrow-label::after {
-        content: ''''▼'''';
+        content: "▼";
         font-size: 0.55rem;
         transition: transform 0.2s ease;
         padding-left: 2px;
@@ -378,7 +374,7 @@ input::placeholder {
         min-width: 100%;
       }
       .submenu .arrow-label::after {
-        content: ''''▶'''';
+        content: "▶";
       }
     }
 
@@ -440,7 +436,7 @@ input::placeholder {
         align-items: center;
       }
       .arrow-label::after {
-        content: ''''▼'''';
+        content: "▼";
         font-size: 0.65rem;
         padding-right: 20px;
         transition: transform 0.3s ease;
@@ -465,7 +461,9 @@ input::placeholder {
       z-index: -1;
       width: 0;
       height: 0;
-    }''''▼'''';
+    }
+      .submenuArrow {
+        content: "▼";
         font-size: 0.55rem;
         transition: transform 0.2s ease;
         padding-left: 0.2rem;
@@ -478,10 +476,9 @@ input::placeholder {
         padding-left: 1px;
       }
       .submenu .arrow-label::after {
-        content: ''''▶'''';
+        content: "▶";
         padding-left: 0.2rem;
       }
-    }
 
     /* Mobile Responsive Layout (< 768px) */
     @media (max-width: 768px) {
@@ -541,7 +538,7 @@ input::placeholder {
         padding-left: 1px;
       }
       .arrow-label::after {
-        content: ''''▼'''';
+        content: "▼";
         font-size: 0.65rem;
         padding-right: 20px;
         transition: transform 0.3s ease;
@@ -635,8 +632,7 @@ input::placeholder {
 	padding-left: 15px;
 	align-self: flex-start;
 	}
-}
-'
+}'
 ]
 
 { #category : 'png' }

@@ -72,6 +72,6 @@ LuiTextInput >> renderComponentOn: html [
 	html textInput
 		addCommonAttributes: self;
 		onChange: (self handleCallbackAndRenderDependents: html);
-		lcsOnInvalid: self preventDefaultAndShowError;
+		onInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

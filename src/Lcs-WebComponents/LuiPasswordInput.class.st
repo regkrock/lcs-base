@@ -32,6 +32,6 @@ LuiPasswordInput >> renderComponentOn: html [
 	html passwordInput
 		addCommonAttributes: self;
 		onChange: (self handleCallbackAndRenderDependents: html);
-		lcsOnInvalid: self preventDefaultAndShowError;
+		onInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]
