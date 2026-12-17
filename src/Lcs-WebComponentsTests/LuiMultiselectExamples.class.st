@@ -8,7 +8,7 @@ Class {
 
 { #category : 'private' }
 LuiMultiselectExamples >> expectedHtmlWithFourSkills [
-	^ '<select id="87136682" data-name="skills" data-StClass="LuiMultiselect" required onblur="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#87136682&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" multiple><option id="258749723" data-name="skills_1" data-StClass="LuiSelectOption" value="unknown"></option><option id="260414248" data-name="skills_2" data-StClass="LuiSelectOption" value="1">Skill 1</option><option id="262078773" data-name="skills_3" data-StClass="LuiSelectOption" value="2">Skill 2</option><option id="263743298" data-name="skills_4" data-StClass="LuiSelectOption" value="3">Skill 3</option></select>'
+	^ '<select id="87136682" data-name="skills" data-StClass="LuiMultiselect" required onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#87136682&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" multiple><option id="258749723" data-name="skills_1" data-StClass="LuiSelectOption" value="unknown"></option><option id="260414248" data-name="skills_2" data-StClass="LuiSelectOption" value="1">Skill 1</option><option id="262078773" data-name="skills_3" data-StClass="LuiSelectOption" value="2">Skill 2</option><option id="263743298" data-name="skills_4" data-StClass="LuiSelectOption" value="3">Skill 3</option></select>'
 ]
 
 { #category : 'examples' }
@@ -109,7 +109,7 @@ LuiMultiselectExamples >> selectSkill1AndSkill3AndAddToTargetCollectionWithSkill
 LuiMultiselectExamples >> wrappedNewComponent [
 	<gtExample>
 	| component expectedHtml |
-	expectedHtml := '<select id="10455883" data-name="selectComponent" data-StClass="LuiMultiselect" onblur="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#10455883&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" multiple></select>'.
+	expectedHtml := '<select id="10455883" data-name="selectComponent" data-StClass="LuiMultiselect" onchange="$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#10455883&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})" multiple></select>'.
 	component := self newComponent.
 	self wrapComponent: component.
 	self assertRendered: component equals: expectedHtml.

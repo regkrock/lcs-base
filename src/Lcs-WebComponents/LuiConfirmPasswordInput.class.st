@@ -16,7 +16,7 @@ LuiConfirmPasswordInput >> renderComponentOn: html [
 	self setCustomValidity.
 	html passwordInput
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		lcsOnInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

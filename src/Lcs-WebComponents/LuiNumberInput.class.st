@@ -32,6 +32,6 @@ LuiNumberInput >> initializeOnSlot: aSlotDefinition model: aModel componentName:
 LuiNumberInput >> renderComponentOn: html [
 	html numberInput
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self displayValue
 ]

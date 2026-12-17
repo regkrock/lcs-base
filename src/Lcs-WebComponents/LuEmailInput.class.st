@@ -35,6 +35,6 @@ LuEmailInput >> minLength: anObject [
 LuEmailInput >> renderComponentOn: html [
 	html emailInput 
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self displayValue
 ]

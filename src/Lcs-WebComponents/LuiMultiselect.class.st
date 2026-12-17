@@ -36,6 +36,6 @@ LuiMultiselect >> renderComponentOn: html [
 		labels: [ :each | self displayLabelFor: each ];
 		size: self elements size;
 		selected: (self valueAccessor read);"
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		with: [ self renderDetailsOn: html ]
 ]

@@ -16,7 +16,7 @@ LuiTimeInputExamples >> newComponent [
 	self assert: component codec class equals: LuiTimeCodec.
 	self wrapComponent: component.
 
-	expectedHtml := '%<input id="109785709" data-name="timePicker" data-StClass="LuiTimeInput" class="inputField" name="1" onblur="if(document.getElementById(109785709).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#109785709&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="time"/>' expandMacrosWith: timeNow asString.
+	expectedHtml := '%<input id="109785709" data-name="timePicker" data-StClass="LuiTimeInput" class="inputField" name="1" onchange="if(document.getElementById(109785709).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#109785709&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="time"/>' expandMacrosWith: timeNow asString.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]
@@ -37,7 +37,7 @@ LuiTimeInputExamples >> timeInputForSlotWithMinimumAndMaximum [
 	self assert: slot validationRules collection any class == LcsRangeRule.
 	self wrapComponent: component.
 
-	expectedHtml := '%<input id="242751071" data-name="time" data-StClass="LuiTimeInput" max="12:00 pm" class="inputField" min="<1s>" onblur="if(document.getElementById(242751071).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#242751071&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="<1s>" type="time"/>' expandMacrosWith: Time midnight asString.
+	expectedHtml := '%<input id="242751071" data-name="time" data-StClass="LuiTimeInput" max="12:00 pm" class="inputField" min="<1s>" onchange="if(document.getElementById(242751071).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#242751071&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="<1s>" type="time"/>' expandMacrosWith: Time midnight asString.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]
@@ -52,7 +52,7 @@ LuiTimeInputExamples >> updateTime [
 	component := self timeInputForSlotWithMinimumAndMaximum.
 	component handleCallbackValue: newTime asString.
 	self assert: component model time equals: newTime.
-	expectedHtml := '%<input id="242751071" data-name="time" data-StClass="LuiTimeInput" max="12:00 pm" class="inputField" min="12:00 am" onblur="if(document.getElementById(242751071).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#242751071&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="<1s>" type="time"/>' expandMacrosWith: newTime asString.
+	expectedHtml := '%<input id="242751071" data-name="time" data-StClass="LuiTimeInput" max="12:00 pm" class="inputField" min="12:00 am" onchange="if(document.getElementById(242751071).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#242751071&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="<1s>" type="time"/>' expandMacrosWith: newTime asString.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]

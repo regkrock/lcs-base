@@ -35,6 +35,6 @@ LuiTelephoneInput >> minLength: anObject [
 LuiTelephoneInput >> renderComponentOn: html [
 	html telephoneInput
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self displayValue
 ]

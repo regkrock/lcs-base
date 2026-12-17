@@ -12,7 +12,7 @@ LuiScaledDecimalInputExamples >> newComponent [
 	| component expectedHtml |
 	component := LuiScaledDecimalInput new.
 	self wrapComponent: component.
-	expectedHtml := '<input id="57293099" data-StClass="LuiScaledDecimalInput" class="inputField" onblur="if(document.getElementById(57293099).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#57293099&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="" type="number"/>'.
+	expectedHtml := '<input id="57293099" data-StClass="LuiScaledDecimalInput" class="inputField" onchange="if(document.getElementById(57293099).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#57293099&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="" type="number"/>'.
 	self assertRendered: component equals: expectedHtml. 
 	^ component
 ]
@@ -24,7 +24,7 @@ LuiScaledDecimalInputExamples >> newNamedComponent [
 	component := LuiScaledDecimalInput named: 'xxx'.
 	self wrapComponent: component.
 	self assert: component displayValue equals: ''.
-	expectedHtml := '<input id="163764608" data-name="xxx" data-StClass="LuiScaledDecimalInput" class="inputField" name="1" onblur="if(document.getElementById(163764608).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#163764608&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="" type="number"/>'.
+	expectedHtml := '<input id="163764608" data-name="xxx" data-StClass="LuiScaledDecimalInput" class="inputField" name="1" onchange="if(document.getElementById(163764608).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#163764608&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="" type="number"/>'.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]
@@ -53,7 +53,7 @@ LuiScaledDecimalInputExamples >> scaledDecimalWith2DecimalPlacesNumberInputCompo
 	self assert: component step equals: 0.01s2.
 	self assert: component codec class equals: LuiScaledDecimalCodec.
 	self assert: component displayValue equals: '0.00'.
-	self assertRendered: component equals: '<input id="117598794" data-name="balance" data-StClass="LuiScaledDecimalInput" step="0.01" class="inputField" max="100" min="-100" onblur="if(document.getElementById(117598794).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#117598794&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="0.00" type="number"/>'.
+	self assertRendered: component equals: '<input id="117598794" data-name="balance" data-StClass="LuiScaledDecimalInput" step="0.01" class="inputField" max="100" min="-100" onchange="if(document.getElementById(117598794).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#117598794&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" value="0.00" type="number"/>'.
 	^ component
 ]
 

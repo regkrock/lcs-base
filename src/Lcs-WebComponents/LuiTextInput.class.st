@@ -71,7 +71,7 @@ LuiTextInput >> minLength: anObject [
 LuiTextInput >> renderComponentOn: html [
 	html textInput
 		addCommonAttributes: self;
-		lcsOnBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		lcsOnInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

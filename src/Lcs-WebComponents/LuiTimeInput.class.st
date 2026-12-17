@@ -30,6 +30,6 @@ LuiTimeInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 LuiTimeInput >> renderComponentOn: html [
 	html timeInput5
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self displayValue
 ]

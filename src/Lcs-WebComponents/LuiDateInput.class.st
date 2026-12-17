@@ -55,7 +55,7 @@ LuiDateInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 LuiDateInput >> renderComponentOn: html [
 	html dateInput5
 		addCommonAttributes: self;
-		lcsOnBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		lcsOnInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

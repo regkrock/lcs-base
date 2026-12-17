@@ -31,7 +31,7 @@ LuiDateInputExamples >> birthdayOfPerson [
 	self assert: dateOfBirthSlot maximum equals: maximumDate.
 
 
-	expectedHtml := '%<input id="15574312" data-name="dateOfBirth" data-StClass="LuiDateInput" min="<2s>" max="<1s>" required class="inputField" onblur="if(document.getElementById(15574312).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#15574312&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" oninvalid="" value="<3s>" type="date"/>'
+	expectedHtml := '%<input id="15574312" data-name="dateOfBirth" data-StClass="LuiDateInput" min="<2s>" max="<1s>" required class="inputField" onchange="if(document.getElementById(15574312).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#15574312&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;3&quot;)}})}" oninvalid="" value="<3s>" type="date"/>'
 	expandMacrosWith: maximumDate yyyymmdd with: minimumDate yyyymmdd with: birthDate yyyymmdd.
 
 	self wrapComponent: component.
@@ -60,13 +60,13 @@ LuiDateInputExamples >> errorMessage [
 
 { #category : 'examples' }
 LuiDateInputExamples >> expectedHtmlForNewComponent: today [
-	^ '%<input id="52549980" data-name="datePicker" data-StClass="LuiDateInput" class="inputField" name="1" onblur="if(document.getElementById(52549980).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#52549980&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="date"/>'
+	^ '%<input id="52549980" data-name="datePicker" data-StClass="LuiDateInput" class="inputField" name="1" onchange="if(document.getElementById(52549980).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#52549980&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="date"/>'
 		expandMacrosWith: today
 ]
 
 { #category : 'examples' }
 LuiDateInputExamples >> expectedHtmlForRequiredComponent: today [
-	^ '%<input id="52549980" data-name="datePicker" data-StClass="LuiDateInput" required class="inputField" name="1" onblur="if(document.getElementById(52549980).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#52549980&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="date"/>'
+	^ '%<input id="52549980" data-name="datePicker" data-StClass="LuiDateInput" required class="inputField" name="1" onchange="if(document.getElementById(52549980).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#52549980&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="date"/>'
 		expandMacrosWith: today
 ]
 

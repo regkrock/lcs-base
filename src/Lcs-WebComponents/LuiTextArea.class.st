@@ -57,6 +57,6 @@ LuiTextArea >> minLength: anObject [
 LuiTextArea >> renderComponentOn: html [
 	html textArea
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self displayValue
 ]

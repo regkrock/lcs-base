@@ -95,7 +95,7 @@ LuiDateInputFunctionalExample >> renderContentOn: html [
 				max: self maxAllowedDateIsoString;
 				required;
 				value: self birthDateValue;
-				onBlur: (self renderOnBlurOn: html);
+				onChange: (self renderOnChangeOn: html);
 				onInvalid: (self preventSubmitAndShowError: errorId).
 			Transcript cr; show: '** Render error div '; cr.
 			html div
@@ -110,7 +110,7 @@ LuiDateInputFunctionalExample >> renderContentOn: html [
 ]
 
 { #category : 'as yet unclassified' }
-LuiDateInputFunctionalExample >> renderOnBlurOn: html [
+LuiDateInputFunctionalExample >> renderOnChangeOn: html [
 	^ html jQuery ajax
 		script: [ :s | 
 			Transcript cr

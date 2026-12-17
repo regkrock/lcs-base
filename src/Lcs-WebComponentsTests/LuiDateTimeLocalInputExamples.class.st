@@ -16,7 +16,7 @@ LuiDateTimeLocalInputExamples >> componentWithMinMaxAndStep [
 	component min: begin.
 	component max: end.
 	component step: 1.
-	expectedHtml := '%<input id="184130110" data-name="dateTimeLocalPicker" data-StClass="LuiDateTimeLocalInput" step="1" class="inputField" name="1" max="<1s>" min="<2s>" onblur="if(document.getElementById(184130110).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#184130110&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<3s>" type="datetime-local"/>' expandMacrosWith: end printString with: begin printString with: component model printString.
+	expectedHtml := '%<input id="184130110" data-name="dateTimeLocalPicker" data-StClass="LuiDateTimeLocalInput" step="1" class="inputField" name="1" max="<1s>" min="<2s>" onchange="if(document.getElementById(184130110).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#184130110&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<3s>" type="datetime-local"/>' expandMacrosWith: end printString with: begin printString with: component model printString.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 ]
@@ -28,7 +28,7 @@ LuiDateTimeLocalInputExamples >> newComponent [
 	timestamp := DateAndTime fromString: '2026-06-27T12:00'.
 	component := LuiDateTimeLocalInput named: 'dateTimeLocalPicker' model: timestamp.
 	self wrapComponent: component.
-	expectedHtml := '%<input id="184130110" data-name="dateTimeLocalPicker" data-StClass="LuiDateTimeLocalInput" class="inputField" name="1" onblur="if(document.getElementById(184130110).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#184130110&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="datetime-local"/>' expandMacrosWith: timestamp asString.
+	expectedHtml := '%<input id="184130110" data-name="dateTimeLocalPicker" data-StClass="LuiDateTimeLocalInput" class="inputField" name="1" onchange="if(document.getElementById(184130110).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#184130110&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" value="<1s>" type="datetime-local"/>' expandMacrosWith: timestamp asString.
 	self assertRendered: component equals: expectedHtml.
 
 	^ component

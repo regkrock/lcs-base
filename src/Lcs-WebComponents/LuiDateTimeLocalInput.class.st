@@ -42,6 +42,6 @@ LuiDateTimeLocalInput >> initializeOnSlot: aSlotDefinition model: aModel compone
 LuiDateTimeLocalInput >> renderComponentOn: html [
 	html dateTimeLocalInput
 		addCommonAttributes: self;
-		onBlur: (self handleCallbackAndRenderDependents: html);
+		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self contentsAsString
 ]
