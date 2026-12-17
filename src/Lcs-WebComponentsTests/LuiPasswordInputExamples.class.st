@@ -46,7 +46,7 @@ LuiPasswordInputExamples >> newComponentOnSlot [
 	self assert: component hasNoComponents.
 	self assert: component componentName equals: 'password'.
 	self assert: component cssClassesString equals: 'inputField'.
-	self assert: (component componentDecorations hasDependentComponent: component).
+	self assert: (component componentDecorations hasNoDependentComponent).
 
 	self assert: component valueAccessor class name equals: LuiSlotAccessor name.
 	self assert: component valueAccessor parent equals: component.

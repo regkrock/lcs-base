@@ -38,7 +38,7 @@ LuiCheckboxExamples >> checkboxOnBooleanSlotWhereBooleanIsTrue [
 LuiCheckboxExamples >> checkedCheckboxWithNoValue [
 	<gtExample>
 	| component expectedHtml |
-	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" checked type="checkbox"/><input name="5" type="hidden"/>'.
+	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onblur="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" checked type="checkbox"/><input name="5" type="hidden"/>'.
 	component := LuiCheckbox named: 'xxxx' model: true.
 	self wrapComponent: component.
 	self assertRendered: component equals: expectedHtml.
@@ -49,7 +49,7 @@ LuiCheckboxExamples >> checkedCheckboxWithNoValue [
 LuiCheckboxExamples >> checkedCheckboxWithValue [
 	<gtExample>
 	| component expectedHtml |
-	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" checked type="checkbox"/><input name="5" type="hidden"/>'.
+	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onblur="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" checked type="checkbox"/><input name="5" type="hidden"/>'.
 	component := LuiCheckbox named: 'xxxx' model: true.
 	self wrapComponent: component.
 	component model: true.
@@ -81,7 +81,7 @@ LuiCheckboxExamples >> newComponentHtml [
 	| component expectedHtml |
 	component := self newComponent.
 	self wrapComponent: component.
-	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" type="checkbox"/><input name="5" type="hidden"/>'.
+	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onblur="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" type="checkbox"/><input name="5" type="hidden"/>'.
 	self assertRendered: component equals: expectedHtml.
 	^ component
 
@@ -120,7 +120,7 @@ LuiCheckboxExamples >> uncheckedCheckboxWithNoValue [
 LuiCheckboxExamples >> uncheckedCheckboxWithValue [
 	<gtExample>
 	| component expectedHtml |
-	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" type="checkbox"/><input name="5" type="hidden"/>'.
+	expectedHtml := '<input id="183886232" data-name="xxxx" data-StClass="LuiCheckbox" class="inputField" name="1" onblur="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;),&quot;success&quot;:function(){$(&quot;#nil&quot;).load(&quot;/&quot;,&quot;4&quot;)}})}" type="checkbox"/><input name="5" type="hidden"/>'.
 	component := self newComponent.
 	self wrapComponent: component.
 	component model: false.

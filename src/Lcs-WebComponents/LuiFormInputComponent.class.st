@@ -134,7 +134,7 @@ LuiFormInputComponent >> logApplyCallbackValue: value [
 		cr;
 		show: 'applyCallbackValue: ' , value printString , ' in component: '
 				, self componentName , '(' , self class name , ') to slot: '
-				, self slotDefinition slotName asString;
+				, ([ self slotDefinition slotName asString ] on: Error do: [:s | s return: '<nil>']);
 		cr
 ]
 
