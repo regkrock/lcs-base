@@ -62,7 +62,8 @@ LcsBaseFileLibrary >> mainCss [
   --ocean-100: #cafafc16; /* Light Cyan #caf0f8; */
   --ocean-white: #ffffff;
   --error-color: red;
-
+  --error-border-color: red;
+  --error-background-color: lightyellow; /* #f0dee1; */
 
   /* Default (Light Theme) */
   --bg-page: var(--ocean-100);
@@ -213,10 +214,11 @@ body {
   font-size: 0.8rem;
 }
 .showErrorMessage {
+    height: 0.8rem;
     display:block;
 }
 .hideErrorMessage {
-    display:none;
+   display:none;
 }
 .verticalInputGroup {
 	display: flex;
@@ -225,15 +227,22 @@ body {
 	}
 .verticalInputLabel {
 	font-size: 0.8rem;
-	}
+}
 .inputField {
   font-size: 1rem; /* At least 16px prevents auto-zoom on mobile iOS */
   height: var(--row-height);
   color: var(--text-primary);
   border: solid var(--border-subtle) 0.005rem;
- 	}
+
+  &:invalid {
+    background-color: var(--error-background-color);
+  }
+  &:valid {
+    background-color: var(--bg-page);
+  }
+}
 .inputFieldError {
-    border-color: red;
+    border-color: var(--error-border-color);
 }
 input::placeholder {
   	opacity: 0.5;

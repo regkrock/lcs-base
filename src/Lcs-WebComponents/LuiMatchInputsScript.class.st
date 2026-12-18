@@ -48,6 +48,7 @@ LuiMatchInputsScript >> hideError: aJSsCanvas [
 	^ (aJSsCanvas jQuery id: self errorId)
 		addClass: self hideErrorMessageCssClass;
 		removeClass: self showErrorMessageCssClass;
+		text: '';
 		yourself
 ]
 
@@ -100,6 +101,7 @@ LuiMatchInputsScript >> showError: aJSsCanvas [
 	^ (aJSsCanvas jQuery id: self errorId)
 		addClass: self showErrorMessageCssClass;
 		removeClass: self hideErrorMessageCssClass;
+		text: self errorMessage;
 		yourself
 ]
 
