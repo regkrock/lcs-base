@@ -3,10 +3,10 @@ Class {
 	#superclass : 'LuiModelWidget',
 	#instVars : [
 		'slotName',
-		'widgetClass',
 		'labelComponentName',
 		'inputComponentName',
-		'componentNamePrefix'
+		'componentNamePrefix',
+		'modelWidgetComponentClass'
 	],
 	#category : 'Lcs-WebComponents-Widgets',
 	#package : 'Lcs-WebComponents',
@@ -88,11 +88,6 @@ LuiLabelWithInputComponent >> addLabelAndInputComponents [
 	self addComponent: self newErrorMessageComponent
 ]
 
-{ #category : 'components - updating' }
-LuiLabelWithInputComponent >> assignInputIdToLabelForId [
-	self labelComponent for: self inputComponent componentId
-]
-
 { #category : 'attributes - commands' }
 LuiLabelWithInputComponent >> autocomplete: aString [
 	self inputComponent autocomplete:  aString
@@ -136,6 +131,12 @@ LuiLabelWithInputComponent >> componentNamePrefix: anObject [
 	componentNamePrefix := anObject
 ]
 
+{ #category : 'components - updating' }
+LuiLabelWithInputComponent >> connectComponentsById [
+	self labelComponent for: self inputComponent componentId.
+	super connectComponentsById
+]
+
 { #category : 'defualtos' }
 LuiLabelWithInputComponent >> defaultCssClasses [
 	^ OrderedCollection with: LuiCssClassesMap / #labelAndInputRow
@@ -153,7 +154,7 @@ LuiLabelWithInputComponent >> errorMessageComponentName [
 
 { #category : 'testing' }
 LuiLabelWithInputComponent >> hasInputComponent [
-	^ (self componentNamed: self inputComponentName) notNil
+	^ (self firstComponentNamed: self inputComponentName) notNil
 ]
 
 { #category : 'testing' }
@@ -197,14 +198,15 @@ LuiLabelWithInputComponent >> initializeOnSlot: aSlotDefinition model: aModel wi
 	self inputComponentName: aString.
 	self componentName: self inputComponentName , 'LabelAndInput'.
 	self labelComponentName: self inputComponentName , 'Label'.
-	self widgetClass: aWidgetClass.
+	self modelWidgetComponentClass: aWidgetClass.
+	aSlotDefinition hasTooltip ifTrue: [ self tooltip: aSlotDefinition tooltip ].
 
 	self _initializeOnSlot: aSlotDefinition model: aModel componentName: self componentName.
 
-	({LuiCheckboxAndLabel. LuiCheckboxAndLabel} includes: self widgetClass)
+	({LuiCheckboxAndLabel. LuiCheckboxAndLabel} includes: self modelWidgetComponentClass)
 		ifTrue: [ self addEmptyLabelAndCompoundInputComponents ]
 		ifFalse: [ self addLabelAndInputComponents ].
-	self assignInputIdToLabelForId.
+	self connectComponentsById.
 ]
 
 { #category : 'initialize' }
@@ -234,11 +236,7 @@ LuiLabelWithInputComponent >> initializeOnSlotName: aSlotName model: aModel widg
 
 { #category : 'components' }
 LuiLabelWithInputComponent >> inputComponent [
-	(self componentNamed: self inputComponentName) ifNotNil: [ :component | ^ component ].
-	self orderedComponents do: [ :each |
-			(each hasComponentNamed: self inputComponentName)
-				ifTrue: [ ^ each componentNamed: self inputComponentName ] ].
-	^ nil
+	^ self firstComponentNamed: self inputComponentName
 				
 ]
 
@@ -267,6 +265,16 @@ LuiLabelWithInputComponent >> labelComponentName: anObject [
 	labelComponentName := anObject
 ]
 
+{ #category : 'accessing' }
+LuiLabelWithInputComponent >> modelWidgetComponentClass [
+	^ modelWidgetComponentClass
+]
+
+{ #category : 'accessing' }
+LuiLabelWithInputComponent >> modelWidgetComponentClass: anObject [
+	modelWidgetComponentClass := anObject
+]
+
 { #category : 'components' }
 LuiLabelWithInputComponent >> newErrorMessageComponent [
 	^ LuiInputErrorMessage named: self errorMessageComponentName
@@ -274,10 +282,24 @@ LuiLabelWithInputComponent >> newErrorMessageComponent [
 
 { #category : 'components' }
 LuiLabelWithInputComponent >> newInputComponent [
-	^ self widgetClass
-		onSlot: self slotDefinition
-		model: self model
-		componentName: self inputComponentName
+	| wrapper |
+	wrapper := LuiFormInputWrapper
+				onSlot: self slotDefinition
+				model: self model
+				componentName: self inputComponentName.
+	wrapper addComponent: (
+		self modelWidgetComponentClass
+			onSlot: self slotDefinition
+			model: self model
+			componentName: self inputComponentName).
+	self hasTooltipDecoration ifTrue: [
+		wrapper 
+			addComponent: LuiTooltipButton new;
+			addComponent: (
+				LuiTooltipPopover new
+					text: self tooltip;
+					yourself) ].
+	^ wrapper
 ]
 
 { #category : 'components' }
@@ -313,14 +335,4 @@ LuiLabelWithInputComponent >> slotName: anObject [
 { #category : 'private' }
 LuiLabelWithInputComponent >> slotNameLabel [
 	^ self slotName , 'Label'
-]
-
-{ #category : 'accessing' }
-LuiLabelWithInputComponent >> widgetClass [
-	^ widgetClass
-]
-
-{ #category : 'accessing' }
-LuiLabelWithInputComponent >> widgetClass: anObject [
-	widgetClass := anObject
 ]

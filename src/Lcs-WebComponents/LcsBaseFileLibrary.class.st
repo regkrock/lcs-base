@@ -234,10 +234,10 @@ body {
   color: var(--text-primary);
   border: solid var(--border-subtle) 0.005rem;
 
-  &:invalid {
+  &:user-invalid {
     background-color: var(--error-background-color);
   }
-  &:valid {
+  &:user-valid {
     background-color: var(--bg-page);
   }
 }
@@ -315,7 +315,57 @@ input::placeholder {
 .signInButton:focus-visible {
     outline: 3px solid #38bdf8;
     outline-offset: 2px;
-	}
+}
+.fieldInputWrapper {
+  display: grid;
+  grid-template-columns: 1fr 24px;
+  align-items: center;
+  gap: 0.2rem;
+}
+.informationButton {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #666;
+  background-color: #f0f0f0;
+  color: #333;
+  font-style : italic;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  padding: 0;
+  &:hover, &:focus-visible {
+    background-color: #222;
+    border-color: #fff;
+    color: #fff;
+  }
+}
+.tooltip {
+  /* Position tooltip box directly above the input field with rhs above the (i) button */
+  position: absolute;
+  padding: 0.3rem;
+  border-color: #222; 
+  border-style: solid;
+  border-width: 1px;
+  background: rgb(243, 243, 20);
+  width: 370px;
+  bottom: anchor(top);
+  right: anchor(right);
+  margin-bottom: 3px;
+  /* Small downward arrow above the (i) button */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: #222 transparent transparent transparent;
+  }
+}
 .newToSeasMessageGroup {
 	display: flex;
 	gap: .1rem;
@@ -327,6 +377,14 @@ input::placeholder {
   display: inline-flex;
   align-items: center;
   width: 100%;
+  }
+.inputWrapper {
+  /* position: relative; */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2.5rem;
+ /* width: 100%; */
   }
 .togglePassword {
   position: absolute;
@@ -387,7 +445,7 @@ input::placeholder {
       }
     }
 
-    /* Mobile Responsive Layout (< 768px) */
+    /* Mobile Responsive Layout */
     @media (max-width: 768px) {
       /* Hamburger Menu Icon */
       .menu-btn {
@@ -489,7 +547,7 @@ input::placeholder {
         padding-left: 0.2rem;
       }
 
-    /* Mobile Responsive Layout (< 768px) */
+    /* Mobile Responsive Layout */
     @media (max-width: 768px) {
       /* Hamburger Menu Icon */
       .menu-btn {

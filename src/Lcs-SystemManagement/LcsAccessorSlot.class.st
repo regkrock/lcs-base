@@ -449,6 +449,11 @@ LcsAccessorSlot >> hasPermissionToWriteSlotOf: aDomainObject [
 		ifNotNil: [ :securityModule | securityModule hasPermissionToWriteSlot: self in: aDomainObject ]
 ]
 
+{ #category : 'testing' }
+LcsAccessorSlot >> hasTooltip [
+	^ self hasProperty: self tooltipAttributeName
+]
+
 { #category : 'properties' }
 LcsAccessorSlot >> initialValue [
 	^ self initialValueBlock cull: nil cull: self
@@ -785,6 +790,11 @@ LcsAccessorSlot >> removeNillAndNullRules [
 		do: [ :eachClass | self validationRules removeRuleWithDescription: eachClass new description ]
 ]
 
+{ #category : 'properties' }
+LcsAccessorSlot >> removeProperty: aPropertyName [
+	self properties removeKey: aPropertyName ifAbsent: []
+]
+
 { #category : 'slot model' }
 LcsAccessorSlot >> removeValidationRule: aRule [
 	self validationRules removeRule: aRule
@@ -919,6 +929,21 @@ LcsAccessorSlot >> slotVarPut: anObject in: aDomainObject oldValue: anOldValue [
 		execute: transformedObject
 		context: aDomainObject
 		oldValue: anOldValue
+]
+
+{ #category : 'properties' }
+LcsAccessorSlot >> tooltip [
+	^ self propertyAt: self tooltipAttributeName
+]
+
+{ #category : 'properties' }
+LcsAccessorSlot >> tooltip: aString [
+	self propertyAt: self tooltipAttributeName put: aString
+]
+
+{ #category : 'properties - names' }
+LcsAccessorSlot >> tooltipAttributeName [
+	^ #tooltip
 ]
 
 { #category : 'slot model' }

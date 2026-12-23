@@ -278,6 +278,11 @@ LuiComponentDecorations >> hasTextDecoration [
 	^ self hasDecorationNamed: LuiTextDecoration decorationName
 ]
 
+{ #category : 'generated method' }
+LuiComponentDecorations >> hasTooltipDecoration [
+	^ self hasDecorationNamed: LuiTooltipDecoration decorationName
+]
+
 { #category : 'initialize' }
 LuiComponentDecorations >> initialize [
 	super initialize.
@@ -371,6 +376,22 @@ LuiComponentDecorations >> text: aString [
 { #category : 'decoration' }
 LuiComponentDecorations >> textDecoration [
 	^ self lazyInitializedDecoration: LuiTextDecoration
+]
+
+{ #category : 'generated method' }
+LuiComponentDecorations >> tooltip [
+	self hasTooltipDecoration ifFalse: [ ^ nil ].
+	^ self tooltipDecoration tooltip
+]
+
+{ #category : 'generated method' }
+LuiComponentDecorations >> tooltip: anObject [
+	self tooltipDecoration tooltip: anObject
+]
+
+{ #category : 'generated method' }
+LuiComponentDecorations >> tooltipDecoration [
+	^ self lazyInitializedDecoration: LuiTooltipDecoration
 ]
 
 { #category : 'subscription' }

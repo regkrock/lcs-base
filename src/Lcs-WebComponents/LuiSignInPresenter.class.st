@@ -14,11 +14,13 @@ LuiSignInPresenter >> buildComponents [
 			cssClass: LuiCssClassesMap / #signinText;
 			text: 'Sign in to SEAS';
 			yourself);
-		addComponent: ((LuiLabelWithInputComponent onSlotNamed: 'userId' model: self model)
+		addComponent: (
+			(LuiLabelWithInputComponent onSlotNamed: 'userId' model: self model)
 				beVerticalDisplay;
 				autocomplete: 'userId';
 				yourself);
-		addComponent: ((LuiLabelWithInputComponent onSlotNamed: 'password' model: self model)
+		addComponent: (
+			(LuiLabelWithInputComponent onSlotNamed: 'password' model: self model)
 				beVerticalDisplay;
 				beCurrentPasswordAutocomplete;
 				yourself);

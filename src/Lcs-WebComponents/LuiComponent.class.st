@@ -50,6 +50,12 @@ LuiComponent >> _componentNamed: aTargetNames [
 	^ targetComponent _componentNamed: (aTargetNames copyFrom: 2 to: aTargetNames size)
 ]
 
+{ #category : 'components - querying' }
+LuiComponent >> _firstComponentNamed: aString [
+	self componentName = aString ifTrue: [ ^ self ].
+	^ self firstComponentNamed: aString
+]
+
 { #category : 'private' }
 LuiComponent >> addClassNameTo: names [
 	names addFirst: self class name.
@@ -148,17 +154,13 @@ LuiComponent >> ariaLabel: anObject [
 { #category : 'components - adding' }
 LuiComponent >> assignComponentIds [
 	self componentsDo: [ :each | each assignId ].
-	self componentsDo: [ :each | each assignInputIdToLabelForId ]
+	self componentsDo: [ :each | each connectComponentsById ]
 ]
 
 { #category : 'components - adding' }
 LuiComponent >> assignId [
 	self isComponentIdComputed ifTrue: [
 		self componentId: self generatedId ]
-]
-
-{ #category : 'components - adding' }
-LuiComponent >> assignInputIdToLabelForId [
 ]
 
 { #category : 'components - adding' }
@@ -210,6 +212,11 @@ LuiComponent >> componentDecorations [
 { #category : 'accessing' }
 LuiComponent >> componentDecorations: anObject [
 	componentDecorations := anObject
+]
+
+{ #category : 'defaults' }
+LuiComponent >> componentDecorationsClass [
+	^ LuiComponentDecorations
 ]
 
 { #category : 'accessing' }
@@ -286,6 +293,11 @@ LuiComponent >> computeComponentId: anObject [
 	computeComponentId := anObject
 ]
 
+{ #category : 'components - adding' }
+LuiComponent >> connectComponentsById [
+	self orderedComponents do: [ :each | each connectComponentsById ]
+]
+
 { #category : 'attributes - accessing' }
 LuiComponent >> cssClass: aClassName [ 
 	self attributes cssClass: aClassName
@@ -324,6 +336,13 @@ LuiComponent >> disabled: aBoolean [
 { #category : 'components - querying' }
 LuiComponent >> firstComponent [
 	^ self componentAtIndex: 1
+]
+
+{ #category : 'components - querying' }
+LuiComponent >> firstComponentNamed: aString [
+	self orderedComponents do: [ :each |
+		(each _firstComponentNamed: aString) ifNotNil: [:component | ^ component ] ].
+	^ nil
 ]
 
 { #category : 'asking' }
@@ -513,6 +532,11 @@ LuiComponent >> hasTextDecoration [
 	^ self componentDecorations hasTextDecoration
 ]
 
+{ #category : 'testing' }
+LuiComponent >> hasTooltipDecoration [
+	^ self componentDecorations hasTooltipDecoration
+]
+
 { #category : 'transcript' }
 LuiComponent >> htmlStructureStream [
 	| stream |
@@ -536,7 +560,7 @@ LuiComponent >> initialize [
 	self components: Dictionary new.
 	self componentKeys: OrderedCollection new.
 	self attributes: (self componentAttributesClass on: self).
-	self componentDecorations: (LuiComponentDecorations on: self).
+	self componentDecorations: (self componentDecorationsClass on: self).
 	self computeComponentId: true.
 	self initializeCssClasses
 ]
@@ -718,6 +742,26 @@ LuiComponent >> pattern: aString [
 	self attributes pattern: aString
 ]
 
+{ #category : 'accessing - attribute' }
+LuiComponent >> popover [
+	^ self attributes popover
+]
+
+{ #category : 'accessing - attribute' }
+LuiComponent >> popover: anObject [
+	^ self attributes popover: anObject
+]
+
+{ #category : 'accessing - attribute' }
+LuiComponent >> popovertarget [
+	^ self attributes popovertarget
+]
+
+{ #category : 'accessing - attribute' }
+LuiComponent >> popovertarget: anObject [
+	^ self attributes popovertarget: anObject
+]
+
 { #category : 'components - adding' }
 LuiComponent >> postAddToParent [
 	"This is a hook to execute behavior after the component has been hooked up to its parent"
@@ -813,6 +857,16 @@ LuiComponent >> replaceExistingCssClassesWithCssClass: aString [
 	self cssClassesAttribute replaceExistingCssClassesWithCssClass: aString
 ]
 
+{ #category : 'accessing - attribute' }
+LuiComponent >> role [
+	^ self attributes role
+]
+
+{ #category : 'accessing - attribute' }
+LuiComponent >> role: anObject [
+	^ self attributes role: anObject
+]
+
 { #category : 'components - querying' }
 LuiComponent >> rootComponent [
 	^ self isRootComponent
@@ -890,6 +944,16 @@ LuiComponent >> titleBlock: aBlock [
 	self attributes titleBlock: aBlock
 ]
 
+{ #category : 'accessing - decoration' }
+LuiComponent >> tooltip [
+	^ self componentDecorations tooltip
+]
+
+{ #category : 'accessing - decoration' }
+LuiComponent >> tooltip: anObject [
+	^ self componentDecorations tooltip: anObject
+]
+
 { #category : 'logging' }
 LuiComponent >> traceRenderMessage [
 	^ 'rendering... ' , self class name asString , '     ' , self componentName asString
@@ -907,5 +971,5 @@ LuiComponent >> wireToParent: aComponent position: aBlock [
 	self components at: aComponent componentName put: aComponent.
 	aBlock value.
 	self componentsDo: [ :each | each assignId ].
-	self componentsDo: [ :each | each assignInputIdToLabelForId ]
+	self componentsDo: [ :each | each connectComponentsById ]
 ]

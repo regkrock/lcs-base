@@ -1,17 +1,10 @@
 Class {
 	#name : 'LuiPasswordInputWrapper',
-	#superclass : 'LuiDiv',
+	#superclass : 'LuiBasicFormInputComponentWrapper',
 	#category : 'Lcs-WebComponents-Widgets',
 	#package : 'Lcs-WebComponents',
 	#tag : 'Widgets'
 }
-
-{ #category : 'instance creation' }
-LuiPasswordInputWrapper class >> onSlot: aSlotDefinition model: aModel componentName: aString [
-	^ self new
-		initializeOnSlot: aSlotDefinition model: aModel componentName: aString;
-		yourself
-]
 
 { #category : 'defaults' }
 LuiPasswordInputWrapper >> defaultCssClasses [
@@ -25,7 +18,7 @@ LuiPasswordInputWrapper >> errorMessageComponent [
 
 { #category : 'initialize' }
 LuiPasswordInputWrapper >> initializeOnSlot: aSlotDefinition model: aModel componentName: aString [ 
-	self componentName: aString , 'InputWrapper'.
+	super initializeOnSlot: aSlotDefinition model: aModel componentName: aString , 'Wrapper' .
 	self addComponent: (aSlotDefinition defaultActualInputClass onSlot: aSlotDefinition model: aModel componentName: aString).
 	self addComponent: (
 		(LuiVisibilityButton new)
@@ -34,13 +27,6 @@ LuiPasswordInputWrapper >> initializeOnSlot: aSlotDefinition model: aModel compo
 ]
 
 { #category : 'components - querying' }
-LuiPasswordInputWrapper >> inputComponent [
-	^ self componentNamed: self parentComponent inputComponentName
-]
-
-{ #category : 'components - querying' }
 LuiPasswordInputWrapper >> passwordInputComponent [
-	^ ((self parentComponent parentComponent componentNamed: 'passwordLabelAndInput')
-		componentNamed: 'passwordInputWrapper')
-			componentNamed: 'password'
+	^ self firstComponentNamed: self parentComponent inputComponentName
 ]

@@ -7,15 +7,30 @@ Class {
 }
 
 { #category : 'initialize' }
+LcsEmailSlot >> emailRegexPattern [
+	"This pattern is from https://regex-snippets.com/email. Raw string is in next comment.
+	"
+	"^(?!\.)(?!.*\.\.)(?!.*\.@)[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(?!-)[a-zA-Z0-9-]+(?<!-)(?:\.[a-zA-Z0-9-]+(?<!-))*\.[a-zA-Z]{2,}$"
+	"| stream |
+	stream := WriteStream on: String new.
+	^ stream 
+		nextPutAll: '(?!\.)(?!.*\.\.)(?!.*\.@)[a-zA-Z0-9.!#$%&';
+		nextPut: $';
+		nextPutAll: '*+/=?^_`{|}~-]+@(?!-)[a-zA-Z0-9-]+(?<!-)(?:\.[a-zA-Z0-9-]+(?<!-))*\.[a-zA-Z]{2,}';
+		contents"
+	^ '[a-zA-Z0-9]{1,}@[a-zA-Z0-9]{1,}\.[a-zA-Z0-9]{1,}'
+]
+
+{ #category : 'initialize' }
 LcsEmailSlot >> initialize [
 	super initialize.
 	self 
 		slotName: 'email';
 		required: true;
-		addValidationRule: (
-			LcsValidationRule new
-				conditionBlock: [ :value :domainObject : oldValue | value notEmpty];
-				description: 'email is required');
+		addValidationRuleBlock: [ :value :parentDomainObject :oldValue | value isEmpty or: [value matchesRegex: self pattern ]]
+			description: 'Invalid email'
+			errorMessage: 'Malformed email address';
+		pattern: self emailRegexPattern;
 		beAllowInitialNull
 
 ]

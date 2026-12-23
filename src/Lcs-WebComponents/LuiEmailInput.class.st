@@ -1,5 +1,5 @@
 Class {
-	#name : 'LuEmailInput',
+	#name : 'LuiEmailInput',
 	#superclass : 'LuiAbstractTextAreaComponent',
 	#category : 'Lcs-WebComponents-Widgets',
 	#package : 'Lcs-WebComponents',
@@ -7,32 +7,32 @@ Class {
 }
 
 { #category : 'gt views' }
-LuEmailInput >> gtViewBaseTagName [
+LuiEmailInput >> gtViewBaseTagName [
 	^ super gtViewBaseTagName , ' type=''email'''
 ]
 
 { #category : 'accessing - attribute' }
-LuEmailInput >> maxLength [
+LuiEmailInput >> maxLength [
 	^ self attributes maxLength
 ]
 
 { #category : 'accessing - attribute' }
-LuEmailInput >> maxLength: anObject [
+LuiEmailInput >> maxLength: anObject [
 	^ self attributes maxLength: anObject
 ]
 
 { #category : 'accessing - attribute' }
-LuEmailInput >> minLength [
+LuiEmailInput >> minLength [
 	^ self attributes minLength
 ]
 
 { #category : 'accessing - attribute' }
-LuEmailInput >> minLength: anObject [
+LuiEmailInput >> minLength: anObject [
 	^ self attributes minLength: anObject
 ]
 
 { #category : 'rendering' }
-LuEmailInput >> renderComponentOn: html [
+LuiEmailInput >> renderComponentOn: html [
 	html emailInput 
 		addCommonAttributes: self;
 		onChange: (self handleCallbackAndRenderDependents: html);

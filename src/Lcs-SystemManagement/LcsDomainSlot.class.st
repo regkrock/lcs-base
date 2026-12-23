@@ -400,6 +400,11 @@ LcsDomainSlot >> hasProperty: aSymbol [
 	^ (self propertyAt: aSymbol ifAbsent: [ nil ]) notNil
 ]
 
+{ #category : 'testing' }
+LcsDomainSlot >> hasTooltip [
+	^ false
+]
+
 { #category : 'initialize' }
 LcsDomainSlot >> initialize [
 	super initialize.

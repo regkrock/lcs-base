@@ -20,12 +20,13 @@ LuiRadioButtonsGroup >> addDependentComponent: aLuiComponent [
 ]
 
 { #category : 'components updating' }
-LuiRadioButtonsGroup >> assignInputIdToLabelForId [
+LuiRadioButtonsGroup >> connectComponentsById [
 	(Interval from: 1 to: self orderedComponents size by: 2) do: [ :index | 
 		| labelComponent radioButtonComponent |
 		labelComponent := self orderedComponents at: index + 1.
 		radioButtonComponent := self orderedComponents at: index.
 		labelComponent for: radioButtonComponent componentId ].
+	super connectComponentsById
 ]
 
 { #category : 'defaults' }

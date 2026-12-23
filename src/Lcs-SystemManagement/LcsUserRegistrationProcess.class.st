@@ -72,6 +72,7 @@ LcsUserRegistrationProcess class >> passwordSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsPasswordSlot new
 		makeDirectUpdateOfVariable;
+		tooltip: 'Password must be least 8 characters long and include at least one number, one special character (' , Character specialCharacters , ') and one uppercase character';
 		yourself
 ]
 
@@ -89,7 +90,9 @@ LcsUserRegistrationProcess class >> userIdSlotDefinition [
 	<accessorSlotDefinition>
 	^ LcsStringSlot new
 		slotName: 'userId';
+		beRequired;
 		beAllowInitialNull;
+		minLength: 3;
 		addValidationRule: (
 			LcsValidationAndRules new 
 				addRuleBlock: [ :value :domainObject : oldValue | value notEmpty ]
@@ -99,6 +102,7 @@ LcsUserRegistrationProcess class >> userIdSlotDefinition [
 						description: 'User Id already exists, please choose a different User Id';
 				yourself);
 		makeDirectUpdateOfVariable;
+		tooltip: 'Create a user id. It must be at least 3 characters long and it must be unique to the system.';
 		yourself
 ]
 

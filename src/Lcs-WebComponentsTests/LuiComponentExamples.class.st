@@ -77,6 +77,18 @@ LuiComponentExamples >> componentWithThirdSubcomponentAddedLast [
 ]
 
 { #category : 'examples' }
+LuiComponentExamples >> componentWithTooltipDecoration [
+	<gtExample>
+	| component |
+	component := self newComponent.
+	self deny: component hasTooltipDecoration.
+	component tooltip: 'A tooltip'.
+	self assert: component hasTooltipDecoration.
+	self assert: component tooltip equals: 'A tooltip'.
+	^ component
+]
+
+{ #category : 'examples' }
 LuiComponentExamples >> newComponent [
 	<gtExample>
 	| component |
@@ -97,6 +109,7 @@ LuiComponentExamples >> newComponent [
 	self assert: component componentId isNil.
 	self assert: component parentComponent isNil.
 	self should: [ component domainObject ] raise: Error.
+	self deny: component hasTooltipDecoration.
 	^ component
 ]
 

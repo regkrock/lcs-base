@@ -18,11 +18,6 @@ LuiDropDownMenuItem >> addMenuItem: aMenuItemComponent [
 	self submenuComponent addComponent: aMenuItemComponent
 ]
 
-{ #category : 'components - updating' }
-LuiDropDownMenuItem >> assignInputIdToLabelForId [
-	self labelComponent for: self checkboxComponent componentId
-]
-
 { #category : 'components' }
 LuiDropDownMenuItem >> checkboxComponent [
 	^ self componentNamed: self checkboxComponentName
@@ -31,6 +26,12 @@ LuiDropDownMenuItem >> checkboxComponent [
 { #category : 'component names' }
 LuiDropDownMenuItem >> checkboxComponentName [
 	^ self componentName , 'Checkbox'
+]
+
+{ #category : 'components - updating' }
+LuiDropDownMenuItem >> connectComponentsById [
+	self labelComponent for: self checkboxComponent componentId.
+	super connectComponentsById
 ]
 
 { #category : 'defaults' }

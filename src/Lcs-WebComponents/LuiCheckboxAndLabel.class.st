@@ -11,8 +11,9 @@ Class {
 }
 
 { #category : 'components - updating' }
-LuiCheckboxAndLabel >> assignInputIdToLabelForId [
-	self labelComponent for: self inputComponent componentId
+LuiCheckboxAndLabel >> connectComponentsById [
+	self labelComponent for: self inputComponent componentId.
+	super connectComponentsById
 ]
 
 { #category : 'defaults' }

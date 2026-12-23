@@ -102,7 +102,6 @@ LcsExamples >> beginTransaction [
 
 { #category : 'tearDown' }
 LcsExamples >> clearUnitOfWork [
-	Transcript cr; show: #tearDown.
 	self currentSystem clearUnitOfWork.
 	self assert: (self currentSystem ifNil: [ true  ] ifNotNil: [ self currentSystem unitOfWork hasNoChanges ])
 ]

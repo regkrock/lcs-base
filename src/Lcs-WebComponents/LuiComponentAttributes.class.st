@@ -389,6 +389,21 @@ LuiComponentAttributes >> hasOnClickScriptBlockAttribute [
 	^ self hasAttribute: LuiOnClickScriptBlockAttribute attributeName
 ]
 
+{ #category : 'generated method' }
+LuiComponentAttributes >> hasPopoverAttribute [
+	^ self hasAttribute: LuiPopoverAttribute attributeName
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> hasPopoverTargetAttribute [
+	^ self hasAttribute: LuiPopoverTargetAttribute attributeName
+]
+
+{ #category : 'attributes - testing' }
+LuiComponentAttributes >> hasPopovertargetAttribute [
+	^ self hasAttribute: LuiPopoverTargetAttribute attributeName
+]
+
 { #category : 'attributes - testing' }
 LuiComponentAttributes >> hasRenderingAttribute [
 	^ self hasAttribute: LuiRenderingAttribute attributeName
@@ -397,6 +412,11 @@ LuiComponentAttributes >> hasRenderingAttribute [
 { #category : 'attributes - testing' }
 LuiComponentAttributes >> hasRequiredAttribute [
 	^ self hasAttribute: LuiRequiredAttribute attributeName
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> hasRoleAttribute [
+	^ self hasAttribute: LuiRoleAttribute attributeName
 ]
 
 { #category : 'attributes - testing' }
@@ -571,6 +591,38 @@ LuiComponentAttributes >> parentComponent: anObject [
 	parentComponent := anObject
 ]
 
+{ #category : 'generated method' }
+LuiComponentAttributes >> popover [
+	self hasPopoverAttribute ifFalse: [ ^ nil ].
+	^ self popoverAttribute attributeValue
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> popover: anObject [
+	self popoverAttribute popover: anObject
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> popoverAttribute [
+	^ self lazyInitializedAttribute: LuiPopoverAttribute
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> popovertarget [
+	self hasPopovertargetAttribute ifFalse: [ ^ nil ].
+	^ self popovertargetAttribute attributeValue
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> popovertarget: anObject [
+	self popovertargetAttribute popovertarget: anObject
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> popovertargetAttribute [
+	^ self lazyInitializedAttribute: LuiPopoverTargetAttribute
+]
+
 { #category : 'copying' }
 LuiComponentAttributes >> postCopyProperties [
 	"Call after super postCopy"
@@ -628,6 +680,22 @@ LuiComponentAttributes >> requiredAttribute [
 { #category : 'attributes - accessing' }
 LuiComponentAttributes >> rmoveCssClasses: aCollection [
 	^ self cssClassesAttribute removeCssClasses: aCollection
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> role [
+	self hasRoleAttribute ifFalse: [ ^ nil ].
+	^ self roleAttribute attributeValue
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> role: anObject [
+	self roleAttribute role: anObject
+]
+
+{ #category : 'generated method' }
+LuiComponentAttributes >> roleAttribute [
+	^ self lazyInitializedAttribute: LuiRoleAttribute
 ]
 
 { #category : 'attributes - accessing' }

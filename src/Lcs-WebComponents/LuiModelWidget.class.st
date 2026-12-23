@@ -129,7 +129,7 @@ LuiModelWidget >> callback: aBlock [
 
 { #category : 'rendering' }
 LuiModelWidget >> checkValidityFunction [
-	^ JSStream on: 'document.getElementById(' , self componentId , ').checkValidity()'
+	^ JSStream on: 'document.getElementById(' , (self componentId ifNil: [ 'nil' ]) , ').checkValidity()'
 ]
 
 { #category : 'rendering' }
@@ -233,7 +233,9 @@ LuiModelWidget >> initializeOnSlot: aSlotDefinition model: aModel componentName:
 		model: aModel
 		componentName: aString.
 	aSlotDefinition configureWidgetComponent: self model: aModel.
-	self required: aSlotDefinition isRequired
+	self required: aSlotDefinition isRequired.
+	aSlotDefinition hasTooltip ifTrue: [
+		self tooltip: aSlotDefinition tooltip ]
 ]
 
 { #category : 'attributes - accessing' }

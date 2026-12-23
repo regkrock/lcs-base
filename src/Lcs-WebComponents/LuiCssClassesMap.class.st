@@ -53,6 +53,11 @@ LuiCssClassesMap >> brand [
 	^ 'brand'
 ]
 
+{ #category : 'css classes' }
+LuiCssClassesMap >> buttonBar [
+	^ 'buttonBar'
+]
+
 { #category : 'as yet unclassified' }
 LuiCssClassesMap >> createCssClassMethodFor: aSymbol [
 	| sourceCode |
@@ -98,8 +103,18 @@ LuiCssClassesMap >> example [
 ]
 
 { #category : 'css classes' }
+LuiCssClassesMap >> fieldInputWrapper [
+	^ 'fieldInputWrapper'
+]
+
+{ #category : 'css classes' }
 LuiCssClassesMap >> hideErrorMessage [
 	^ 'hideErrorMessage'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> informationButton [
+	^ 'informationButton'
 ]
 
 { #category : 'initialize' }
@@ -289,8 +304,18 @@ LuiCssClassesMap >> togglePassword [
 ]
 
 { #category : 'css classes' }
+LuiCssClassesMap >> tooltip [
+	^ 'tooltip'
+]
+
+{ #category : 'css classes' }
 LuiCssClassesMap >> topHeader [
 	^ 'topHeader'
+]
+
+{ #category : 'css classes' }
+LuiCssClassesMap >> twoColumnsBySixRows [
+	^ 'twoColumnsBySixRows'
 ]
 
 { #category : 'css classes' }

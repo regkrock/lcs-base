@@ -73,12 +73,12 @@ LcsBaseSmalltalkObjectSlot >> title: aString [
 
 { #category : 'properties' }
 LcsBaseSmalltalkObjectSlot >> tooltip [
-	^ self title
+	^ self propertyAt: self tooltipAttributeName ifAbsent: [ nil ]
 ]
 
 { #category : 'properties' }
 LcsBaseSmalltalkObjectSlot >> tooltip: aString [
-	self title: aString
+	self propertyAt: self tooltipAttributeName put: aString
 ]
 
 { #category : 'configuration' }

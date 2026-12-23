@@ -7,3 +7,8 @@ Class {
 	#package : 'Lcs-SystemManagement',
 	#tag : 'Environment'
 }
+
+{ #category : 'properties - names' }
+LcsApplicationObject >> tooltipAttributeName [
+	^ #tooltip
+]

@@ -17,11 +17,6 @@ LuiTextInput >> componentAttributesClass [
 	^ LuiTextInputAttributes
 ]
 
-{ #category : 'defaults' }
-LuiTextInput >> defaultCssClasses [
-	^ OrderedCollection with: LuiCssClassesMap / #inputField 
-]
-
 { #category : 'gt views' }
 LuiTextInput >> gtViewBaseTagName [
 	^ super gtViewBaseTagName , ' type=''text'''
