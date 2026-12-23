@@ -195,6 +195,7 @@ body {
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       font-size: 2rem;
       color: var(--text-secondary);
       padding: 10px 20px;
@@ -358,8 +359,6 @@ input::placeholder {
   &::after {
     content: "";
     position: absolute;
-    top: 100%;
-    right: 0%;
     transform: translateX(-50%);
     border-width: 5px;
     border-style: solid;
