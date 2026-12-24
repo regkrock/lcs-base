@@ -254,6 +254,26 @@ LuiModelWidget >> model: aModel [
 	self valueAccessor model: aModel.
 ]
 
+{ #category : 'accessing - attribute' }
+LuiModelWidget >> onChange [
+	^ self attributes onChange
+]
+
+{ #category : 'accessing - attribute' }
+LuiModelWidget >> onChange: anObject [
+	^ self attributes onChange: anObject
+]
+
+{ #category : 'accessing - attribute' }
+LuiModelWidget >> onInvalid [
+	^ self attributes onInvalid
+]
+
+{ #category : 'accessing - attribute' }
+LuiModelWidget >> onInvalid: anObject [
+	^ self attributes onInvalid: anObject
+]
+
 { #category : 'testing' }
 LuiModelWidget >> parentComponentCanHandleError [
 	self parentComponent ifNil: [ ^ false ].

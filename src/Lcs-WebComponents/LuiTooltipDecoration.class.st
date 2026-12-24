@@ -1,8 +1,9 @@
 Class {
 	#name : 'LuiTooltipDecoration',
 	#superclass : 'LuiComponentDecoration',
-	#category : 'Lcs-WebComponents',
-	#package : 'Lcs-WebComponents'
+	#category : 'Lcs-WebComponents-Decorations',
+	#package : 'Lcs-WebComponents',
+	#tag : 'Decorations'
 }
 
 { #category : 'generated method' }

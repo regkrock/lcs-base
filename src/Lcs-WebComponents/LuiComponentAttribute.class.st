@@ -122,6 +122,11 @@ LuiComponentAttribute >> parent: anObject [
 	parent := anObject
 ]
 
+{ #category : 'accessing' }
+LuiComponentAttribute >> parentComponent [
+	^ self parent parentComponent
+]
+
 { #category : 'rendering' }
 LuiComponentAttribute >> renderOnTag: aTagBrush [
 	self tagAttributeSetterSelector = #attributeAt:put:

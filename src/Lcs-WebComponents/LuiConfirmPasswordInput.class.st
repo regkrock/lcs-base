@@ -6,6 +6,29 @@ Class {
 	#tag : 'Widgets'
 }
 
+{ #category : 'rendering' }
+LuiConfirmPasswordInput >> errorMessageComponentId [
+	^ self errorMessageComponent
+		ifNil: [ '<no errorMessageComponent>' ]
+		ifNotNil: [ :e | e componentId ]
+]
+
+{ #category : 'initialize' }
+LuiConfirmPasswordInput >> initialize [
+	super initialize.
+	self
+		onChange: (
+			(LuiMatchInputsScript newOn: self)
+				firstId: [ self passwordInputComponentId ];
+				secondId: [ self componentId ];
+				errorId: [ self errorMessageComponentId ];
+				errorMessage: self inputErrorMessage;
+				yourself).
+	self onInvalid: (
+		(LuiPreventInputScript newOn: self))
+			
+]
+
 { #category : 'error messages' }
 LuiConfirmPasswordInput >> inputErrorMessage [
 	^ 'The passwords do not match'
@@ -13,24 +36,15 @@ LuiConfirmPasswordInput >> inputErrorMessage [
 
 { #category : 'rendering' }
 LuiConfirmPasswordInput >> passwordInputComponentId [
-	^ self parentComponent passwordInputComponent componentId
+	^ (self parentComponent respondsTo: #passwordInputComponent)
+		ifTrue: [ self parentComponent componentId]
+		ifFalse: ['<no passwordInputComponent>' ]
 ]
 
 { #category : 'rendering' }
 LuiConfirmPasswordInput >> renderComponentOn: html [
-    | validateScript |
-    validateScript := LuiMatchInputsScript new
-        firstId: self passwordInputComponentId;
-        secondId: self componentId;
-        errorId: self errorMessageComponent componentId;
-        errorMessage: self inputErrorMessage;
-        html: html;
-        yourself.
 	html passwordInput
 		addCommonAttributes: self;
-		"onChange: (self handleCallbackAndRenderDependents: html);"
-		onChange: validateScript;
 		callback: [ :value | self handleCallbackValue: value ];
-		"onInvalid: self preventDefaultAndShowError;"
 		value: self displayValue
 ]

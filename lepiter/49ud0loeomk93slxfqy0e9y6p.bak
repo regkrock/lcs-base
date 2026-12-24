@@ -113,7 +113,7 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2026-12-07T12:07:29.927323-05:00"
+												"dateAndTimeString" : "2026-12-23T11:16:34.387985-05:00"
 											}
 										},
 										"uid" : {
@@ -448,6 +448,77 @@
 											"uidString" : "wydYA6u1SSOJW3CMPIJEgw=="
 										},
 										"code" : "builderJob installCode. "
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-23T11:17:34.821132-05:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-23T11:17:52.73011-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "Vtkyi8JpSC69bGL44pSi+A=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "#3) Building a Javascript attribute "
+									},
+									{
+										"__type" : "pharoSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-23T11:17:59.282437-05:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-23T16:51:37.827441-05:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "ktAkqk2jR/i73GojdPNblA=="
+										},
+										"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'OnInvalid:';\r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiModelWidget name; \"Control scope\"\r\t\tcomponentAttributesClassName: LuiModelWidgetAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
 									}
 								]
 							},
@@ -549,14 +620,14 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2026-12-04T14:58:22.308939-05:00"
+												"dateAndTimeString" : "2026-12-21T14:57:20.652028-05:00"
 											}
 										},
 										"uid" : {
 											"__type" : "uid",
 											"uidString" : "G91VYTC+SROQyjD2zeFt7Q=="
 										},
-										"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'AriaLabel';\r\t\tattributeName: 'arial-label';\r\t\ttagAttributeSetterSelector: #attributeAt:put:; \r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiComponentAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
+										"code" : "\tbuilderJob := LcsCompenentAttributeBuilderJob new.\r\tbuilderJob\r\t\tclassPrefix: 'Lui';\r\t\tcreateForRootName: 'PopoverTarget';\r\t\tattributeName: 'popovertarget';\r\t\ttagAttributeSetterSelector: #attributeAt:put:; \r\t\tinstallNewClassesInPackageNamed: 'Lcs-WebComponents' tag: 'Attributes';\r\t\tcomponentClassName: LuiComponent name; \"Control scope of components that can use this\"\r\t\tcomponentAttributesClassName: LuiComponentAttributes name. \"Curresponding attributes collection\"\r\tbuilderJob buildJobSteps.\r\t^ builderJob"
 									}
 								]
 							},

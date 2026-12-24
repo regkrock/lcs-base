@@ -828,10 +828,6 @@ LuiComponent >> renderExample [
 { #category : 'gt - views' }
 LuiComponent >> renderExample: aBlock [
 	| html |
-	"html := [ WAHtmlCanvas builder
-		fullDocument: false;
-		rootBlock: aBlock;
-		render: aBlock ] on: Error do: [ :s | s return: 'Cannot render form because of callbacks' ]."
 	html := WAHtmlCanvas builder
 		fullDocument: false;
 		rootBlock: aBlock;

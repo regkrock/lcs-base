@@ -1,6 +1,6 @@
 Class {
 	#name : 'LuiMatchInputsScript',
-	#superclass : 'JSObject',
+	#superclass : 'LuiJSObject',
 	#instVars : [
 		'firstId',
 		'secondId',
@@ -45,7 +45,7 @@ LuiMatchInputsScript >> firstId: anObject [
 
 { #category : 'private' }
 LuiMatchInputsScript >> hideError: aJSsCanvas [
-	^ (aJSsCanvas jQuery id: self errorId)
+	^ (aJSsCanvas jQuery id: self errorId value)
 		addClass: self hideErrorMessageCssClass;
 		removeClass: self showErrorMessageCssClass;
 		text: '';
@@ -71,18 +71,18 @@ LuiMatchInputsScript >> html: anObject [
 LuiMatchInputsScript >> javascriptContentOn: aJsCanvas [
     aJsCanvas
         javascript: 'var p1 = document.getElementById(';
-        render: firstId;
+        javascript: ((self firstId value) ifNil: [ 'missing']);
         javascript: '); var p2 = document.getElementById(';
-        render: secondId;
+        javascript: ((self secondId value) ifNil: [ 'missing']);
         javascript: '); if (p1.value !== p2.value) { p2.setCustomValidity(';
-        render: self errorMessage;
+        javascript: self errorMessage value;
         javascript: '); ';
         render: (self showError: aJsCanvas);
         javascript: '} else { p2.setCustomValidity(""); ';
         render: (self hideError: aJsCanvas);
         javascript: '; }';
         javascript: 'document.getElementById(';
-        render: secondId;
+        javascript: ((self secondId value) ifNil: [ 'missing']);
         javascript: ').checkValidity()'
 ]
 
@@ -98,7 +98,7 @@ LuiMatchInputsScript >> secondId: anObject [
 
 { #category : 'private' }
 LuiMatchInputsScript >> showError: aJSsCanvas [
-	^ (aJSsCanvas jQuery id: self errorId)
+	^ (aJSsCanvas jQuery id: self errorId value)
 		addClass: self showErrorMessageCssClass;
 		removeClass: self hideErrorMessageCssClass;
 		text: self errorMessage;
