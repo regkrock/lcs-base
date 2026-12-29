@@ -7,11 +7,43 @@ Class {
 }
 
 { #category : 'examples' }
+LuiPasswordInputExamples >> componentWithCurrentPasswordAutoComplete [
+	<gtExample>
+	| component |
+	component := self componentWithoutAutocomplete.
+	component beCurrentPasswordAutocomplete.
+	self assert: component autocomplete equals: 'current-password'.
+	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="current-password" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
+	^ component
+]
+
+{ #category : 'examples' }
+LuiPasswordInputExamples >> componentWithNewPasswordAutoComplete [
+	<gtExample>
+	| component |
+	component := self componentWithCurrentPasswordAutoComplete.
+	component beNewPasswordAutocomplete.
+	self assert: component autocomplete equals: 'new-password'.
+	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="new-password" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
+	^ component
+]
+
+{ #category : 'examples' }
+LuiPasswordInputExamples >> componentWithoutAutocomplete [
+	<gtExample>
+	| component |
+	component := self newComponent.
+	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
+	self assert: component autocomplete equals: nil.
+	^ component
+]
+
+{ #category : 'examples' }
 LuiPasswordInputExamples >> newComponent [
 	<gtExample>
 	| component |
 	component := LuiPasswordInput named: 'xxxx'.
-	LuiDiv new addComponent: component.
+	self wrapComponent: component.
 	self assert: component hasNoComponents.
 	self assert: component componentName equals: 'xxxx'.
 	self assert: component cssClassesString equals: 'inputField'.
@@ -21,15 +53,10 @@ LuiPasswordInputExamples >> newComponent [
 	self assert: component displayValue equals: ''.
 	self assert: (component componentDecorations hasNoDependentComponent). 
 	self assert: component autocomplete isNil.
-	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" class="inputField" name="1" onchange="if(document.getElementById(176282330).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
-	component beCurrentPasswordAutocomplete.
-	self assert: component autocomplete equals: 'current-password'.
-	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="current-password" class="inputField" name="1" onchange="if(document.getElementById(176282330).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
-	component beNewPasswordAutocomplete.
-	self assert: component autocomplete equals: 'new-password'.
-	self assertRendered: component equals: '<input id="176282330" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="new-password" class="inputField" name="1" onchange="if(document.getElementById(176282330).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#176282330&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
-	component beNoAutocomplete.
 	self assert: component autocomplete equals: nil.
+	"self assert: component onChange class equals:  LuiJSPasswordOnChangeFunction."
+	"self assert: component onChange parentComponent equals: component."
+	self deny: component hasDependentComponents.
 	^ component
 ]
 
@@ -60,4 +87,20 @@ LuiPasswordInputExamples >> newComponentOnSlot [
 	self assert: component displayValue equals: ''.
 
 	^ component
+]
+
+{ #category : 'examples' }
+LuiPasswordInputExamples >> renderedNewComponent [
+	<gtExample>
+	| component |
+	component := self newComponent.
+	self
+		assertRendered: component
+		equals: self renderedWithJSPasswordOnChangeFunctionHtml.
+	^ component
+]
+
+{ #category : 'examples' }
+LuiPasswordInputExamples >> renderedWithJSPasswordOnChangeFunctionHtml [
+	^ '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" name="1" oninvalid="event.preventDefault();$(&quot;missing&quot;).text(&quot;In error - needs to be implemented in more detail&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);" class="inputField" onchange="$(&quot;#missing&quot;).val(&quot;&quot;).removeClass(&quot;showErrorMessage&quot;).addClass(&quot;hideErrorMessage&quot;)$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})if(document.getElementById(183886232).checkValidity()){$.ajax()}" value="" type="password"/>'
 ]

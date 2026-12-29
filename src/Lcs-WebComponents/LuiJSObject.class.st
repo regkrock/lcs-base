@@ -22,7 +22,7 @@ LuiJSObject >> gtRenderedFor: aView [
 	^ aView textEditor
 		title: 'HTML';
 		priority: 80;
-		text: [ self renderedJavascript ];
+		text: [ "self renderedJavascript" ];
 		actionUpdateButton
 ]
 

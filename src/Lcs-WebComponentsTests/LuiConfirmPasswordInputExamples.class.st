@@ -62,13 +62,13 @@ LuiConfirmPasswordInputExamples >> newComponentOnSlot [
 	self assert: component attributes hasOnChangeAttribute. 
 	self assert: component attributes onChangeAttribute class equals: LuiOnChangeAttribute. 
 	self assert: component attributes onChangeAttribute parentComponent equals: component.
-	self assert: component onChange class equals: LuiMatchInputsScript.
+	self assert: component onChange class equals: LuiJSMatchInputsScript.
 	self assert: component onChange parentComponent equals: component.
 
 	self assert: component attributes hasOnInvalidAttribute. 
 	self assert: component attributes onInvalidAttribute class equals: LuiOnInvalidAttribute. 
 	self assert: component attributes onInvalidAttribute parentComponent equals: component.
-	self assert: component onInvalid class equals: LuiPreventInputScript.
+	self assert: component onInvalid class equals: LuiJSCheckValidityFunction.
 	self assert: component onInvalid parentComponent equals: component.
 	
 	self assertRendered: component equals: self newComponentOnSlotHtml.

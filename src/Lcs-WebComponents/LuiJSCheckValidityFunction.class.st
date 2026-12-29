@@ -1,5 +1,5 @@
 Class {
-	#name : 'LuiPreventInputScript',
+	#name : 'LuiJSCheckValidityFunction',
 	#superclass : 'LuiJSObject',
 	#instVars : [
 		'',
@@ -12,27 +12,27 @@ Class {
 }
 
 { #category : 'accessing' }
-LuiPreventInputScript >> errorId [
+LuiJSCheckValidityFunction >> errorId [
 	^ errorId
 ]
 
 { #category : 'accessing' }
-LuiPreventInputScript >> errorId: anObject [
+LuiJSCheckValidityFunction >> errorId: anObject [
 	errorId := anObject
 ]
 
 { #category : 'accessing' }
-LuiPreventInputScript >> errorMessage [
+LuiJSCheckValidityFunction >> errorMessage [
 	^ errorMessage ifNil: ['Passwords do not match']
 ]
 
 { #category : 'accessing' }
-LuiPreventInputScript >> errorMessage: aString [
+LuiJSCheckValidityFunction >> errorMessage: aString [
 	errorMessage := aString
 ]
 
 { #category : 'js instance' }
-LuiPreventInputScript >> hideError: aJSsCanvas [
+LuiJSCheckValidityFunction >> hideError: aJSsCanvas [
 	^ (aJSsCanvas jQuery id: self errorId value)
 		addClass: self hideErrorMessageCssClass;
 		removeClass: self showErrorMessageCssClass;
@@ -41,12 +41,12 @@ LuiPreventInputScript >> hideError: aJSsCanvas [
 ]
 
 { #category : 'css' }
-LuiPreventInputScript >> hideErrorMessageCssClass [
+LuiJSCheckValidityFunction >> hideErrorMessageCssClass [
 	^ LuiCssClassesMap / #hideErrorMessage
 ]
 
 { #category : 'rendering' }
-LuiPreventInputScript >> javascriptContentOn: aJsCanvas [
+LuiJSCheckValidityFunction >> javascriptContentOn: aJsCanvas [
     aJsCanvas
         javascript: 'event.preventDefault();';
         javascript: '$("';
@@ -61,7 +61,7 @@ LuiPreventInputScript >> javascriptContentOn: aJsCanvas [
 ]
 
 { #category : 'js instance' }
-LuiPreventInputScript >> showError: aJSsCanvas [
+LuiJSCheckValidityFunction >> showError: aJSsCanvas [
 	^ (aJSsCanvas jQuery id: self errorId value)
 		addClass: self showErrorMessageCssClass;
 		removeClass: self hideErrorMessageCssClass;
@@ -70,6 +70,6 @@ LuiPreventInputScript >> showError: aJSsCanvas [
 ]
 
 { #category : 'css' }
-LuiPreventInputScript >> showErrorMessageCssClass [
+LuiJSCheckValidityFunction >> showErrorMessageCssClass [
 	^ LuiCssClassesMap / #showErrorMessage
 ]

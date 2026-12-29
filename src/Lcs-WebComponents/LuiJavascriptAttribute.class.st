@@ -1,6 +1,9 @@
 Class {
 	#name : 'LuiJavascriptAttribute',
 	#superclass : 'LuiComponentAttribute',
+	#instVars : [
+		'html'
+	],
 	#category : 'Lcs-WebComponents-Attributes',
 	#package : 'Lcs-WebComponents',
 	#tag : 'Attributes'
@@ -16,6 +19,22 @@ LuiJavascriptAttribute >> gtRenderedFor: aView [
 				expandMacrosWith: self attributeName
 				with: self renderedJavascript ];
 		actionUpdateButton	"styler: Gt4XMLStyler new;"
+]
+
+{ #category : 'accessing' }
+LuiJavascriptAttribute >> html [
+	^ html
+]
+
+{ #category : 'accessing' }
+LuiJavascriptAttribute >> html: anObject [
+	html := anObject
+]
+
+{ #category : 'rendering' }
+LuiJavascriptAttribute >> renderOnTag: aTagBrush [
+	self html: aTagBrush.
+	super renderOnTag: aTagBrush
 ]
 
 { #category : 'gt views' }

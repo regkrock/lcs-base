@@ -18,14 +18,12 @@ LuiConfirmPasswordInput >> initialize [
 	super initialize.
 	self
 		onChange: (
-			(LuiMatchInputsScript newOn: self)
+			(LuiJSMatchInputsScript newOn: self)
 				firstId: [ self passwordInputComponentId ];
 				secondId: [ self componentId ];
 				errorId: [ self errorMessageComponentId ];
 				errorMessage: self inputErrorMessage;
-				yourself).
-	self onInvalid: (
-		(LuiPreventInputScript newOn: self))
+				yourself)
 			
 ]
 

@@ -1,5 +1,5 @@
 Class {
-	#name : 'LuiMatchInputsScript',
+	#name : 'LuiJSMatchInputsScript',
 	#superclass : 'LuiJSObject',
 	#instVars : [
 		'firstId',
@@ -14,37 +14,37 @@ Class {
 }
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> errorId [
+LuiJSMatchInputsScript >> errorId [
 	^ errorId
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> errorId: anObject [
+LuiJSMatchInputsScript >> errorId: anObject [
 	errorId := anObject
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> errorMessage [
+LuiJSMatchInputsScript >> errorMessage [
 	^ errorMessage ifNil: ['Passwords do not match']
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> errorMessage: aString [
+LuiJSMatchInputsScript >> errorMessage: aString [
 	errorMessage := aString
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> firstId [
+LuiJSMatchInputsScript >> firstId [
 	^ firstId
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> firstId: anObject [
+LuiJSMatchInputsScript >> firstId: anObject [
 	firstId := anObject
 ]
 
 { #category : 'private' }
-LuiMatchInputsScript >> hideError: aJSsCanvas [
+LuiJSMatchInputsScript >> hideError: aJSsCanvas [
 	^ (aJSsCanvas jQuery id: self errorId value)
 		addClass: self hideErrorMessageCssClass;
 		removeClass: self showErrorMessageCssClass;
@@ -53,22 +53,22 @@ LuiMatchInputsScript >> hideError: aJSsCanvas [
 ]
 
 { #category : 'private' }
-LuiMatchInputsScript >> hideErrorMessageCssClass [
+LuiJSMatchInputsScript >> hideErrorMessageCssClass [
 	^ LuiCssClassesMap / #hideErrorMessage
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> html [
+LuiJSMatchInputsScript >> html [
 	^ html
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> html: anObject [
+LuiJSMatchInputsScript >> html: anObject [
 	html := anObject
 ]
 
 { #category : 'rendering' }
-LuiMatchInputsScript >> javascriptContentOn: aJsCanvas [
+LuiJSMatchInputsScript >> javascriptContentOn: aJsCanvas [
     aJsCanvas
         javascript: 'var p1 = document.getElementById(';
         javascript: ((self firstId value) ifNil: [ 'missing']);
@@ -87,17 +87,17 @@ LuiMatchInputsScript >> javascriptContentOn: aJsCanvas [
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> secondId [
+LuiJSMatchInputsScript >> secondId [
 	^ secondId
 ]
 
 { #category : 'accessing' }
-LuiMatchInputsScript >> secondId: anObject [
+LuiJSMatchInputsScript >> secondId: anObject [
 	secondId := anObject
 ]
 
 { #category : 'private' }
-LuiMatchInputsScript >> showError: aJSsCanvas [
+LuiJSMatchInputsScript >> showError: aJSsCanvas [
 	^ (aJSsCanvas jQuery id: self errorId value)
 		addClass: self showErrorMessageCssClass;
 		removeClass: self hideErrorMessageCssClass;
@@ -106,6 +106,6 @@ LuiMatchInputsScript >> showError: aJSsCanvas [
 ]
 
 { #category : 'private' }
-LuiMatchInputsScript >> showErrorMessageCssClass [
+LuiJSMatchInputsScript >> showErrorMessageCssClass [
 	^ LuiCssClassesMap / #showErrorMessage
 ]

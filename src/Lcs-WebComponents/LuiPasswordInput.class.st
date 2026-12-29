@@ -24,7 +24,9 @@ LuiPasswordInput >> gtViewBaseTagName [
 { #category : 'initialize' }
 LuiPasswordInput >> initialize [
 	super initialize.
-	self removeDependentComponent: self
+	self removeDependentComponent: self.
+	self onInvalid: (LuiJSCheckValidityFunction newOn: self).
+	self onChange: (LuiJSPasswordOnChangeFunction newOn: self)
 ]
 
 { #category : 'rendering' }
@@ -32,6 +34,5 @@ LuiPasswordInput >> renderComponentOn: html [
 	html passwordInput
 		addCommonAttributes: self;
 		onChange: (self handleCallbackAndRenderDependents: html);
-		onInvalid: self preventDefaultAndShowError;
 		value: self displayValue
 ]

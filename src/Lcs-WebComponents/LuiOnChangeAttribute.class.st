@@ -13,9 +13,7 @@ LuiOnChangeAttribute class >> attributeName [
 
 { #category : 'rendering' }
 LuiOnChangeAttribute >> attributeObjectForTag: aTagBrush [
-	^ self cachedValue 
-		html: aTagBrush;
-		yourself
+	^ self cachedValue
 ]
 
 { #category : 'generated method' }

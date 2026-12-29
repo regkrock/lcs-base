@@ -135,7 +135,7 @@ LuiModelWidget >> checkValidityFunction [
 { #category : 'rendering' }
 LuiModelWidget >> clearAndHideErrorMessage: aJSScript [
 	^ (aJSScript jQuery id: self errorMessageId)
-		html: '';
+		value: '';
 		removeClass: LuiCssClassesMap / #showErrorMessage;
 		addClass: LuiCssClassesMap / #hideErrorMessage
 ]
@@ -170,7 +170,7 @@ LuiModelWidget >> errorMessageComponent [
 
 { #category : 'rendering' }
 LuiModelWidget >> errorMessageId [
-	^ self errorMessageComponent componentId
+	^ (self errorMessageComponent ifNil: [ ^ 'missingErrorMessageId' ]) componentId
 ]
 
 { #category : 'rendering' }
@@ -184,8 +184,8 @@ LuiModelWidget >> handleCallbackAndRenderDependents: html [
 		script: [ :s | s << (self clearAndHideErrorMessage: s) ];
 		callback: [ :value | self handleCallbackValue: value ]
 			value: (html jQuery id: self componentId) value;
-		lcsOnSuccess: (self renderDependentComponentsOn: html);
-		lcsCondition: self checkValidityFunction
+		onSuccess: (self renderDependentComponentsOn: html);
+		condition: self checkValidityFunction
 ]
 
 { #category : 'callbacks' }

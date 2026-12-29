@@ -11,6 +11,11 @@ LuiOnInvalidAttribute class >> attributeName [
 	^ #onInvalid
 ]
 
+{ #category : 'rendering' }
+LuiOnInvalidAttribute >> attributeObjectForTag: aTagBrush [
+	^ self cachedValue
+]
+
 { #category : 'generated method' }
 LuiOnInvalidAttribute >> onInvalid [
 	^ self cachedValue
