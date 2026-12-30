@@ -13,7 +13,7 @@ LuiPasswordInputExamples >> componentWithCurrentPasswordAutoComplete [
 	component := self componentWithoutAutocomplete.
 	component beCurrentPasswordAutocomplete.
 	self assert: component autocomplete equals: 'current-password'.
-	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="current-password" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
+	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" name="1" autocomplete="current-password" class="inputField" onchange="if(document.getElementById(&quot;183886232&quot;).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
 	^ component
 ]
 
@@ -24,7 +24,7 @@ LuiPasswordInputExamples >> componentWithNewPasswordAutoComplete [
 	component := self componentWithCurrentPasswordAutoComplete.
 	component beNewPasswordAutocomplete.
 	self assert: component autocomplete equals: 'new-password'.
-	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" autocomplete="new-password" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
+	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" name="1" autocomplete="new-password" class="inputField" onchange="if(document.getElementById(&quot;183886232&quot;).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
 	^ component
 ]
 
@@ -33,8 +33,9 @@ LuiPasswordInputExamples >> componentWithoutAutocomplete [
 	<gtExample>
 	| component |
 	component := self newComponent.
-	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" class="inputField" name="1" onchange="if(document.getElementById(183886232).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;2&quot;,&quot;3=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'.
-	self assert: component autocomplete equals: nil.
+	component attributes removeAttributeKey: 'onInvalid'.
+	self assertRendered: component equals: '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" name="1" class="inputField" onchange="if(document.getElementById(&quot;183886232&quot;).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'. 
+	self assert: component autocomplete equals: nil. 
 	^ component
 ]
 
@@ -54,8 +55,9 @@ LuiPasswordInputExamples >> newComponent [
 	self assert: (component componentDecorations hasNoDependentComponent). 
 	self assert: component autocomplete isNil.
 	self assert: component autocomplete equals: nil.
-	"self assert: component onChange class equals:  LuiJSPasswordOnChangeFunction."
-	"self assert: component onChange parentComponent equals: component."
+	component attributes hasOnChangeAttribute ifTrue: [
+		self assert: component onChange class equals:  LuiJSPasswordOnChangeFunction.
+		self assert: component onChange parentComponent equals: component].
 	self deny: component hasDependentComponents.
 	^ component
 ]
@@ -90,6 +92,19 @@ LuiPasswordInputExamples >> newComponentOnSlot [
 ]
 
 { #category : 'examples' }
+LuiPasswordInputExamples >> onChangeJavasscript [
+	<gtExample>
+	| component jsObject |
+	component := LuiPasswordInput named: 'xxxx'.
+	self wrapComponent: component.
+	self assert: component hasNoComponents.
+	jsObject := component onChange.
+	self assert: jsObject class equals: LuiJSPasswordOnChangeFunction.
+	self assert: jsObject renderedJavascript  equals: 'if(document.getElementById("183886232").checkValidity()){$.ajax({"dataType":"script","url":"/","data":["1","2="+encodeURIComponent($("#183886232").val())].join("&")})}'.
+	^ jsObject
+]
+
+{ #category : 'examples' }
 LuiPasswordInputExamples >> renderedNewComponent [
 	<gtExample>
 	| component |
@@ -100,7 +115,7 @@ LuiPasswordInputExamples >> renderedNewComponent [
 	^ component
 ]
 
-{ #category : 'examples' }
+{ #category : 'html' }
 LuiPasswordInputExamples >> renderedWithJSPasswordOnChangeFunctionHtml [
-	^ '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" name="1" oninvalid="event.preventDefault();$(&quot;missing&quot;).text(&quot;In error - needs to be implemented in more detail&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);" class="inputField" onchange="$(&quot;#missing&quot;).val(&quot;&quot;).removeClass(&quot;showErrorMessage&quot;).addClass(&quot;hideErrorMessage&quot;)$.ajax({&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})if(document.getElementById(183886232).checkValidity()){$.ajax()}" value="" type="password"/>'
+	^ '<input id="183886232" data-name="xxxx" data-StClass="LuiPasswordInput" name="1" oninvalid="event.preventDefault();$(&quot;missingErrorMessageId&quot;).text(&quot;In error - needs to be implemented in more detail&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);" class="inputField" onchange="if(document.getElementById(&quot;183886232&quot;).checkValidity()){$.ajax({&quot;dataType&quot;:&quot;script&quot;,&quot;url&quot;:&quot;/&quot;,&quot;data&quot;:[&quot;1&quot;,&quot;2=&quot;+encodeURIComponent($(&quot;#183886232&quot;).val())].join(&quot;&amp;&quot;)})}" value="" type="password"/>'
 ]

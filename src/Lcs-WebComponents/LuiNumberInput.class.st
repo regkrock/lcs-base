@@ -15,7 +15,11 @@ LuiNumberInput >> gtViewBaseTagName [
 LuiNumberInput >> initialize [
 	super initialize.
 	self codec: LuiNumberCodec new.
-	"self beNotRerendered"
+	self onInvalid: (LuiJSCheckValidityFunction newOn: self).
+	self onChange: (LuiJSPasswordOnChangeFunction newOn: self).
+	self outsideOfRangeErrorMessage: 'The entered value is not in the range of <1s> to <2s>'.
+	self lessThanMinimumErrorMessage: 'The entered value is less than <1s>'.
+	self greaterThanMaximumErrorMessage: 'The entered value is greater than <1s>'
 ]
 
 { #category : 'initialize' }
@@ -32,6 +36,5 @@ LuiNumberInput >> initializeOnSlot: aSlotDefinition model: aModel componentName:
 LuiNumberInput >> renderComponentOn: html [
 	html numberInput
 		addCommonAttributes: self;
-		onChange: (self handleCallbackAndRenderDependents: html);
 		value: self displayValue
 ]

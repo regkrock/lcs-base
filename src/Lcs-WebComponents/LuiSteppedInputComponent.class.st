@@ -27,6 +27,11 @@ LuiSteppedInputComponent >> greaterThanMaximumErrorMessage [
 ]
 
 { #category : 'error messages' }
+LuiSteppedInputComponent >> greaterThanMaximumErrorMessage: aString [
+	^ self componentDecorations greaterThanMaximumErrorMessage: aString
+]
+
+{ #category : 'error messages' }
 LuiSteppedInputComponent >> inputErrorMessage [
 	(self min isNil and: [ self max isNil ]) ifTrue: [ ^ '' ].
 	self max isNil
@@ -43,6 +48,11 @@ LuiSteppedInputComponent >> lessThanMinimumErrorMessage [
 	^ self componentDecorations lessThanMinimumErrorMessage
 ]
 
+{ #category : 'error messages' }
+LuiSteppedInputComponent >> lessThanMinimumErrorMessage: aString [
+	^ self componentDecorations lessThanMinimumErrorMessage: aString
+]
+
 { #category : 'attributes - accessing' }
 LuiSteppedInputComponent >> max [
 	^ self attributes max
@@ -55,7 +65,7 @@ LuiSteppedInputComponent >> max: anInteger [
 
 { #category : 'rendering' }
 LuiSteppedInputComponent >> maxString [
-	^ (self max ifNil: [ ^ '<missing minimum date>']) yyyymmdd
+	^ (self max ifNil: [ ^ 'maxIsNil']) asString
 ]
 
 { #category : 'attributes - accessing' }
@@ -70,12 +80,17 @@ LuiSteppedInputComponent >> min: anInteger [
 
 { #category : 'rendering' }
 LuiSteppedInputComponent >> minString [
-	^ (self min ifNil: [ ^ '<missing minimum date>']) yyyymmdd
+	^ (self min ifNil: [ ^ 'minIsNil']) asString
 ]
 
 { #category : 'error messages' }
 LuiSteppedInputComponent >> outsideOfRangeErrorMessage [
 	^ self componentDecorations outsideOfRangeErrorMessage
+]
+
+{ #category : 'error messages' }
+LuiSteppedInputComponent >> outsideOfRangeErrorMessage: aString [
+	^ self componentDecorations outsideOfRangeErrorMessage: aString
 ]
 
 { #category : 'attributes   - accessing' }

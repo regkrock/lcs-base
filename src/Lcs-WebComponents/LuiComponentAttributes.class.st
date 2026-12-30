@@ -657,9 +657,8 @@ LuiComponentAttributes >> renderAttributesOnTag: aTagBrush [
 		id: self parentComponent componentId;
 		dataName: self parentComponent componentName;
 		dataStClass: self parentComponent.
-	self attributes do: [ :eachaAtribute | 
-			eachaAtribute cachedValue ifNotNil: [ :object |
-				eachaAtribute renderOnTag: aTagBrush ] ]
+	self attributesWithNonNilCachedValue do: [ :eachaAtribute | 
+			eachaAtribute renderOnTag: aTagBrush ]
 ]
 
 { #category : 'attributes' }

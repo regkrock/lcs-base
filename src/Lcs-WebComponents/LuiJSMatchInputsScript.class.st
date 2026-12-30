@@ -2,10 +2,7 @@ Class {
 	#name : 'LuiJSMatchInputsScript',
 	#superclass : 'LuiJSObject',
 	#instVars : [
-		'firstId',
-		'secondId',
-		'errorId',
-		'html',
+		'',
 		'errorMessage'
 	],
 	#category : 'Lcs-WebComponents-Javascript',
@@ -14,18 +11,8 @@ Class {
 }
 
 { #category : 'accessing' }
-LuiJSMatchInputsScript >> errorId [
-	^ errorId
-]
-
-{ #category : 'accessing' }
-LuiJSMatchInputsScript >> errorId: anObject [
-	errorId := anObject
-]
-
-{ #category : 'accessing' }
 LuiJSMatchInputsScript >> errorMessage [
-	^ errorMessage ifNil: ['Passwords do not match']
+	^ errorMessage ifNil: [ errorMessage := self inputErrorMessage ]
 ]
 
 { #category : 'accessing' }
@@ -33,79 +20,59 @@ LuiJSMatchInputsScript >> errorMessage: aString [
 	errorMessage := aString
 ]
 
-{ #category : 'accessing' }
-LuiJSMatchInputsScript >> firstId [
-	^ firstId
-]
-
-{ #category : 'accessing' }
-LuiJSMatchInputsScript >> firstId: anObject [
-	firstId := anObject
-]
-
-{ #category : 'private' }
+{ #category : 'rendering' }
 LuiJSMatchInputsScript >> hideError: aJSsCanvas [
-	^ (aJSsCanvas jQuery id: self errorId value)
+	^ (aJSsCanvas jQuery id: self errorMessageId)
+		text: '';
 		addClass: self hideErrorMessageCssClass;
 		removeClass: self showErrorMessageCssClass;
-		text: '';
 		yourself
 ]
 
-{ #category : 'private' }
+{ #category : 'css' }
 LuiJSMatchInputsScript >> hideErrorMessageCssClass [
 	^ LuiCssClassesMap / #hideErrorMessage
 ]
 
 { #category : 'accessing' }
-LuiJSMatchInputsScript >> html [
-	^ html
-]
-
-{ #category : 'accessing' }
-LuiJSMatchInputsScript >> html: anObject [
-	html := anObject
+LuiJSMatchInputsScript >> inputErrorMessage [
+	^ (self parentComponent ifNil: [ ^ 'missingInputErrorMessage' ]) inputErrorMessage
 ]
 
 { #category : 'rendering' }
 LuiJSMatchInputsScript >> javascriptContentOn: aJsCanvas [
     aJsCanvas
         javascript: 'var p1 = document.getElementById(';
-        javascript: ((self firstId value) ifNil: [ 'missing']);
+        javascript: self passwordInputId;
         javascript: '); var p2 = document.getElementById(';
-        javascript: ((self secondId value) ifNil: [ 'missing']);
+        javascript: self parentComponentId;
         javascript: '); if (p1.value !== p2.value) { p2.setCustomValidity(';
-        javascript: self errorMessage value;
+        javascript: self errorMessage;
         javascript: '); ';
         render: (self showError: aJsCanvas);
         javascript: '} else { p2.setCustomValidity(""); ';
         render: (self hideError: aJsCanvas);
         javascript: '; }';
         javascript: 'document.getElementById(';
-        javascript: ((self secondId value) ifNil: [ 'missing']);
+        javascript: self parentComponentId;
         javascript: ').checkValidity()'
 ]
 
 { #category : 'accessing' }
-LuiJSMatchInputsScript >> secondId [
-	^ secondId
+LuiJSMatchInputsScript >> passwordInputId [
+	^ (self parentComponent ifNil: [ ^ 'missingPasswordInputId' ]) passwordInputId
 ]
 
-{ #category : 'accessing' }
-LuiJSMatchInputsScript >> secondId: anObject [
-	secondId := anObject
-]
-
-{ #category : 'private' }
+{ #category : 'rendering' }
 LuiJSMatchInputsScript >> showError: aJSsCanvas [
-	^ (aJSsCanvas jQuery id: self errorId value)
+	^ (aJSsCanvas jQuery id: self errorMessageId)
+		text: self errorMessage;
 		addClass: self showErrorMessageCssClass;
 		removeClass: self hideErrorMessageCssClass;
-		text: self errorMessage;
 		yourself
 ]
 
-{ #category : 'private' }
+{ #category : 'css' }
 LuiJSMatchInputsScript >> showErrorMessageCssClass [
 	^ LuiCssClassesMap / #showErrorMessage
 ]

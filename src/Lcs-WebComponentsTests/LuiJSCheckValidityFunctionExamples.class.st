@@ -6,16 +6,11 @@ Class {
 	#tag : 'Examples'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'examples' }
 LuiJSCheckValidityFunctionExamples >> newJSObject [
 	<gtExample>
-	| object user component |
-	self ensureCurrentSystemIsPrototypeSystem.
-	user := LcsUser new.
-	component := (LuiLabelWithInputComponent onSlotNamed: 'password' model: user)
-			beVerticalDisplay;
-			yourself.
-	object := LuiJSCheckValidityFunction newOn: LuiLabelWithInputComponent new.
-	self performExample: object.
+	| object |
+	object := LuiJSCheckValidityFunction new.
+	self assertRendered: object equals: 'event.preventDefault();$(&quot;missingErrorMessageId&quot;).text(&quot;missing error message&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);'.
 	^ object
 ]

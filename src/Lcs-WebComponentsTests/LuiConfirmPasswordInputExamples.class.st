@@ -28,9 +28,9 @@ LuiConfirmPasswordInputExamples >> newComponent [
 	^ component
 ]
 
-{ #category : 'examples' }
+{ #category : 'html' }
 LuiConfirmPasswordInputExamples >> newComponentHtml [
-	^ '<input id="183886232" data-name="xxxx" data-StClass="LuiConfirmPasswordInput" name="2" oninvalid="event.preventDefault();$(&quot;missing&quot;).text(&quot;The passwords do not match&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);" class="inputField" onchange="var p1 = document.getElementById(&lt;no passwordInputComponent&gt;); var p2 = document.getElementById(183886232); if (p1.value !== p2.value) { p2.setCustomValidity(The passwords do not match); $(&quot;#&lt;no errorMessageComponent&gt;&quot;).addClass(&quot;showErrorMessage&quot;).removeClass(&quot;hideErrorMessage&quot;).text(&quot;The passwords do not match&quot;)} else { p2.setCustomValidity(&quot;&quot;); $(&quot;#&lt;no errorMessageComponent&gt;&quot;).addClass(&quot;hideErrorMessage&quot;).removeClass(&quot;showErrorMessage&quot;).text(&quot;&quot;); }document.getElementById(183886232).checkValidity()" value="" type="password"/>'
+	^ '<input id="183886232" data-name="xxxx" data-StClass="LuiConfirmPasswordInput" name="2" oninvalid="event.preventDefault();$(&quot;missingErrorMessageId&quot;).text(&quot;The passwords do not match&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);" class="inputField" onchange="var p1 = document.getElementById(missingPasswordInputId); var p2 = document.getElementById(183886232); if (p1.value !== p2.value) { p2.setCustomValidity(The passwords do not match); $(&quot;#missingErrorMessageId&quot;).text(&quot;The passwords do not match&quot;).addClass(&quot;showErrorMessage&quot;).removeClass(&quot;hideErrorMessage&quot;)} else { p2.setCustomValidity(&quot;&quot;); $(&quot;#missingErrorMessageId&quot;).text(&quot;&quot;).addClass(&quot;hideErrorMessage&quot;).removeClass(&quot;showErrorMessage&quot;); }document.getElementById(183886232).checkValidity()" value="" type="password"/>'
 ]
 
 { #category : 'examples' }
@@ -76,9 +76,9 @@ LuiConfirmPasswordInputExamples >> newComponentOnSlot [
 	^ component
 ]
 
-{ #category : 'examples' }
+{ #category : 'html' }
 LuiConfirmPasswordInputExamples >> newComponentOnSlotHtml [
-	^ '<input data-name="password" data-StClass="LuiConfirmPasswordInput" placeholder="Password" required pattern="(?=.*\d)(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}" class="inputField" oninvalid="event.preventDefault();$(&quot;missing&quot;).text(&quot;The passwords do not match&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);" minlength="8" onchange="var p1 = document.getElementById(&lt;no passwordInputComponent&gt;); var p2 = document.getElementById(missing); if (p1.value !== p2.value) { p2.setCustomValidity(The passwords do not match); $(&quot;#&lt;no errorMessageComponent&gt;&quot;).addClass(&quot;showErrorMessage&quot;).removeClass(&quot;hideErrorMessage&quot;).text(&quot;The passwords do not match&quot;)} else { p2.setCustomValidity(&quot;&quot;); $(&quot;#&lt;no errorMessageComponent&gt;&quot;).addClass(&quot;hideErrorMessage&quot;).removeClass(&quot;showErrorMessage&quot;).text(&quot;&quot;); }document.getElementById(missing).checkValidity()" name="1" value="" type="password"/>'
+	^ '<input data-name="password" data-StClass="LuiConfirmPasswordInput" placeholder="Password" required pattern="(?=.*\d)(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}" class="inputField" oninvalid="event.preventDefault();$(&quot;missingErrorMessageId&quot;).text(&quot;The passwords do not match&quot;).removeClass(&quot;hideErrorMessage&quot;).addClass(&quot;showErrorMessage&quot;);" minlength="8" onchange="var p1 = document.getElementById(missingPasswordInputId); var p2 = document.getElementById(missingParentComponentId); if (p1.value !== p2.value) { p2.setCustomValidity(The passwords do not match); $(&quot;#missingErrorMessageId&quot;).text(&quot;The passwords do not match&quot;).addClass(&quot;showErrorMessage&quot;).removeClass(&quot;hideErrorMessage&quot;)} else { p2.setCustomValidity(&quot;&quot;); $(&quot;#missingErrorMessageId&quot;).text(&quot;&quot;).addClass(&quot;hideErrorMessage&quot;).removeClass(&quot;showErrorMessage&quot;); }document.getElementById(missingParentComponentId).checkValidity()" name="1" value="" type="password"/>'
 ]
 
 { #category : 'examples' }
@@ -89,7 +89,8 @@ LuiConfirmPasswordInputExamples >> onChangeJavasscript [
 	self wrapComponent: component.
 	self assert: component hasNoComponents.
 	jsObject := component onChange.
-	self assert: jsObject renderedJavascript  equals: 'var p1 = document.getElementById(<no passwordInputComponent>); var p2 = document.getElementById(183886232); if (p1.value !== p2.value) { p2.setCustomValidity(The passwords do not match); $("#<no errorMessageComponent>").addClass("showErrorMessage").removeClass("hideErrorMessage").text("The passwords do not match")} else { p2.setCustomValidity(""); $("#<no errorMessageComponent>").addClass("hideErrorMessage").removeClass("showErrorMessage").text(""); }document.getElementById(183886232).checkValidity()'.
+	self assert: jsObject class equals: LuiJSMatchInputsScript.
+	self assert: jsObject renderedJavascript  equals: 'var p1 = document.getElementById(missingPasswordInputId); var p2 = document.getElementById(183886232); if (p1.value !== p2.value) { p2.setCustomValidity(The passwords do not match); $("#missingErrorMessageId").text("The passwords do not match").addClass("showErrorMessage").removeClass("hideErrorMessage")} else { p2.setCustomValidity(""); $("#missingErrorMessageId").text("").addClass("hideErrorMessage").removeClass("showErrorMessage"); }document.getElementById(183886232).checkValidity()'.
 	^ jsObject
 ]
 
@@ -101,6 +102,6 @@ LuiConfirmPasswordInputExamples >> preventInputScript [
 	self wrapComponent: component.
 	self assert: component hasNoComponents.
 	jsObject := component onInvalid.
-	self assert: jsObject renderedJavascript  equals: 'event.preventDefault();$("missing").text("The passwords do not match").removeClass("hideErrorMessage").addClass("showErrorMessage");'.
+	self assert: jsObject renderedJavascript  equals: 'event.preventDefault();$("missingErrorMessageId").text("The passwords do not match").removeClass("hideErrorMessage").addClass("showErrorMessage");'.
 	^ jsObject
 ]

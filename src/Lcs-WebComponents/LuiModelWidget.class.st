@@ -135,7 +135,7 @@ LuiModelWidget >> checkValidityFunction [
 { #category : 'rendering' }
 LuiModelWidget >> clearAndHideErrorMessage: aJSScript [
 	^ (aJSScript jQuery id: self errorMessageId)
-		value: '';
+		text: '';
 		removeClass: LuiCssClassesMap / #showErrorMessage;
 		addClass: LuiCssClassesMap / #hideErrorMessage
 ]

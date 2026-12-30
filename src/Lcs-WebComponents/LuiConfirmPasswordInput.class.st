@@ -6,25 +6,10 @@ Class {
 	#tag : 'Widgets'
 }
 
-{ #category : 'rendering' }
-LuiConfirmPasswordInput >> errorMessageComponentId [
-	^ self errorMessageComponent
-		ifNil: [ '<no errorMessageComponent>' ]
-		ifNotNil: [ :e | e componentId ]
-]
-
 { #category : 'initialize' }
 LuiConfirmPasswordInput >> initialize [
 	super initialize.
-	self
-		onChange: (
-			(LuiJSMatchInputsScript newOn: self)
-				firstId: [ self passwordInputComponentId ];
-				secondId: [ self componentId ];
-				errorId: [ self errorMessageComponentId ];
-				errorMessage: self inputErrorMessage;
-				yourself)
-			
+	self onChange: (LuiJSMatchInputsScript newOn: self)
 ]
 
 { #category : 'error messages' }
@@ -33,10 +18,10 @@ LuiConfirmPasswordInput >> inputErrorMessage [
 ]
 
 { #category : 'rendering' }
-LuiConfirmPasswordInput >> passwordInputComponentId [
+LuiConfirmPasswordInput >> passwordInputId [
 	^ (self parentComponent respondsTo: #passwordInputComponent)
 		ifTrue: [ self parentComponent componentId]
-		ifFalse: ['<no passwordInputComponent>' ]
+		ifFalse: ['missingPasswordInputId' ]
 ]
 
 { #category : 'rendering' }

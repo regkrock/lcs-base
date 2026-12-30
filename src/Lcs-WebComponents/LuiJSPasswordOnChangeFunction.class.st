@@ -10,10 +10,21 @@ Class {
 }
 
 { #category : 'rendering' }
-LuiJSPasswordOnChangeFunction >> addRenderingOfComponent: aComponent to: aJSCanvas [
-	aJSCanvas
-		render: ((aJSCanvas jQuery id: aComponent parentComponentId) load
-				html: [ :html | aComponent parentComponent renderDetailsOn: html ])
+LuiJSPasswordOnChangeFunction >> addDependentComponentsTo: dependentsJsObject [
+	^ dependentsJsObject script: [ :js | 
+		self dependentComponents do: [ :eachComponent | 
+			js render: ((
+				js jQuery id: eachComponent parentComponentId) 
+					load html: [ :html | eachComponent parentComponent renderDetailsOn: html ]) ] ]
+]
+
+{ #category : 'rendering' }
+LuiJSPasswordOnChangeFunction >> addDependentComponentsTo: ajaxObject canvas: aJSCanvas [
+	| dependentsJsObject |
+	self hasDependentComponents ifFalse: [ ^ self ].
+	dependentsJsObject := aJSCanvas jQuery ajax.
+	self addDependentComponentsTo: dependentsJsObject.
+	ajaxObject onSuccess: ajaxObject
 ]
 
 { #category : 'accessing' }
@@ -26,52 +37,45 @@ LuiJSPasswordOnChangeFunction >> callback: anObject [
 	callback := anObject
 ]
 
-{ #category : 'as yet unclassified' }
-LuiJSPasswordOnChangeFunction >> clearAndHideErrorMessage: aJSScript [
-	^ (aJSScript jQuery id: self errorMessageId)
-		value: '';
-		removeClass: LuiCssClassesMap / #showErrorMessage;
-		addClass: LuiCssClassesMap / #hideErrorMessage;
-		yourself
-]
-
-{ #category : 'as yet unclassified' }
-LuiJSPasswordOnChangeFunction >> errorMessageId [
-	^ (self parentComponent respondsTo: #errorMessageId)
-		ifTrue: [ self parentComponent errorMessageId]
-		ifFalse: [ 'missingErrorMessageId' ]
+{ #category : 'rendering' }
+LuiJSPasswordOnChangeFunction >> checkValidityScriptOn: aJSCanvas [
+	^ (aJSCanvas javascript alias: 'document')
+		call: 'getElementById' with: self parentComponentId;
+		call: 'checkValidity'
 ]
 
 { #category : 'rendering' }
-LuiJSPasswordOnChangeFunction >> javascriptContentOn2: aJSCanvas [
-    aJSCanvas
-		render: (self clearAndHideErrorMessage: aJSCanvas);
-		render: (aJSCanvas jQuery ajax callback: [ :value | self parentComponent handleCallbackValue: value ]
-			value: (aJSCanvas jQuery id: self parentComponent componentId) value).
-	self renderDependentComponentsOn: aJSCanvas.
-	aJSCanvas
-		render: (aJSCanvas jQuery ajax condition: self parentComponent checkValidityFunction).
+LuiJSPasswordOnChangeFunction >> clearAndHideErrorMessage: aJSCanvas [
+	aJSCanvas render: (
+		(aJSCanvas jQuery id: self errorMessageId)
+			text: '';
+			removeClass: LuiCssClassesMap / #showErrorMessage;
+			addClass: LuiCssClassesMap / #hideErrorMessage;
+			yourself)
+]
+
+{ #category : 'decoration' }
+LuiJSPasswordOnChangeFunction >> dependentComponents [
+	^ self parentComponent dependentComponents
+]
+
+{ #category : 'testing' }
+LuiJSPasswordOnChangeFunction >> hasDependentComponents [
+	self parentComponent isNil ifTrue: [ ^ false ].
+	^ self parentComponent hasDependentComponents
 ]
 
 { #category : 'rendering' }
 LuiJSPasswordOnChangeFunction >> javascriptContentOn: aJSCanvas [
-	"aJSCanvas render: (
-		aJSCanvas jQuery ajax
-			render: (self clearAndHideErrorMessage: aJSCanvas);
-			callback: [ :value | self parentComponent handleCallbackValue: value ]
-				value: (aJSCanvas jQuery id: self parentComponentId) value;
-			onSuccess: (self renderDependentComponentsOn: aJSCanvas);
-			condition: self parentComponent checkValidityFunction)"
-]
+	| ajaxObject |
+	ajaxObject := aJSCanvas jQuery ajax.
+	ajaxObject
+		script: [ :s | self clearAndHideErrorMessage: s ];
+		callback: [ :value | self parentComponent handleCallbackValue: value ]
+			value: (aJSCanvas jQuery id: self parentComponentId) value.
 
-{ #category : 'components - querying' }
-LuiJSPasswordOnChangeFunction >> parentComponentId [
-	^ self parentComponent componentId
-]
-
-{ #category : 'rendering' }
-LuiJSPasswordOnChangeFunction >> renderDependentComponentsOn: aJSCanvas [ 
-	self parentComponent hasDependentComponents ifFalse: [ ^ self ].
-	self parentComponent dependentComponents do: [ :eachComponent |
-		self addRenderingOfComponent: eachComponent to: aJSCanvas ].
+	self addDependentComponentsTo: ajaxObject canvas: aJSCanvas.
+	ajaxObject 
+		condition: (self checkValidityScriptOn: aJSCanvas).
+	aJSCanvas render: ajaxObject
 ]

@@ -16,6 +16,13 @@ LuiJSObject class >> newOn: aComponent [
 		yourself
 ]
 
+{ #category : 'components - querying' }
+LuiJSObject >> errorMessageId [
+	^ (self parentComponent respondsTo: #errorMessageId)
+		ifTrue: [ self parentComponent errorMessageId]
+		ifFalse: [ 'missingErrorMessageId' ]
+]
+
 { #category : 'gt views' }
 LuiJSObject >> gtRenderedFor: aView [
 	<gtView>
@@ -39,6 +46,13 @@ LuiJSObject >> parentComponent [
 { #category : 'accessing' }
 LuiJSObject >> parentComponent: anObject [
 	parentComponent := anObject
+]
+
+{ #category : 'components - querying' }
+LuiJSObject >> parentComponentId [
+	self parentComponent ifNil: [ ^ 'missingParentComponentId' ].
+	self parentComponent componentId ifNil: [ ^ 'missingParentComponentId' ].
+	^ self parentComponent componentId
 ]
 
 { #category : 'render' }

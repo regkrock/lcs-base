@@ -6,6 +6,11 @@ Class {
 	#tag : 'Attributes'
 }
 
+{ #category : 'rendering' }
+LuiClosedRangeInputAttributes >> attributesWithNonNilCachedValue [
+	^ self attributes select: [ :each | each cachedValue notNil ]
+]
+
 { #category : 'testing' }
 LuiClosedRangeInputAttributes >> isReadOnly [
 	self hasReadOnlyAttribute ifFalse: [ ^ false ].

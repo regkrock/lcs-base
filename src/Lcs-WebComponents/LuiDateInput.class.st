@@ -52,6 +52,16 @@ LuiDateInput >> initializeOnSlot: aSlotDefinition model: aModel componentName: a
 ]
 
 { #category : 'rendering' }
+LuiDateInput >> maxString [
+	^ (self max ifNil: [ ^ '<missing minimum date>']) yyyymmdd
+]
+
+{ #category : 'rendering' }
+LuiDateInput >> minString [
+	^ (self min ifNil: [ ^ '<missing minimum date>']) yyyymmdd
+]
+
+{ #category : 'rendering' }
 LuiDateInput >> renderComponentOn: html [
 	html dateInput5
 		addCommonAttributes: self;
